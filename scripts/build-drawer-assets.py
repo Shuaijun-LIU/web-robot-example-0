@@ -15,6 +15,7 @@ import xml.etree.ElementTree as ET
 import numpy as np
 import trimesh
 from PIL import Image
+import pantry_fixtures as pantry
 
 HERE=Path(__file__).resolve().parent
 spec=importlib.util.spec_from_file_location('cooperative_assets',HERE/'build-cooperative-assets.py')
@@ -65,6 +66,11 @@ def drawer(world,source,name,xy,yaw,panel,handle,size):
       'left':[-x+th,th,0],'right':[x-th,th,0],
       'inner_bottom':[0,0,-iz+th],'inner_back':[0,iy-th,0],
       'inner_left':[-ix+th,0,0],'inner_right':[ix-th,0,0]}
+    # Pantry pull-outs use low side rails. A full-height bin side would
+    # block the Panda palm even when its fingertips line up with the tea.
+    for rail in ['inner_left','inner_right']:
+        sizes[rail][2]=.024
+        positions[rail][2]=-iz+2*th+.024
     template=ET.parse(source).getroot().find(".//body[@name='object']")
     housing=add(world,'body',name=f'{name}_housing',pos=text([*xy,.1+z]),euler=f'0 0 {yaw}')
     inner=add(housing,'body',name=f'{name}_drawer')
@@ -74,9 +80,10 @@ def drawer(world,source,name,xy,yaw,panel,handle,size):
         if old not in sizes:continue
         new=copy.deepcopy(g);new.attrib.pop('class',None);new.attrib.pop('material',None)
         new.set('name',f'{name}_{old}');new.set('size',text(sizes[old]));new.set('pos',text(positions[old]))
-        new.set('rgba','.62 .63 .59 1' if old.startswith('inner') else '.67 .64 .57 1')
+        new.set('material','pantry_liner' if old.startswith('inner') else 'pantry_veneer');new.set('group','1')
         new.set('friction','.65 .01 .001');new.set('solref','.005 1')
         (inner if old.startswith('inner') else housing).append(new)
+    pantry.geom(inner,f'{name}_stock_divider','box',(0,0,-iz+2*th+.005),(.0018,.118,.005),'edge',mass='.006')
     front=add(inner,'body',name=f'{name}_front',pos=text([0,-y+th,0]))
     for g in panel:front.append(copy.deepcopy(g))
     # Handle001 is vertical in its source. Rotate 90 degrees about Y to make
@@ -99,6 +106,11 @@ def main():
     root=ET.parse(out/'scan.xml').getroot();root.set('model','Four Panda drawer kitting')
     world=root.find('worldbody');assets=root.find('asset')
     for body in list(world.findall('body')):world.remove(body)
+    wood=assetroot/'textures/wood/wood_grain_1.png'
+    with Image.open(wood) as image:
+        image.convert('RGB').resize((512,512),Image.Resampling.LANCZOS).save(out/'assets/pantry-wood.png')
+    pantry.finishes(assets)
+    tray_hulls=pantry.make_tray_hulls(assets,out/'assets/tray-visual-0.obj')
     size=(.28,.30,.17)
     panel_mesh=files['panel'].parent/'visuals/CabinetDoorPanel029.obj'
     bounds=trimesh.load(panel_mesh,force='mesh',process=False).bounds
@@ -107,15 +119,25 @@ def main():
     handle=fixture_asset(files['handle'],'handle',assets,out,np.ones(3))
     fixtures=[drawer(world,files['housing'],'south',[.32,0],0,panel,handle,size),
       drawer(world,files['housing'],'north',[-.32,0],180,panel,handle,size)]
-    # Reuse existing free-body object definitions exactly (geometry and mass).
+    # Retain source visuals and inertials; fit dedicated Demo5 contact meshes.
     old_world=ET.parse(out/'scan.xml').getroot().find('worldbody')
     objects=[]
-    for name,asset,xy,mass in [('tea_box','tea',[.32,-.045],.09),('coffee_box','coffee',[-.32,.045],.10),('order_tray','tray',[0,0],.12)]:
-        body=copy.deepcopy(old_world.find(f"body[@name='{name}']"));bottom=fixtures[0]['floorHeight']+.001 if name!='order_tray' else .115
-        yaw=90 if name=='tea_box' else 0
+    for name,asset,xy,mass in [('tea_box','tea',[.372,-.045],.09),('coffee_box','coffee',[-.372,.045],.10),
+                             ('reserve_tea','tea',[.268,-.045],.09),('reserve_coffee','coffee',[-.268,.045],.10),
+                             ('order_tray','tray',[0,0],.12)]:
+        original='order_tray' if asset=='tray' else asset+'_box'
+        body=copy.deepcopy(old_world.find(f"body[@name='{original}']"));body.set('name',name)
+        body.find('freejoint').set('name',name+'_free')
+        bottom=fixtures[0]['floorHeight']+.001 if asset!='tray' else .136
+        yaw=90 if asset=='tea' else 0
+        pantry.fit_item(body,asset,tray_hulls)
         body.set('pos',text([*xy,bottom]));body.set('euler',f'0 0 {yaw}');world.append(body)
         objects.append({'name':name,'asset':asset,'position':[*xy,bottom],'mass':mass,'yaw':yaw})
-    base.Package.pad(world,'order_pad',0,0,.18,.125,height=.014,color='.38 .40 .35 1')
+    pantry.scale(root,world,assets)
+    # Only the Demo5 scene changes. Other workcells still use the archived
+    # original padded meshes. Avoid loading their unused data into this model.
+    for el in list(assets):
+        if el.get('name','').startswith(('scanner_', 'tea_c','coffee_c','tray_c')):assets.remove(el)
     save(root,out/'drawer.xml')
     sources=[];source_dir=out/'drawer-sources';source_dir.mkdir(exist_ok=True)
     for key,file in files.items():
@@ -129,10 +151,13 @@ def main():
               'sha256':hashlib.sha256(file.read_bytes()).hexdigest(),'license':'CC-BY-4.0'})
     shutil.copy2(args.robocasa/'LICENSE',out/'licenses/RoboCasa-code.txt')
     shutil.copy2(args.robocasa/'README.md',source_dir/'RoboCasa-source-README.md')
-    manifest={'version':1,'sources':sources,'fixtures':fixtures,'objects':objects,
+    sources.append({'role':'case-veneer','source':str(wood.relative_to(args.robocasa)),
+      'sha256':hashlib.sha256(wood.read_bytes()).hexdigest(),'license':'CC-BY-4.0'})
+    manifest={'version':2,'sources':sources,'fixtures':fixtures,'objects':objects,
       'transforms':{'panelScale':panel_scale.tolist(),'handleRotationDegrees':[0,90,0]},
       'physics':{'drawerActuators':0,'damping':10,'frictionloss':.25,'range':[-.225,0]},
-      'note':'Source Drawer parametric housing resized to tabletop scale; original panel and handle visual/collision geometry retained.'}
+      'scale':{'sensor':'service_load','plateTop':.135,'itemsGrams':[90,100],'targetGrams':190,'toleranceGrams':4},
+      'note':'Guest pantry: keep one reserve in each drawer, put one tea and one coffee on the tared service tray. Original panel and handle retained; carton hulls and open tray contact pieces come from visible RoboTwin surfaces.'}
     (out/'drawer-manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
     common=json.loads((out/'manifest.json').read_text());common['scenes']['drawer']={'arms':4,'objects':objects,'homeJoints':base.HOME,'tableHeight':.1}
     (out/'manifest.json').write_text(json.dumps(common,indent=2)+'\n')

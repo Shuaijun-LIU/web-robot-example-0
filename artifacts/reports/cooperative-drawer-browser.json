@@ -3,70 +3,107 @@
   "scene": "drawer",
   "state": {
     "phase": "complete",
-    "label": "Task complete · all arms returned",
-    "stage": 48,
-    "active": true
+    "label": "Order verified · all arms home",
+    "stage": 42,
+    "active": true,
+    "scale": {
+      "tareGrams": 349.9992052879467,
+      "netGrams": 189.99998762417732
+    }
   },
-  "time": 96.59999999995199,
+  "time": 86.39999999997393,
   "phaseTime": 0.9999999999976694,
   "history": [
     {
+      "phase": "Tare the empty service tray",
+      "time": 0.7999999999999119,
+      "observations": [
+        {
+          "supported": true,
+          "speed": 1.9476464177243942e-7
+        },
+        {
+          "relative": [
+            -0.052209969356860286,
+            -0.045033694399484105,
+            -0.02479373289437581
+          ],
+          "speed": 0.0000625969422313738,
+          "supported": true
+        },
+        {
+          "relative": [
+            -0.05199998382758191,
+            -0.04499949871308171,
+            -0.012468103323210078
+          ],
+          "speed": 1.0217747993724175e-7,
+          "supported": true
+        },
+        {
+          "grossGrams": 349.9992052879467,
+          "netGrams": 0,
+          "stable": true
+        }
+      ]
+    },
+    {
       "phase": "Open: approach both handles",
-      "time": 2.9999999999996887,
+      "time": 3.799999999999582,
       "observations": []
     },
     {
       "phase": "Open: enter handle clearance",
-      "time": 5.499999999999413,
+      "time": 6.29999999999973,
       "observations": []
     },
     {
       "phase": "Open: grasp both handles",
-      "time": 6.999999999999616,
+      "time": 7.800000000000231,
       "observations": [
         {
           "bilateral": true,
           "fingerContacts": 2,
-          "aperture": 0.015543323014808305
+          "aperture": 0.01554334530519682
         },
         {
           "bilateral": true,
           "fingerContacts": 2,
-          "aperture": 0.015543317047710658
+          "aperture": 0.015543306998400919
         }
       ]
     },
     {
       "phase": "Open: slide both drawers through handle contact",
-      "time": 12.000000000001286,
+      "time": 12.800000000001901,
       "observations": [
         {
-          "position": -0.20421770651618854,
-          "speed": 0.0008363210914438832
+          "position": -0.20422899844974737,
+          "speed": 0.0008385189276796687
         },
         {
-          "position": -0.20422033492140368,
-          "speed": 0.0008491212830837974
+          "position": -0.2042255929412037,
+          "speed": 0.0008396261356093139
         }
       ]
     },
     {
       "phase": "Open: confirm drawers at rest",
-      "time": 12.600000000001486,
+      "time": 13.400000000002054,
       "observations": [
         {
-          "position": -0.20429803700230675,
-          "speed": 3.5514960483523086e-7
+          "position": -0.2043089143054238,
+          "speed": 0.0000016681885443607695
         },
         {
-          "position": -0.20430218305058614,
-          "speed": 0.000002246715190668308
+          "position": -0.2043065425872437,
+          "speed": 0.000004180591935238028
         }
       ]
     },
     {
       "phase": "Open: release both handles",
-      "time": 14.000000000001954,
+      "time": 14.800000000001278,
       "observations": [
         {
           "fingerContacts": 0
@@ -78,307 +115,305 @@
     },
     {
       "phase": "Open: withdraw above handles",
-      "time": 16.500000000000718,
+      "time": 17.29999999999989,
       "observations": []
     },
     {
       "phase": "Open: drawer operators return home",
-      "time": 19.499999999999055,
+      "time": 20.299999999998228,
       "observations": []
     },
     {
-      "phase": "Arm 2 approach tea_box",
-      "time": 21.99999999999767,
+      "phase": "Approach the two outer stock lanes",
+      "time": 22.799999999996842,
       "observations": []
     },
     {
-      "phase": "Arm 2 descend tea_box",
-      "time": 23.99999999999656,
+      "phase": "Reach one tea and one coffee",
+      "time": 24.799999999995734,
       "observations": []
     },
     {
-      "phase": "Arm 2 grip tea_box",
-      "time": 25.29999999999584,
+      "phase": "Pinch both ordered cartons",
+      "time": 26.099999999995013,
       "observations": [
         {
           "bilateral": true,
           "fingerContacts": 2,
-          "aperture": 0.07093273768483149
+          "aperture": 0.07007577903012532
+        },
+        {
+          "bilateral": true,
+          "fingerContacts": 2,
+          "aperture": 0.07260598225179318
         }
       ]
     },
     {
-      "phase": "Arm 2 lift tea_box",
-      "time": 27.299999999994732,
+      "phase": "Lift both cartons above their drawers",
+      "time": 28.099999999993905,
       "observations": [
         {
           "bilateral": true,
           "fingerContacts": 2,
-          "aperture": 0.07091433242377822
+          "aperture": 0.07007542155314914
+        },
+        {
+          "bilateral": true,
+          "fingerContacts": 2,
+          "aperture": 0.07260624078031397
+        },
+        {
+          "relative": [
+            -0.05223146862538175,
+            -0.04505441708717159,
+            -0.024795667467307214
+          ],
+          "speed": 0.00011812011154716151,
+          "supported": true
+        },
+        {
+          "relative": [
+            -0.05199178063367959,
+            -0.04506483226339384,
+            -0.012422207155312559
+          ],
+          "speed": 0.0000013671479286550548,
+          "supported": true
         }
       ]
     },
     {
-      "phase": "Arm 2 lift clear of cabinet roof",
-      "time": 29.299999999993624,
-      "observations": []
+      "phase": "Clear both cabinet roofs",
+      "time": 30.099999999994132,
+      "observations": [
+        {
+          "height": 0.38418609829371314
+        },
+        {
+          "height": 0.35432393847521354
+        }
+      ]
     },
     {
       "phase": "Arm 2 enter shared packing zone",
-      "time": 32.29999999999574,
+      "time": 33.0999999999978,
       "observations": []
     },
     {
       "phase": "Arm 2 transport tea_box",
-      "time": 35.29999999999941,
+      "time": 36.100000000001465,
       "observations": []
     },
     {
       "phase": "Arm 2 lower tea_box",
-      "time": 37.30000000000185,
+      "time": 38.10000000000391,
       "observations": []
     },
     {
       "phase": "Settle tea_box at support",
-      "time": 38.10000000000283,
-      "observations": []
-    },
-    {
-      "phase": "Seek support for tea_box",
-      "time": 38.70000000000356,
-      "observations": []
-    },
-    {
-      "phase": "Seek support for tea_box",
-      "time": 39.300000000004296,
+      "time": 38.90000000000489,
       "observations": []
     },
     {
       "phase": "Confirm support for tea_box",
-      "time": 39.60000000000466,
+      "time": 39.200000000005254,
       "observations": [
         {
           "supported": true,
-          "speed": 0.00005898329722715235
+          "speed": 0.0000299013359510157
         }
       ]
     },
     {
       "phase": "Arm 2 release tea_box",
-      "time": 40.80000000000613,
+      "time": 40.40000000000672,
       "observations": [
         {
           "fingerContacts": 0
         },
         {
           "supported": true,
-          "speed": 0.000046141105944259934
+          "speed": 0.00005093336208173767
         }
       ]
     },
     {
       "phase": "Arm 2 clear tea_box",
-      "time": 42.80000000000857,
+      "time": 42.400000000009165,
       "observations": []
     },
     {
-      "phase": "Confirm tea_box in assigned order slot",
-      "time": 43.40000000000931,
+      "phase": "Weigh tea portion",
+      "time": 43.0000000000099,
       "observations": [
         {
           "relative": [
-            0.0741388064240334,
-            -0.0008065930947179992,
-            0.04193782108376362
+            0.0749102377861491,
+            0.00023900215159623723,
+            0.03906452704923869
           ],
-          "speed": 0.00004657874411812789,
+          "speed": 0.000020371775350279093,
           "supported": true
         },
         {
           "fingerContacts": 0
+        },
+        {
+          "grossGrams": 440.0004644548409,
+          "netGrams": 90.00125916689416,
+          "stable": true
         }
       ]
     },
     {
       "phase": "Arm 2 leave shared packing zone",
-      "time": 45.40000000001175,
+      "time": 45.00000000001234,
       "observations": []
     },
     {
       "phase": "Arm 2 return home",
-      "time": 48.40000000001542,
-      "observations": []
-    },
-    {
-      "phase": "Arm 4 approach coffee_box",
-      "time": 50.90000000001847,
-      "observations": []
-    },
-    {
-      "phase": "Arm 4 descend coffee_box",
-      "time": 52.90000000002092,
-      "observations": []
-    },
-    {
-      "phase": "Arm 4 grip coffee_box",
-      "time": 54.200000000022506,
-      "observations": [
-        {
-          "bilateral": true,
-          "fingerContacts": 2,
-          "aperture": 0.0743058590641932
-        }
-      ]
-    },
-    {
-      "phase": "Arm 4 lift coffee_box",
-      "time": 56.20000000002495,
-      "observations": [
-        {
-          "bilateral": true,
-          "fingerContacts": 2,
-          "aperture": 0.07430791372559944
-        }
-      ]
-    },
-    {
-      "phase": "Arm 4 lift clear of cabinet roof",
-      "time": 58.200000000027394,
+      "time": 48.00000000001601,
       "observations": []
     },
     {
       "phase": "Arm 4 enter shared packing zone",
-      "time": 61.20000000003106,
+      "time": 51.000000000019675,
       "observations": []
     },
     {
       "phase": "Arm 4 transport coffee_box",
-      "time": 64.2000000000275,
+      "time": 54.00000000002334,
       "observations": []
     },
     {
       "phase": "Arm 4 lower coffee_box",
-      "time": 66.20000000002284,
+      "time": 56.000000000025786,
       "observations": []
     },
     {
       "phase": "Settle coffee_box at support",
-      "time": 67.00000000002098,
+      "time": 56.80000000002676,
       "observations": []
     },
     {
       "phase": "Confirm support for coffee_box",
-      "time": 67.30000000002028,
+      "time": 57.10000000002713,
       "observations": [
         {
           "supported": true,
-          "speed": 0.00007188877015304147
+          "speed": 0.00032697623157440845
         }
       ]
     },
     {
       "phase": "Arm 4 release coffee_box",
-      "time": 68.50000000001748,
+      "time": 58.3000000000286,
       "observations": [
         {
           "fingerContacts": 0
         },
         {
           "supported": true,
-          "speed": 0.000007178169300953448
+          "speed": 0.000001804412357205568
         }
       ]
     },
     {
       "phase": "Arm 4 clear coffee_box",
-      "time": 70.50000000001282,
+      "time": 60.30000000003104,
       "observations": []
     },
     {
-      "phase": "Confirm coffee_box in assigned order slot",
-      "time": 71.10000000001142,
+      "phase": "Weigh the complete order",
+      "time": 60.900000000031774,
       "observations": [
         {
           "relative": [
-            -0.0737317389124118,
-            -0.00024431772896823097,
-            0.0551920277036099
+            -0.07485211146386088,
+            0.00027288022079305054,
+            0.051396377842603265
           ],
-          "speed": 0.000003969013282478573,
+          "speed": 0.000004499302035673678,
           "supported": true
         },
         {
           "fingerContacts": 0
+        },
+        {
+          "grossGrams": 540.0002766001763,
+          "netGrams": 190.0010713122296,
+          "stable": true
         }
       ]
     },
     {
       "phase": "Arm 4 leave shared packing zone",
-      "time": 73.10000000000676,
+      "time": 62.9000000000287,
       "observations": []
     },
     {
       "phase": "Arm 4 return home",
-      "time": 76.09999999999977,
+      "time": 65.9000000000217,
       "observations": []
     },
     {
       "phase": "Close: approach both handles",
-      "time": 79.09999999999278,
+      "time": 68.90000000001471,
       "observations": []
     },
     {
       "phase": "Close: enter handle clearance",
-      "time": 81.59999999998695,
+      "time": 71.40000000000889,
       "observations": []
     },
     {
       "phase": "Close: grasp both handles",
-      "time": 83.09999999998345,
+      "time": 72.90000000000539,
       "observations": [
         {
           "bilateral": true,
           "fingerContacts": 2,
-          "aperture": 0.015533056819836761
+          "aperture": 0.015544522173284931
         },
         {
           "bilateral": true,
           "fingerContacts": 2,
-          "aperture": 0.015543768828485837
+          "aperture": 0.015545946243179513
         }
       ]
     },
     {
       "phase": "Close: slide both drawers through handle contact",
-      "time": 88.0999999999718,
+      "time": 77.89999999999374,
       "observations": [
         {
-          "position": -0.0006306151198037607,
-          "speed": 0.0008126936798166766
+          "position": -0.0006483419760806608,
+          "speed": 0.0005526440519306883
         },
         {
-          "position": -0.000641136166010881,
-          "speed": 0.0012060808815683134
+          "position": -0.00065934913588455,
+          "speed": 0.001035021123641431
         }
       ]
     },
     {
       "phase": "Close: confirm drawers at rest",
-      "time": 88.6999999999704,
+      "time": 78.49999999999234,
       "observations": [
         {
-          "position": -0.0005146243374098855,
-          "speed": 0.000011815471939485046
+          "position": -0.0005305171037724045,
+          "speed": 0.0000039402232191883535
         },
         {
-          "position": -0.00050107495331952,
-          "speed": 0.000012426718353634824
+          "position": -0.0005241227705632202,
+          "speed": 0.0000039181827003317485
         }
       ]
     },
     {
       "phase": "Close: release both handles",
-      "time": 90.09999999996714,
+      "time": 79.89999999998908,
       "observations": [
         {
           "fingerContacts": 0
@@ -390,46 +425,69 @@
     },
     {
       "phase": "Close: withdraw above handles",
-      "time": 92.59999999996131,
+      "time": 82.39999999998325,
       "observations": []
     },
     {
       "phase": "Close: drawer operators return home",
-      "time": 95.59999999995432,
+      "time": 85.39999999997626,
       "observations": []
     },
     {
       "phase": "Order complete - drawers closed and all arms home",
-      "time": 96.59999999995199,
+      "time": 86.39999999997393,
       "observations": [
         {
           "relative": [
-            0.07410155595666328,
-            -0.0008133034060423359,
-            0.041937209004362264
+            0.07491612512419982,
+            0.0002068315720026941,
+            0.03906502006327591
           ],
-          "speed": 0.000048466924371833384,
+          "speed": 0.00003612652049808141,
           "supported": true
         },
         {
           "relative": [
-            -0.07373541845342807,
-            -0.00026814050991197407,
-            0.055184882625194234
+            -0.07486345965925789,
+            0.00025172668214533595,
+            0.05138496102559904
           ],
-          "speed": 0.0000027367120567623035,
+          "speed": 0.000005189182181725153,
           "supported": true
         },
         {
-          "position": -0.0005086699331603669,
-          "speed": 1e-323
+          "position": -0.0005269161741590048,
+          "speed": 8.878586765330644e-10
         },
         {
-          "position": -0.0004957229172188984,
-          "speed": 1e-323
+          "position": -0.0005203321714184295,
+          "speed": 1.0301550756728828e-11
         },
         {
-          "error": 1.344937070411383e-7
+          "relative": [
+            -0.05221318435772715,
+            -0.04505425074506097,
+            -0.024793793940558168
+          ],
+          "speed": 0.00009418979913322514,
+          "supported": true
+        },
+        {
+          "relative": [
+            -0.05199595203937984,
+            -0.04499645628761218,
+            -0.012469448976888453
+          ],
+          "speed": 8.006665225603794e-8,
+          "supported": true
+        },
+        {
+          "grossGrams": 539.999192912124,
+          "netGrams": 189.99998762417732,
+          "stable": true
+        },
+        {
+          "error": 1.3449370721321668e-7
         },
         {
           "fingerContacts": 0
@@ -448,13 +506,14 @@
   ],
   "metrics": {
     "maxForbiddenPenetration": 0,
-    "maxGripPenetration": 0.00037037295041709886
+    "maxGripPenetration": 0.00024965733141317997,
+    "maxLimitedContactPenetration": 0
   },
   "diagnostics": {
-    "contacts": 29,
-    "constraints": 97,
-    "arenaBytes": 16777216,
-    "peakArenaBytes": 2158104,
+    "contacts": 22,
+    "constraints": 76,
+    "arenaBytes": 17825792,
+    "peakArenaBytes": 773000,
     "warnings": [
       {
         "index": 0,

@@ -2,6 +2,7 @@
 """Plan and verify Demo5 on CPU. Only IK scratch data is pose-written."""
 import importlib.util
 import json
+from collections import deque
 from pathlib import Path
 import numpy as np
 import mujoco
@@ -15,8 +16,31 @@ class DrawerWorkcell(base.Workcell):
     def __init__(self):
         super().__init__('drawer')
         self.initial_fixture=[{'joint':n,'position':float(self.d.joint(n).qpos[0]),'tolerance':.006} for n in ['south_slide','north_slide']]
+        self.weights=deque(maxlen=1+round(.2/self.m.opt.timestep))
+        self.tare=None;self.last_sample=-1.;self.filtered=None
+        self.alpha=-np.expm1(-self.m.opt.timestep/.05)
+        self.conflicts={frozenset((self.m.body(a).id,self.m.body(b).id)) for a,b in STOCK_PAIRS}
+
+    def contacts(self):
+        if self.d.time!=self.last_sample:
+            grams=float(self.d.sensor('service_load').data[2])*1000/abs(self.m.opt.gravity[2])
+            self.filtered=grams if self.filtered is None else self.filtered+self.alpha*(grams-self.filtered)
+            self.weights.append(self.filtered)
+            self.last_sample=self.d.time
+        contacts=super().contacts()
+        for a,b,c in contacts:
+            if frozenset((a,b)) in self.conflicts:
+                raise RuntimeError(f'Cartons touched: {self.m.body(a).name}/{self.m.body(b).name}')
+        return contacts
 
     def gate(self,g):
+        if g['type'] in ('tare-scale','net-load'):
+            gross=float(np.mean(self.weights));stable=len(self.weights)==self.weights.maxlen and np.ptp(self.weights)<=2
+            if g['type']=='tare-scale' and stable and gross>0:self.tare=gross
+            net=None if self.tare is None else gross-self.tare
+            o={'grossGrams':gross,'netGrams':net,'stable':bool(stable)}
+            ok=stable and self.tare is not None and (g['type']=='tare-scale' or abs(net-g['grams'])<=g['toleranceGrams'])
+            return ok,o
         if g['type']=='joint-range':
             j=self.d.joint(g['joint']);o={'position':float(j.qpos[0]),'speed':abs(float(j.qvel[0]))}
             return g['min']<=o['position']<=g['max'] and o['speed']<=g['maxSpeed'],o
@@ -26,7 +50,8 @@ class DrawerWorkcell(base.Workcell):
 
     def export(self):
         plan={'version':1,'scene':'drawer','initialJoints':HOME.tolist(),'initialObjects':self.initial,
-          'initialFixtureJoints':self.initial_fixture,'phases':self.phases}
+          'initialFixtureJoints':self.initial_fixture,'scaleSensor':'service_load',
+          'contactLimits':[{'a':a,'b':b,'maxPenetration':0} for a,b in STOCK_PAIRS],'phases':self.phases}
         (ROOT/'drawer-motion.json').write_text(json.dumps(plan,separators=(',',':'))+'\n')
         report={'success':True,'engine':mujoco.mj_versionString(),'maxForbiddenPenetration':self.max_forbidden,
           'maxGripPenetration':self.max_grip,'history':self.history,
@@ -35,6 +60,12 @@ class DrawerWorkcell(base.Workcell):
 
 
 OPERATORS=[(0,'south',-1),(2,'north',1)]
+STOCK_PAIRS=[('tea_box','reserve_tea'),('coffee_box','reserve_coffee'),('tea_box','coffee_box')]
+def reserves():
+    return [{'type':'inside','object':o,'container':prefix+'_drawer','radius':.13,'minZ':-.055,'maxZ':.02,
+             'minX':-.088,'maxX':-.020} for o,prefix in [('reserve_tea','south'),('reserve_coffee','north')]]
+def weight(grams):
+    return {'type':'net-load','grams':grams,'toleranceGrams':4}
 
 
 def joint_gate(prefix,opened):
@@ -85,20 +116,29 @@ def slot(box):
 
 
 def run(w):
+    w.phase('Tare the empty service tray',.8,gates=[{'type':'support','object':'order_tray','body':'order_pad'},*reserves(),{'type':'tare-scale'}])
     handle_cycle(w,True)
-    for arm,box,z,yaw,dest in [(1,'tea_box',.045,-np.pi/2,.075),(3,'coffee_box',.075,np.pi/2,-.075)]:
-        bp,_=w.pose(box);rot=top_rotation(yaw)
-        w.pick(arm,box,bp+[0,0,z],rot)
-        w.phase(f'Arm {arm+1} lift clear of cabinet roof',2,{arm:([*w.tcp(arm)[:2],.43],rot)})
+    picks=[(1,'tea_box',.045,-np.pi/2,.075),(3,'coffee_box',.075,np.pi/2,-.075)]
+    points={a:w.pose(b)[0]+[0,0,z] for a,b,z,_,_ in picks}
+    rots={a:top_rotation(yaw) for a,_,_,yaw,_ in picks};stock={a:b for a,b,_,_,_ in picks}
+    both=[{'type':'grasp','arm':a,'object':b} for a,b in stock.items()]
+    w.phase('Approach the two outer stock lanes',2.5,{a:(p+[0,0,.12],rots[a]) for a,p in points.items()})
+    w.phase('Reach one tea and one coffee',2,{a:(p,rots[a]) for a,p in points.items()},touch=stock)
+    w.phase('Pinch both ordered cartons',1.3,grippers={a:0 for a in stock},touch=stock,gates=both)
+    w.holds=stock.copy()
+    w.phase('Lift both cartons above their drawers',2,{a:(p+[0,0,.12],rots[a]) for a,p in points.items()},gates=both+reserves())
+    w.phase('Clear both cabinet roofs',2,{a:([*p[:2],.43],rots[a]) for a,p in points.items()},gates=[{'type':'height','object':b,'minZ':.29} for b in stock.values()])
+    for arm,box,z,yaw,dest in picks:
+        rot=rots[arm]
         w.phase(f'Arm {arm+1} enter shared packing zone',3,{arm:([dest,0,.43],rot)})
         tray,_=w.pose('order_tray')
-        w.place(arm,box,[dest,0],tray[2]+.009,'order_tray')
-        w.phase(f'Confirm {box} in assigned order slot',.6,gates=[slot(box),{'type':'released','object':box}])
+        w.place(arm,box,[dest,0],tray[2]+.0033,'order_tray')
+        w.phase('Weigh tea portion' if arm==1 else 'Weigh the complete order',.6,gates=[slot(box),{'type':'released','object':box},weight(90 if arm==1 else 190)])
         w.phase(f'Arm {arm+1} leave shared packing zone',2,{arm:([dest,0,.43],rot)})
         w.phase(f'Arm {arm+1} return home',3,joint_targets={arm:HOME})
     handle_cycle(w,False)
     w.phase('Order complete - drawers closed and all arms home',1,gates=[slot('tea_box'),slot('coffee_box'),
-      joint_gate('south',False),joint_gate('north',False),{'type':'home'},
+      joint_gate('south',False),joint_gate('north',False),*reserves(),weight(190),{'type':'home'},
       *[{'type':'released','object':o} for o in ['tea_box','coffee_box','south_handle','north_handle']]])
     w.export()
 
@@ -114,5 +154,5 @@ if __name__=='__main__':
           'ctrl':w.d.ctrl.tolist(),'actuatorForces':w.d.actuator_force.tolist(),
           'maxForbiddenPenetration':w.max_forbidden,'maxGripPenetration':w.max_grip,
           'fixtures':{n:float(w.d.joint(n).qpos[0]) for n in ['south_slide','north_slide']},
-          'contacts':[{'a':w.m.body(a).name,'b':w.m.body(b).name,'distance':float(c.dist)} for a,b,c in w.contacts()]},indent=2)+'\n')
+          'contacts':[{'a':w.m.body(a).name,'b':w.m.body(b).name,'geoms':[w.m.geom(c.geom1).name,w.m.geom(c.geom2).name],'distance':float(c.dist)} for a,b,c in w.contacts()]},indent=2)+'\n')
         raise

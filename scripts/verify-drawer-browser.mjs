@@ -16,36 +16,52 @@ try{
   await page.waitForFunction(()=>document.documentElement.dataset.sceneKey==='frankaDemo5'&&document.documentElement.dataset.sceneStatus==='ready',null,{timeout:120000});
   await page.waitForFunction(()=>[...document.querySelectorAll('button')].some(b=>b.textContent==='Play task'&&!b.disabled));
   await page.getByLabel('IK gizmo',{exact:true}).evaluate(e=>{if(e.checked)e.click();});
-  await page.evaluate(()=>window.robotDemo.setInspectionCamera([1.3,-1.65,1.65],[0,0,.18]));
-  await page.screenshot({path:'artifacts/screenshots/drawer-layout-2026-10-07.png'});
+  const view=async name=>{
+    await page.getByRole('button',{name,exact:true}).click();
+    await page.evaluate(()=>new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(ok))));
+  };
+  const shot=async name=>page.screenshot({path:`artifacts/screenshots/pantry-${name}-2026-12-02.png`});
+  await view('Overview');await shot('layout');
   await page.getByRole('button',{name:'Play task',exact:true}).click();
   await page.waitForFunction(()=>window.cooperativeMotion?.time>1);
   await page.getByLabel('paused',{exact:true}).evaluate(e=>{if(!e.checked)e.click();});
   await page.waitForTimeout(200);
   const paused=await page.evaluate(()=>window.cooperativeMotion.time);await page.waitForTimeout(400);
   assert.equal(await page.evaluate(()=>window.cooperativeMotion.time),paused);
-  const captured=new Set(),deadline=Date.now()+25*60*1000;let stage=-1;
-  while(Date.now()<deadline){
-    const cur=await page.evaluate(()=>({time:window.cooperativeMotion.time,phaseTime:window.cooperativeMotion.phaseTime,stage:window.cooperativeMotion.state.stage}));
-    const left=program.phases[cur.stage].duration-cur.phaseTime;
-    const ticks=left<=0?25:Math.min(1000,Math.max(1,Math.ceil(left/.002)+1));
-    assert.equal(await page.evaluate(n=>window.cooperativeMotion.stepInspection(n),ticks),true);
-    await page.waitForFunction(t=>window.cooperativeMotion.time>=t||window.cooperativeMotion.state.phase!=='running',cur.time+(ticks-1)*.002-1e-7,{timeout:120000});
-    result=await page.evaluate(()=>{const {stepInspection,...r}=window.cooperativeMotion;return r;});
-    assert.notEqual(result.state.phase,'error',JSON.stringify({state:result.state,last:result.history.at(-1),metrics:result.metrics}));
-    if(stage!==result.state.stage){stage=result.state.stage;console.log(stage,result.state.label,result.time);}
-    const completed=result.history.at(-1)?.phase;
-    const shot=completed==='Open: drawer operators return home'?'open':completed==='Confirm tea_box in assigned order slot'?'packing':null;
-    if(shot&&!captured.has(shot)){await page.screenshot({path:`artifacts/screenshots/drawer-${shot}-2026-10-07.png`});captured.add(shot);}
-    if(result.state.phase==='complete')break;
+  const advance=async stop=>page.evaluate(async ({stop,program})=>{
+    const end=stop?program.phases.findIndex(p=>p.name===stop):program.phases.length-1;
+    if(end<0)throw new Error('Unknown inspection phase: '+stop);
+    const until=performance.now()+300000;
+    while(performance.now()<until){
+      const r=window.cooperativeMotion;
+      if(r.state.phase!=='running'||r.state.stage>end)break;
+      const remaining=program.phases.slice(r.state.stage,end+1).reduce((s,p)=>s+p.duration,0)-r.phaseTime;
+      const n=Math.min(1000,Math.max(1,Math.ceil(remaining/.002))),start=r.time;
+      if(!r.stepInspection(n))throw new Error('Inspection step rejected');
+      do {await new Promise(ok=>requestAnimationFrame(ok));}
+      while(window.cooperativeMotion.time<start+(n-1)*.002-1e-7&&window.cooperativeMotion.state.phase==='running'&&performance.now()<until);
+    }
+    const {stepInspection,...state}=window.cooperativeMotion;return state;
+  },{stop,program});
+  for(const [phase,camera,file] of [
+    ['Open: drawer operators return home','Stock','stock'],
+    ['Pinch both ordered cartons','Overview','pick'],
+    ['Weigh tea portion','Order','tea']
+  ]){
+    result=await advance(phase);
+    assert.equal(result.history.at(-1)?.phase,phase,JSON.stringify(result.state));
+    await view(camera);await shot(file);
   }
+  result=await advance(null);
   assert.equal(result.state.phase,'complete');assert.equal(result.history.length,program.phases.length);
   assert.ok(result.metrics.maxForbiddenPenetration<1e-6);
   const diagnostics=await page.evaluate(()=>window.robotDemo.getPhysicsDiagnostics());
   assert.ok(diagnostics.warnings.every(w=>w.count===0));
-  await page.screenshot({path:'artifacts/screenshots/drawer-complete-2026-10-07.png'});
+  assert.equal(await page.getByLabel('Verified scale reading').innerText(),'Last stable net · 190 g');
+  await view('Overview');await shot('complete');await view('Order');await shot('scale');
   await page.getByRole('button',{name:'reset',exact:true}).click();
   await page.waitForFunction(()=>!window.cooperativeMotion);
+  assert.equal(await page.getByLabel('Verified scale reading').innerText(),'Empty tray · tare pending');
   await page.getByLabel('paused',{exact:true}).evaluate(e=>{if(e.checked)e.click();});
   await selector.selectOption({label:'Franka Demo3'});
   await page.waitForFunction(()=>document.documentElement.dataset.sceneKey==='frankaDemo3'&&document.documentElement.dataset.sceneStatus==='ready',null,{timeout:120000});

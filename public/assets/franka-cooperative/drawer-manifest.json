@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "sources": [
     {
       "role": "housing",
@@ -48,6 +48,12 @@
       "source": "robocasa/models/assets/fixtures/handles/CabinetHandle001/visuals/T_BC001.png",
       "sha256": "c305c37511b105e29346d82e9ce4edf1f133fef357cbec9f1cae7024b24ca018",
       "license": "CC-BY-4.0"
+    },
+    {
+      "role": "case-veneer",
+      "source": "robocasa/models/assets/textures/wood/wood_grain_1.png",
+      "sha256": "7f6d8b8274a915ed892ac489bd2c665cec9d3ef43ae1d77be9bd62915eb811f9",
+      "license": "CC-BY-4.0"
     }
   ],
   "fixtures": [
@@ -95,7 +101,7 @@
       "name": "tea_box",
       "asset": "tea",
       "position": [
-        0.32,
+        0.372,
         -0.045,
         0.12599999999999997
       ],
@@ -106,7 +112,29 @@
       "name": "coffee_box",
       "asset": "coffee",
       "position": [
-        -0.32,
+        -0.372,
+        0.045,
+        0.12599999999999997
+      ],
+      "mass": 0.1,
+      "yaw": 0
+    },
+    {
+      "name": "reserve_tea",
+      "asset": "tea",
+      "position": [
+        0.268,
+        -0.045,
+        0.12599999999999997
+      ],
+      "mass": 0.09,
+      "yaw": 90
+    },
+    {
+      "name": "reserve_coffee",
+      "asset": "coffee",
+      "position": [
+        -0.268,
         0.045,
         0.12599999999999997
       ],
@@ -119,7 +147,7 @@
       "position": [
         0,
         0,
-        0.115
+        0.136
       ],
       "mass": 0.12,
       "yaw": 0
@@ -146,5 +174,15 @@
       0
     ]
   },
-  "note": "Source Drawer parametric housing resized to tabletop scale; original panel and handle visual/collision geometry retained."
+  "scale": {
+    "sensor": "service_load",
+    "plateTop": 0.135,
+    "itemsGrams": [
+      90,
+      100
+    ],
+    "targetGrams": 190,
+    "toleranceGrams": 4
+  },
+  "note": "Guest pantry: keep one reserve in each drawer, put one tea and one coffee on the tared service tray. Original panel and handle retained; carton hulls and open tray contact pieces come from visible RoboTwin surfaces."
 }

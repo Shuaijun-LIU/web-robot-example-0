@@ -420,7 +420,7 @@
           "name": "tea_box",
           "asset": "tea",
           "position": [
-            0.32,
+            0.372,
             -0.045,
             0.12599999999999997
           ],
@@ -431,7 +431,29 @@
           "name": "coffee_box",
           "asset": "coffee",
           "position": [
-            -0.32,
+            -0.372,
+            0.045,
+            0.12599999999999997
+          ],
+          "mass": 0.1,
+          "yaw": 0
+        },
+        {
+          "name": "reserve_tea",
+          "asset": "tea",
+          "position": [
+            0.268,
+            -0.045,
+            0.12599999999999997
+          ],
+          "mass": 0.09,
+          "yaw": 90
+        },
+        {
+          "name": "reserve_coffee",
+          "asset": "coffee",
+          "position": [
+            -0.268,
             0.045,
             0.12599999999999997
           ],
@@ -444,7 +466,7 @@
           "position": [
             0,
             0,
-            0.115
+            0.136
           ],
           "mass": 0.12,
           "yaw": 0

@@ -20,6 +20,12 @@ Select **Franka Demo6 → Play task**. Arm 3 takes the hook from a parts tray an
 
 [Workcell overview](artifacts/screenshots/hanger-layout-2026-12-02.png) · [Final gauge reading](artifacts/screenshots/hanger-gauge-2026-12-02.png) · [Design, contact tests and timing](docs/progress/2026-12-02-tool-hanger.md).
 
+### Franka Demo5 — guest welcome tray
+
+Select **Franka Demo5 → Play task** to prepare a one-room tea and coffee order. Arms 1 and 3 pull open the two pantry drawers. Arms 2 and 4 each pick one carton while leaving the spare in its own lane, then take turns at the service tray. A force sensor under the scale measures the **90 g** tea portion and the **190 g** finished order. Both drawers are closed and all four arms return home. **Stock** and **Order** switch to inspection close-ups without changing the simulation.
+
+[Open pantry](artifacts/screenshots/pantry-stock-2026-12-02.png) · [Finished order on the scale](artifacts/screenshots/pantry-scale-2026-12-02.png) · [Before/after, design and contact measurements](docs/progress/2026-12-02-guest-pantry.md).
+
 ### Franka Demo3 / Demo4 — cooperative workcells
 
 Select either scene, then **Play task**. **Franka Demo3** presents and geometrically inspects two products with a physically held scanner, transfers and packs them, then pushes the supported order tray to dispatch (130.5 simulated seconds). **Franka Demo4** has Arms 1/3 hold the pot while Arms 2/4 load sourced carrot/tomato objects, then safely sets it down and returns all arms (71.1 seconds). Both use RoboTwin/RoboCasa assets, independent four-arm manual controls, real contacts and actuator-only motion. No barcode recognition or liquid cooking is claimed. Demo1 remains the default. See [design, verification and progress](docs/progress/2026-10-07-cooperative-workcells.md).

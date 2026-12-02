@@ -36,6 +36,7 @@ import { EggSortingController } from './EggSortingController';
 import { EggSortingPanel } from './EggSortingPanel';
 import { CooperativeWorkcellPanel } from './CooperativeWorkcellPanel';
 import { CooperativePresentation } from './CooperativePresentation';
+import { PantryScaleDisplay } from './PantryScaleDisplay';
 import { CooperativeMotionController } from './CooperativeMotionController';
 import type { CooperativeState } from './cooperativeMotion.js';
 import { cooperativeSceneForKey } from './cooperativeWorkcells.js';
@@ -916,7 +917,8 @@ export function App() {
 
         {/* Core scene */}
         <LoadingOverlay />
-        {cooperativeScene && <CooperativePresentation fixtureFinishes={cooperativeScene==='relay'||cooperativeScene==='insertion'} />}
+        {cooperativeScene && <CooperativePresentation fixtureFinishes={cooperativeScene==='relay'||cooperativeScene==='insertion'||cooperativeScene==='drawer'} pantryMaterials={cooperativeScene==='drawer'} />}
+        {cooperativeScene==='drawer' && <PantryScaleDisplay tareGrams={cooperativeState.scale?.tareGrams} />}
         {cooperativeScene && <CooperativeMotionController key={cooperativeScene} scene={cooperativeScene} requestId={cooperativeRequestId} resetGeneration={resetGeneration} onStateChange={setCooperativeState} />}
         <GravityCompensation enabled={sim.gravityCompensation && robotKey !== 'frankaDemo2' && !cooperativeScene} />
 
@@ -993,7 +995,12 @@ export function App() {
           ? <color attach="background" args={['#d8d2b5']} />
           : <Environment preset="lobby" background backgroundBlurriness={1} backgroundIntensity={0.6} environmentIntensity={0.5} />}
         <ambientLight intensity={isAssembly1Scene || robotKey === 'frankaDemo2' || cooperativeScene ? .65 : .4} />
-        <directionalLight position={[2, -2, 5]} intensity={1.5} castShadow />
+        {cooperativeScene==='drawer'
+          ? <directionalLight key="pantry" position={[2,-2,5]} intensity={1.5} castShadow
+              shadow-mapSize={[1024,1024]} shadow-camera-left={-1.65} shadow-camera-right={1.65}
+              shadow-camera-bottom={-1.65} shadow-camera-top={1.65} shadow-camera-near={2} shadow-camera-far={9}
+              shadow-bias={-.00008} shadow-normalBias={.0012}/>
+          : <directionalLight key="standard" position={[2, -2, 5]} intensity={1.5} castShadow />}
         <directionalLight position={[-1, 1, 3]} intensity={0.3} />
         <gridHelper
           args={[entry.gridSize ?? 4, entry.gridDivisions ?? 40, isAssembly1Scene ? '#a2aaa6' : '#64748b', isAssembly1Scene ? '#c0c6c0' : '#94a3b8']}

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
 import {drawerEngine} from './helpers/drawer-engine.mjs';
 import {CooperativeMotionRuntime} from '../src/CooperativeMotionRuntime.js';
+import {checkCooperativeGate} from '../src/cooperativeMotion.js';
 
 test('sourced drawers compile as passive fixtures and reject stale start state',async()=>{
   assert.ok(existsSync('public/assets/franka-cooperative/drawer.xml'),'drawer workcell has not been built');
@@ -27,5 +28,32 @@ test('sourced drawers compile as passive fixtures and reject stale start state',
     const g=r.observeGate(m,d,p.phases[0].gates[0]);assert.ok(Math.abs(g.position)<.006);assert.ok(g.speed<.015);
     d.qpos[m.jnt_qposadr[find.joint('south_slide')]]=-.1;mj.mj_forward(m,d);
     assert.throws(()=>r.start(m,d),/fixture moved/,'manual fixture movement must require Reset, not teleport');
+  }finally{d.delete();m.delete();}
+});
+
+test('a real extra 30 g load fails the order even with both cartons in the correct slots',async()=>{
+  const {mj,m,d,find}=await drawerEngine();
+  try{
+    const p=JSON.parse(readFileSync('public/assets/franka-cooperative/drawer-motion.json'));
+    const r=new CooperativeMotionRuntime(p,find);r.start(m,d);
+    const settle=()=>{
+      for(let i=0;i<600;i++){mj.mj_step(m,d);r.scale.sample(d);}
+      r.contacts(m,d);
+    };
+    settle();r.scale.tare=r.scale.reading().grossGrams;
+    // Test fixture only: build a correctly packed order without playing the
+    // trajectory. No kinematic intervention exists in the playback runtime.
+    for(const [name,x] of [['tea_box',.075],['coffee_box',-.075]]){
+      const addr=m.jnt_qposadr[find.joint(name+'_free')];d.qpos.set([x,0,.145],addr);
+    }
+    mj.mj_forward(m,d);settle();
+    const slots=p.phases.at(-1).gates.filter(g=>g.container==='order_tray');
+    const checkSlots=()=>assert.ok(slots.every(g=>!checkCooperativeGate(g,r.observeGate(m,d,g))));
+    const weight=p.phases.at(-1).gates.find(g=>g.type==='net-load');
+    checkSlots();assert.equal(checkCooperativeGate(weight,r.scale.reading()),null);
+    d.xfrc_applied[find.body('order_tray')*6+2]=.030*m.opt.gravity[2];settle();
+    checkSlots();const overloaded=r.scale.reading();assert.ok(overloaded.stable);
+    assert.equal(Math.round(overloaded.netGrams),220);
+    assert.equal(checkCooperativeGate(weight,overloaded),'incorrect-order-weight');
   }finally{d.delete();m.delete();}
 });

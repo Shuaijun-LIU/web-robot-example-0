@@ -1,5 +1,6 @@
 import {validateCooperativePlan,sampleCooperativePhase,checkCooperativeGate} from './cooperativeMotion.js';
 import {consumeMujocoContacts} from './mujocoContact.js';
+import {PantryScale} from './pantryScale.js';
 
 const pair=(a,b)=>a<b?`${a}:${b}`:`${b}:${a}`;
 const vec=(array,id)=>Array.from(array.slice(id*3,id*3+3));
@@ -13,6 +14,7 @@ export class CooperativeMotionRuntime {
     this.plan=plan;this.find=find;this.reset();
   }
   reset(){
+    this.scale=null;this.weighed={};
     this.state={phase:'ready',label:'Ready',stage:0};this.time=0;this.phaseTime=0;this.previous=null;this.refs=null;
     this.history=[];this.metrics={maxForbiddenPenetration:0,maxGripPenetration:0};this.loss=new Map();this.touching=new Map();this.waiting=false;
   }
@@ -40,6 +42,7 @@ export class CooperativeMotionRuntime {
     }
     const allowed=this.plan.phases.map(p=>new Set(p.allowedContacts.map(([a,b])=>pair(body(a),body(b)))));
     const limits=new Map((this.plan.contactLimits??[]).map(l=>[pair(body(l.a),body(l.b)),l.maxPenetration]));
+    if(this.plan.scaleSensor)this.scale=new PantryScale(m,f.sensor?.(this.plan.scaleSensor));
     if(limits.size)this.metrics.maxLimitedContactPenetration=0;
     this.refs={qa,da,fingers,jaws,robots,body,joint,allowed,limits};
     this.previous=d.time;this.command=sampleCooperativePhase(this.plan.phases[0],0);
@@ -52,6 +55,7 @@ export class CooperativeMotionRuntime {
   }
   observeGate(m,d,g){
     const r=this.refs;
+    if(g.type==='tare-scale'||g.type==='net-load')return this.scale.reading();
     if(g.type==='joint-range'){
       const j=r.joint(g.joint);return {position:d.qpos[m.jnt_qposadr[j]],speed:Math.abs(d.qvel[m.jnt_dofadr[j]])};
     }
@@ -131,6 +135,7 @@ export class CooperativeMotionRuntime {
     if(this.state.phase!=='running'){if(this.state.phase==='complete')this.apply(m,d);return;}
     if(!Array.from(d.qpos).every(Number.isFinite)){this.fail('non-finite-state');return;}
     const dt=Math.max(0,d.time-this.previous);this.previous=d.time;this.time+=dt;this.phaseTime+=dt;
+    this.scale?.sample(d);
     this.contacts(m,d);if(this.state.phase==='error')return;
     let p=this.plan.phases[this.state.stage];
     if(this.phaseTime>=p.duration-1e-9){
@@ -142,17 +147,22 @@ export class CooperativeMotionRuntime {
         this.history.push({phase:p.name,time:this.time,passed:false,failedGate:i,observations});
         this.fail(`${p.name}: ${reason}`);return;
       }}
+      for(let i=0;i<p.gates.length;i++){
+        const kind=p.gates[i].type;
+        if(kind==='tare-scale'){this.scale.tare=observations[i].grossGrams;observations[i].netGrams=0;}
+        if(kind==='tare-scale'||kind==='net-load')this.weighed={scale:{tareGrams:this.scale.tare,netGrams:observations[i].netGrams}};
+      }
       this.history.push({phase:p.name,time:this.time,observations});
       this.command=sampleCooperativePhase(p,1);
       const next=this.state.stage+1;
       if(next===this.plan.phases.length){
         const measurement=p.gates.findIndex(g=>g.type==='datum');
-        this.state={phase:'complete',label:'Task complete · all arms returned',stage:this.state.stage,active:true,
+        this.state={phase:'complete',label:this.scale?'Order verified · all arms home':'Task complete · all arms returned',stage:this.state.stage,active:true,...this.weighed,
           ...(measurement>=0?{datumHeightMm:1000*(p.gates[measurement].target[2]+observations[measurement].errorXYZ[2])}:{})};
         this.apply(m,d);return;
       }
       this.phaseTime=this.waiting?0:Math.max(0,this.phaseTime-p.duration);this.waiting=false;this.loss.clear();p=this.plan.phases[next];
-      this.state={phase:'running',label:p.name,stage:next,active:true};
+      this.state={phase:'running',label:p.name,stage:next,active:true,...this.weighed};
     }
     this.command=sampleCooperativePhase(p,this.phaseTime/p.duration);this.apply(m,d);
   }

@@ -9,7 +9,7 @@ export async function drawerEngine(){
   }}mount(root);
   const m=mj.MjModel.loadFromXML('/cell/drawer.xml'),d=new mj.MjData(m);
   const id=(type,name)=>mj.mj_name2id(m,mj.mjtObj[type].value,name);
-  const find={body:n=>id('mjOBJ_BODY',n),joint:n=>id('mjOBJ_JOINT',n)};
+  const find={body:n=>id('mjOBJ_BODY',n),joint:n=>id('mjOBJ_JOINT',n),sensor:n=>id('mjOBJ_SENSOR',n)};
   const q=[1.570796,-.785398,0,-2.356194,0,1.570796,.785398];
   for(let a=0;a<4;a++){
     d.ctrl.set([...q,255],a*8);

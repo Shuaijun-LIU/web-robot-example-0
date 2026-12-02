@@ -627,8 +627,12 @@
 .cooperative-panel__play:disabled {opacity:.55;cursor:default;}
 .cooperative-panel__error {color:#8a3b2c;overflow-wrap:anywhere;}
 .hanger-views {display:flex;gap:5px;margin-top:10px;}
+.pantry-ticket {margin:9px 0;padding:7px 9px;border-left:3px solid #88855f;background:#f4f0e2;color:#343b31;}
+.pantry-ticket>span {font-size:9px;letter-spacing:.1em;color:#5e664f;}
+.pantry-ticket>div {display:flex;justify-content:space-between;gap:10px;margin:3px 0;}
+.cooperative-panel .pantry-ticket output {display:block;background:none;margin:0;padding:0;font:11px/1.4 ui-monospace,monospace;color:#394c3d;}
 .cooperative-panel output {display:block;margin-top:6px;color:#205347;font-weight:650;font-variant-numeric:tabular-nums;}
 .hanger-views button {flex:1;padding:4px;border:1px solid #999984;border-radius:4px;background:#ebe9dc;color:inherit;cursor:pointer;font:inherit;}
-.cooperative-panel--relay {width:min(232px,calc(100vw - 24px));padding:14px 15px;font-size:12px;}
-.cooperative-panel--relay h2 {font-size:15px;}
-.cooperative-panel--relay li {gap:8px;margin:4px 0;}
+.cooperative-panel--compact {width:min(232px,calc(100vw - 24px));padding:14px 15px;font-size:12px;}
+.cooperative-panel--compact h2 {font-size:15px;}
+.cooperative-panel--compact li {gap:8px;margin:4px 0;}

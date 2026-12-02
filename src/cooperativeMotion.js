@@ -5,6 +5,8 @@ function validGate(g){
   if(!g||typeof g!=='object')return false;
   const name=n=>typeof n==='string'&&n.length>0;
   if(g.type==='home')return true;
+  if(g.type==='tare-scale')return true;
+  if(g.type==='net-load')return Number.isFinite(g.grams)&&g.grams>=0&&Number.isFinite(g.toleranceGrams)&&g.toleranceGrams>0;
   if(g.type==='joint-range')return name(g.joint)&&[g.min,g.max,g.maxSpeed].every(Number.isFinite)&&g.min<=g.max&&g.maxSpeed>=0;
   if(!name(g.object))return false;
   if(g.type==='grasp')return Number.isInteger(g.arm)&&g.arm>=0&&g.arm<4;
@@ -29,7 +31,7 @@ export function validateCooperativePlan(p,scene) {
   if(p.contactLimits!==undefined&&(!Array.isArray(p.contactLimits)||p.contactLimits.some(l=>!l||typeof l.a!=='string'||!l.a||typeof l.b!=='string'||!l.b||l.a===l.b||!Number.isFinite(l.maxPenetration)||l.maxPenetration<0)))return 'Invalid contact limits';
   if(p.initialFixtureJoints!==undefined&&(!Array.isArray(p.initialFixtureJoints)||p.initialFixtureJoints.some(j=>!j||typeof j.joint!=='string'||!j.joint||!Number.isFinite(j.position)||!Number.isFinite(j.tolerance)||j.tolerance<=0)))return 'Invalid initial fixture joints';
   if(!Array.isArray(p.phases)||!p.phases.length)return 'Empty motion';
-  let previous=Array.from({length:4},()=>p.initialJoints),grip=[255,255,255,255];
+  let previous=Array.from({length:4},()=>p.initialJoints),grip=[255,255,255,255],tared=false;
   for(const phase of p.phases){
     if(typeof phase.name!=='string'||!Number.isFinite(phase.duration)||phase.duration<.02||phase.duration>60)return 'Invalid phase duration/name';
     if(phase.settleTimeout!==undefined&&(!Number.isFinite(phase.settleTimeout)||phase.settleTimeout<0||phase.settleTimeout>3))return 'Invalid settling window';
@@ -39,6 +41,13 @@ export function validateCooperativePlan(p,scene) {
     if(!Array.isArray(phase.allowedContacts)||phase.allowedContacts.some(p=>!Array.isArray(p)||p.length!==2||p.some(n=>typeof n!=='string'||!n)))return 'Invalid contact allowance';
     if(!Array.isArray(phase.carry)||phase.carry.some(c=>typeof c.object!=='string'||!Number.isInteger(c.arm)||c.arm<0||c.arm>3))return 'Invalid carried object';
     if(!Array.isArray(phase.gates)||!phase.gates.every(validGate))return 'Invalid physical gate';
+    for(const g of phase.gates){
+      if(g.type==='tare-scale'||g.type==='net-load'){
+        if(typeof p.scaleSensor!=='string'||!p.scaleSensor)return 'Missing scale sensor';
+        if((g.type==='tare-scale'&&tared)||(g.type==='net-load'&&!tared))return 'Invalid scale sequence';
+        if(g.type==='tare-scale')tared=true;
+      }
+    }
     previous=phase.paths.map(p=>p.at(-1));grip=phase.grippers.map(p=>p[1]);
   }
   return null;
@@ -52,6 +61,8 @@ export function sampleCooperativePhase(phase,fraction) {
 }
 export function checkCooperativeGate(g,o) {
   if(!o)return 'missing-observation';
+  if(g.type==='tare-scale')return o.stable===true&&Number.isFinite(o.grossGrams)&&o.grossGrams>0?null:'unstable-tare';
+  if(g.type==='net-load')return o.stable===true&&Number.isFinite(o.netGrams)&&Math.abs(o.netGrams-g.grams)<=g.toleranceGrams?null:'incorrect-order-weight';
   if(g.type==='joint-range')return Number.isFinite(o.position)&&Number.isFinite(o.speed)&&o.position>=g.min&&o.position<=g.max&&Math.abs(o.speed)<=g.maxSpeed?null:'fixture-position-mismatch';
   if(g.type==='grasp')return o.bilateral&&o.aperture>.002&&o.aperture<.081?null:'missing-bilateral-contact';
   if(g.type==='support')return o.supported&&o.speed<.03?null:'object-not-supported';
