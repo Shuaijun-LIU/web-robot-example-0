@@ -916,7 +916,7 @@ export function App() {
 
         {/* Core scene */}
         <LoadingOverlay />
-        {cooperativeScene && <CooperativePresentation fixtureFinishes={cooperativeScene==='relay'} />}
+        {cooperativeScene && <CooperativePresentation fixtureFinishes={cooperativeScene==='relay'||cooperativeScene==='insertion'} />}
         {cooperativeScene && <CooperativeMotionController key={cooperativeScene} scene={cooperativeScene} requestId={cooperativeRequestId} resetGeneration={resetGeneration} onStateChange={setCooperativeState} />}
         <GravityCompensation enabled={sim.gravityCompensation && robotKey !== 'frankaDemo2' && !cooperativeScene} />
 

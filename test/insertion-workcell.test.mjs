@@ -66,3 +66,23 @@ test('actual body observations reject shallow, off-axis and unsupported insertio
     }
   }finally{d.delete();m.delete();}
 });
+
+test('a genuinely seated hanger outside its nest fails the separate sight gauge',async()=>{
+  const {mj,m,d,find,q}=await insertionEngine();
+  try {
+    const p={version:1,scene:'insertion',initialJoints:q,initialObjects:[],phases:[{name:'Inspect',duration:1,
+      paths:Array.from({length:4},()=>[[...q],[...q]]),grippers:Array.from({length:4},()=>[255,255]),allowedContacts:[],carry:[],gates:[]}]};
+    const r=new CooperativeMotionRuntime(p,find);r.start(m,d);
+    const seated={type:'inserted',object:'insert',socket:'stand',tip:[.04375,0,-.09],mouth:[0,.045,.08],
+      axis:[0,0,1],socketAxis:[0,0,1],minDepth:.095,maxDepth:.13,maxLateral:.006,minAlignment:.98,maxSpeed:.025};
+    const gauge={type:'datum',body:'hook_gauge',object:'insert',tip:[-.04375,0,.102],target:[0,-.170,.285],tolerance:[.004,.006,.003]};
+    for(const dx of [0,.010]){
+      for(const [name,pose] of [['stand',[-.30+dx,-.06,.22]],['insert',[-.34375+dx,-.015,.2829999]]]){
+        d.qpos.set([...pose,1,0,0,0],m.jnt_qposadr[m.body_jntadr[find.body(name)]]);
+      }
+      d.qvel.fill(0);mj.mj_forward(m,d);r.contacts(m,d);
+      assert.equal(checkCooperativeGate(seated,r.observeGate(m,d,seated)),null);
+      assert.equal(checkCooperativeGate(gauge,r.observeGate(m,d,gauge)),dx?'outside-gauge-window':null);
+    }
+  }finally{d.delete();m.delete();}
+});

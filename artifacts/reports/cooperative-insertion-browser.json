@@ -4,183 +4,194 @@
   "state": {
     "phase": "complete",
     "label": "Task complete · all arms returned",
-    "stage": 45,
-    "active": true
+    "stage": 48,
+    "active": true,
+    "datumHeightMm": 284.9148154858223
   },
-  "time": 91.79999999996323,
+  "time": 96.04999999995347,
   "phaseTime": 0.9999999999976694,
   "history": [
     {
       "phase": "Arm 3 approach insert",
-      "time": 2.4999999999997464,
+      "time": 2.499999999999752,
       "observations": []
     },
     {
       "phase": "Arm 3 descend insert",
-      "time": 4.499999999999527,
+      "time": 4.499999999999532,
       "observations": []
     },
     {
       "phase": "Arm 3 grip insert",
-      "time": 5.799999999999383,
+      "time": 5.799999999999389,
       "observations": [
         {
           "bilateral": true,
           "fingerContacts": 2,
-          "aperture": 0.025365262831890438
+          "aperture": 0.025365262831890403
         }
       ]
     },
     {
       "phase": "Arm 3 lift insert",
-      "time": 7.799999999999877,
+      "time": 7.799999999999859,
       "observations": [
         {
           "bilateral": true,
           "fingerContacts": 2,
-          "aperture": 0.025365240685545777
+          "aperture": 0.025365240685545812
         }
       ]
     },
     {
       "phase": "Arm 3 transport insert",
-      "time": 10.80000000000088,
+      "time": 10.80000000000086,
       "observations": []
     },
     {
       "phase": "Arm 3 lower insert",
-      "time": 12.800000000001548,
+      "time": 12.800000000001528,
       "observations": []
     },
     {
       "phase": "Settle insert at support",
-      "time": 13.600000000001815,
+      "time": 13.600000000001796,
       "observations": []
     },
     {
       "phase": "Confirm support for insert",
-      "time": 13.900000000001915,
+      "time": 13.900000000001896,
       "observations": [
         {
           "supported": true,
-          "speed": 0.000047571075903438126
+          "speed": 0.00004757107590206393
         }
       ]
     },
     {
       "phase": "Arm 3 release insert",
-      "time": 15.100000000001508,
+      "time": 15.100000000001536,
       "observations": [
         {
           "fingerContacts": 0
         },
         {
           "supported": true,
-          "speed": 4.139044505587483e-10
+          "speed": 4.1390436089806004e-10
         }
       ]
     },
     {
       "phase": "Arm 3 clear insert",
-      "time": 17.1000000000004,
+      "time": 17.100000000000428,
       "observations": []
     },
     {
       "phase": "Arm 3 clear of insertion supply",
-      "time": 20.099999999998737,
+      "time": 20.099999999998765,
       "observations": []
     },
     {
       "phase": "Arm 1 approach stand base",
-      "time": 23.099999999997074,
+      "time": 23.099999999997102,
       "observations": []
     },
     {
       "phase": "Arm 1 engage stand base",
-      "time": 25.099999999995966,
+      "time": 25.099999999995994,
       "observations": []
     },
     {
       "phase": "Arm 1 stabilize stand",
-      "time": 26.399999999995245,
+      "time": 26.399999999995273,
       "observations": [
         {
           "bilateral": true,
           "fingerContacts": 2,
-          "aperture": 0.059943380469223
+          "aperture": 0.05994338046816536
         }
       ]
     },
     {
       "phase": "Arm 2 approach insert",
-      "time": 28.89999999999386,
+      "time": 28.899999999993888,
       "observations": []
     },
     {
       "phase": "Arm 2 descend insert",
-      "time": 30.89999999999401,
+      "time": 30.89999999999394,
       "observations": []
     },
     {
       "phase": "Arm 2 grip insert",
-      "time": 32.1999999999956,
+      "time": 32.19999999999553,
       "observations": [
         {
           "bilateral": true,
           "fingerContacts": 2,
-          "aperture": 0.025365903348222522
+          "aperture": 0.02536590334822255
         }
       ]
     },
     {
       "phase": "Arm 2 lift insert",
-      "time": 34.19999999999804,
+      "time": 34.19999999999798,
       "observations": [
         {
           "bilateral": true,
           "fingerContacts": 2,
-          "aperture": 0.025365237293332055
+          "aperture": 0.02536523729333202
         }
       ]
     },
     {
       "phase": "Arm 2 orient frame upright",
-      "time": 38.20000000000293,
+      "time": 38.200000000002866,
       "observations": []
     },
     {
       "phase": "Arm 2 align above actual socket",
-      "time": 41.2000000000066,
+      "time": 41.20000000000653,
       "observations": []
     },
     {
-      "phase": "Arm 2 insert frame into socket",
-      "time": 45.200000000011485,
+      "phase": "Arm 2 enter socket mouth",
+      "time": 42.80000000000849,
+      "observations": []
+    },
+    {
+      "phase": "Arm 2 lower hook shank",
+      "time": 45.60000000001191,
+      "observations": []
+    },
+    {
+      "phase": "Arm 2 seat the grip shoulder",
+      "time": 47.00000000001362,
       "observations": []
     },
     {
       "phase": "Confirm supported insertion",
-      "time": 46.00000000001246,
+      "time": 47.8000000000146,
       "observations": [
         {
-          "depth": 0.1069506737445135,
-          "lateral": 0.0006203453565977388,
-          "alignment": 0.9999924156762685,
+          "depth": 0.10700000048306782,
+          "lateral": 0.00012994719123302052,
+          "alignment": 0.9999999086470522,
           "supported": true,
-          "speed": 0.0002338324276462088
+          "speed": 0.000027105625995860555
         }
       ]
     },
     {
       "phase": "Arm 2 release seated frame",
-      "time": 47.400000000014174,
+      "time": 49.20000000001631,
       "observations": [
         {
-          "depth": 0.10700028405639021,
-          "lateral": 0.00021538108128824637,
-          "alignment": 0.9999999998116593,
+          "depth": 0.10700017263221212,
+          "lateral": 0.00010954546397533265,
+          "alignment": 0.9999999999566116,
           "supported": true,
-          "speed": 0.000002150240375072096
+          "speed": 0.00003775079786553794
         },
         {
           "fingerContacts": 0
@@ -189,29 +200,29 @@
     },
     {
       "phase": "Arm 2 withdraw from frame",
-      "time": 49.40000000001662,
+      "time": 51.200000000018754,
       "observations": []
     },
     {
       "phase": "Arm 2 return toward its own side",
-      "time": 51.40000000001906,
+      "time": 53.2000000000212,
       "observations": []
     },
     {
       "phase": "Arm 2 clear assembly",
-      "time": 54.40000000002273,
+      "time": 56.200000000024865,
       "observations": []
     },
     {
       "phase": "Arm 1 release stabilized stand",
-      "time": 55.600000000024195,
+      "time": 57.40000000002633,
       "observations": [
         {
-          "depth": 0.10700029047920871,
-          "lateral": 0.00021511915076486337,
-          "alignment": 0.9999999998074073,
+          "depth": 0.10700029015845358,
+          "lateral": 0.000108026374963144,
+          "alignment": 0.9999999998081445,
           "supported": true,
-          "speed": 6.473740308628023e-9
+          "speed": 7.371273535643864e-9
         },
         {
           "fingerContacts": 0
@@ -220,24 +231,24 @@
     },
     {
       "phase": "Arm 1 withdraw from base",
-      "time": 57.60000000002664,
+      "time": 59.400000000028776,
       "observations": []
     },
     {
       "phase": "Arm 1 clear dispatch zone",
-      "time": 60.600000000030306,
+      "time": 62.40000000003189,
       "observations": []
     },
     {
       "phase": "Verify assembly without robot support",
-      "time": 61.60000000003153,
+      "time": 63.40000000002956,
       "observations": [
         {
-          "depth": 0.1070002904790861,
-          "lateral": 0.00021512218135758327,
-          "alignment": 0.9999999998074084,
+          "depth": 0.10700029015832978,
+          "lateral": 0.00010803787241673947,
+          "alignment": 0.9999999998081451,
           "supported": true,
-          "speed": 4.24718268607026e-9
+          "speed": 4.251376295326755e-9
         },
         {
           "fingerContacts": 0
@@ -249,152 +260,178 @@
     },
     {
       "phase": "Arm 4 approach stand from side",
-      "time": 64.60000000002663,
+      "time": 66.40000000002257,
       "observations": []
     },
     {
       "phase": "Arm 4 engage socket stem",
-      "time": 67.60000000001963,
+      "time": 69.40000000001558,
       "observations": []
     },
     {
       "phase": "Arm 4 grip assembled stand",
-      "time": 68.9000000000166,
+      "time": 70.70000000001255,
       "observations": [
         {
           "bilateral": true,
           "fingerContacts": 2,
-          "aperture": 0.02998583194411973
+          "aperture": 0.029985831858440934
         }
       ]
     },
     {
       "phase": "Arm 4 lift assembled stand",
-      "time": 71.90000000000961,
+      "time": 73.70000000000556,
       "observations": [
         {
-          "depth": 0.10700332358841663,
-          "lateral": 0.00023312569371625356,
-          "alignment": 0.9999999807355213,
+          "depth": 0.10700332710801147,
+          "lateral": 0.00014008182715745905,
+          "alignment": 0.9999999805889666,
           "supported": true,
-          "speed": 0.0010330224213288618
+          "speed": 0.0010330568680976932
         }
       ]
     },
     {
       "phase": "Verify seated assembly during lift",
-      "time": 72.50000000000821,
+      "time": 74.30000000000416,
       "observations": [
         {
-          "depth": 0.10700361605010497,
-          "lateral": 0.00023496031270938168,
-          "alignment": 0.9999999781934519,
+          "depth": 0.10700362153430719,
+          "lateral": 0.0001420361763188148,
+          "alignment": 0.9999999780266212,
           "supported": true,
-          "speed": 0.000053932517477728485
+          "speed": 0.00005475302128970378
         }
       ]
     },
     {
-      "phase": "Arm 4 transport stand",
-      "time": 75.50000000000122,
+      "phase": "Arm 4 Carry to gauge",
+      "time": 77.799999999996,
       "observations": []
     },
     {
-      "phase": "Arm 4 lower stand",
-      "time": 77.49999999999656,
+      "phase": "Arm 4 Level above inspection nest",
+      "time": 80.49999999998971,
       "observations": []
     },
     {
-      "phase": "Settle stand at support",
-      "time": 78.2999999999947,
+      "phase": "Arm 4 Lower onto nest",
+      "time": 81.79999999998668,
       "observations": []
     },
     {
-      "phase": "Confirm support for stand",
-      "time": 78.599999999994,
+      "phase": "Arm 4 touch down",
+      "time": 82.3499999999854,
+      "observations": []
+    },
+    {
+      "phase": "Verify inspection nest support",
+      "time": 82.84999999998423,
       "observations": [
         {
           "supported": true,
-          "speed": 0.000031799965061676316
-        }
-      ]
-    },
-    {
-      "phase": "Arm 4 release stand",
-      "time": 79.7999999999912,
-      "observations": [
-        {
-          "fingerContacts": 0
+          "speed": 7.492426264264138e-7
         },
         {
+          "depth": 0.10700038703720674,
+          "lateral": 0.0000857723313177017,
+          "alignment": 0.9999999866801397,
           "supported": true,
-          "speed": 1.0310195778011227e-10
+          "speed": 0.00019194138981267918
+        }
+      ]
+    },
+    {
+      "phase": "Arm 4 release level stand",
+      "time": 84.04999999998144,
+      "observations": [
+        {
+          "supported": true,
+          "speed": 1.534987549225895e-9
+        },
+        {
+          "depth": 0.10700029088038629,
+          "lateral": 0.00011085043745729436,
+          "alignment": 0.9999999998074192,
+          "supported": true,
+          "speed": 5.806816921305549e-9
+        },
+        {
+          "fingerContacts": 0
         }
       ]
     },
     {
       "phase": "Arm 4 clear stand",
-      "time": 81.79999999998654,
+      "time": 86.04999999997678,
       "observations": []
     },
     {
       "phase": "Arm 4 withdraw below overhang",
-      "time": 83.79999999998188,
+      "time": 88.04999999997212,
       "observations": [
         {
-          "depth": 0.10700029023291587,
-          "lateral": 0.00021649779969666095,
-          "alignment": 0.9999999998093716,
+          "depth": 0.10700029088027273,
+          "lateral": 0.00011083764738896128,
+          "alignment": 0.9999999998074179,
           "supported": true,
-          "speed": 1.050776648487641e-9
+          "speed": 5.939146559373201e-9
         }
       ]
     },
     {
       "phase": "Arm 4 clear beside output",
-      "time": 85.79999999997722,
+      "time": 90.04999999996745,
       "observations": [
         {
-          "depth": 0.10700029023290428,
-          "lateral": 0.00021649819310854941,
-          "alignment": 0.9999999998093716,
+          "depth": 0.1070002908802165,
+          "lateral": 0.00011083125313632741,
+          "alignment": 0.9999999998074195,
           "supported": true,
-          "speed": 1.050777334468493e-9
+          "speed": 5.9391556249890356e-9
         }
       ]
     },
     {
       "phase": "Arm 4 rise outside assembly",
-      "time": 87.79999999997256,
+      "time": 92.0499999999628,
       "observations": [
         {
-          "depth": 0.10700029023289259,
-          "lateral": 0.00021649858653947327,
-          "alignment": 0.9999999998093719,
+          "depth": 0.10700029088015957,
+          "lateral": 0.00011082485940972373,
+          "alignment": 0.999999999807418,
           "supported": true,
-          "speed": 1.050775515943652e-9
+          "speed": 5.93916098685667e-9
         }
       ]
     },
     {
       "phase": "Arm 4 clear completed assembly",
-      "time": 90.79999999996556,
+      "time": 95.0499999999558,
       "observations": []
     },
     {
-      "phase": "Assembly complete - all arms home",
-      "time": 91.79999999996323,
+      "phase": "Inspect unloaded hook tip at the height gauge",
+      "time": 96.04999999995347,
       "observations": [
         {
-          "depth": 0.10700029023286889,
-          "lateral": 0.0002164993734584762,
-          "alignment": 0.9999999998093708,
+          "errorXYZ": [
+            -0.0003612404298880545,
+            0.000384035440473357,
+            -0.00008518451417766082
+          ]
+        },
+        {
+          "depth": 0.10700029088004649,
+          "lateral": 0.00011081207356946296,
+          "alignment": 0.9999999998074187,
           "supported": true,
-          "speed": 1.0507754876775109e-9
+          "speed": 5.9391769654161994e-9
         },
         {
           "supported": true,
-          "speed": 1.0310184054564964e-10
+          "speed": 1.0649071131253559e-9
         },
         {
           "fingerContacts": 0
@@ -403,15 +440,15 @@
           "fingerContacts": 0
         },
         {
-          "error": 1.730806555866907e-7
+          "error": 1.730335763640992e-7
         }
       ]
     }
   ],
   "metrics": {
     "maxForbiddenPenetration": 0,
-    "maxGripPenetration": 0.000058806953892637194,
-    "maxLimitedContactPenetration": 0.00005554828924313239
+    "maxGripPenetration": 0.0000588069538924963,
+    "maxLimitedContactPenetration": 0.00004074660092414279
   },
   "completedDiagnostics": {
     "contacts": 18,

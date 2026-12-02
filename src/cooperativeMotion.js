@@ -10,6 +10,7 @@ function validGate(g){
   if(g.type==='grasp')return Number.isInteger(g.arm)&&g.arm>=0&&g.arm<4;
   if(g.type==='released')return true;
   if(g.type==='height')return Number.isFinite(g.minZ);
+  if(g.type==='datum')return name(g.body)&&point(g.tip)&&point(g.target)&&point(g.tolerance)&&g.tolerance.every(v=>v>0);
   if(g.type==='upright')return point(g.axis)&&Math.abs(Math.hypot(...g.axis)-1)<.001&&Number.isFinite(g.minAlignment)&&g.minAlignment>0&&g.minAlignment<=1&&Number.isFinite(g.maxSpeed)&&g.maxSpeed>=0;
   if(g.type==='inserted')return name(g.socket)&&[g.tip,g.mouth,g.axis,g.socketAxis].every(point)&&
     [g.axis,g.socketAxis].every(a=>Math.abs(Math.hypot(...a)-1)<.001)&&
@@ -25,7 +26,7 @@ export function validateCooperativePlan(p,scene) {
   if(!Array.isArray(p.initialObjects)||p.initialObjects.some(o=>typeof o.name!=='string'||!point(o.position)))return 'Invalid initial objects';
   if(p.initialObjects.some(o=>(o.quaternion!==undefined||o.orientationTolerance!==undefined)&&
     (!Array.isArray(o.quaternion)||o.quaternion.length!==4||!o.quaternion.every(Number.isFinite)||Math.abs(Math.hypot(...o.quaternion)-1)>.001||!Number.isFinite(o.orientationTolerance)||o.orientationTolerance<=0||o.orientationTolerance>Math.PI)))return 'Invalid initial orientation';
-  if(p.contactLimits!==undefined&&(!Array.isArray(p.contactLimits)||p.contactLimits.some(l=>!l||typeof l.a!=='string'||!l.a||typeof l.b!=='string'||!l.b||l.a===l.b||!Number.isFinite(l.maxPenetration)||l.maxPenetration<=0)))return 'Invalid contact limits';
+  if(p.contactLimits!==undefined&&(!Array.isArray(p.contactLimits)||p.contactLimits.some(l=>!l||typeof l.a!=='string'||!l.a||typeof l.b!=='string'||!l.b||l.a===l.b||!Number.isFinite(l.maxPenetration)||l.maxPenetration<0)))return 'Invalid contact limits';
   if(p.initialFixtureJoints!==undefined&&(!Array.isArray(p.initialFixtureJoints)||p.initialFixtureJoints.some(j=>!j||typeof j.joint!=='string'||!j.joint||!Number.isFinite(j.position)||!Number.isFinite(j.tolerance)||j.tolerance<=0)))return 'Invalid initial fixture joints';
   if(!Array.isArray(p.phases)||!p.phases.length)return 'Empty motion';
   let previous=Array.from({length:4},()=>p.initialJoints),grip=[255,255,255,255];
@@ -56,6 +57,7 @@ export function checkCooperativeGate(g,o) {
   if(g.type==='support')return o.supported&&o.speed<.03?null:'object-not-supported';
   if(g.type==='released')return o.fingerContacts===0?null:'fingers-not-clear';
   if(g.type==='height')return o.height>=g.minZ?null:'object-not-lifted';
+  if(g.type==='datum')return point(o.errorXYZ)&&o.errorXYZ.every((v,i)=>Math.abs(v)<=g.tolerance[i])?null:'outside-gauge-window';
   if(g.type==='upright')return Number.isFinite(o.alignment)&&o.alignment>=g.minAlignment&&o.alignment<=1.000001&&Number.isFinite(o.speed)&&o.speed>=0&&o.speed<=g.maxSpeed?null:'object-not-upright';
   if(g.type==='inserted')return [o.depth,o.lateral,o.alignment,o.speed].every(Number.isFinite)&&o.supported===true&&o.depth>=g.minDepth&&o.depth<=g.maxDepth&&o.lateral<=g.maxLateral&&o.lateral>=0&&o.alignment>=g.minAlignment&&o.alignment<=1.000001&&o.speed>=0&&o.speed<=g.maxSpeed?null:'insertion-not-seated';
   if(g.type==='home')return o.error<.025?null:'arms-not-home';

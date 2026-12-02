@@ -14,9 +14,12 @@ try{
   await selector.selectOption({label:'Franka Demo6'});
   await page.waitForFunction(()=>document.documentElement.dataset.sceneKey==='frankaDemo6'&&document.documentElement.dataset.sceneStatus==='ready',null,{timeout:120000});
   await page.getByLabel('IK gizmo',{exact:true}).evaluate(e=>{if(e.checked)e.click();});
-  await page.evaluate(()=>window.robotDemo.setInspectionCamera([1.3,-1.65,1.65],[0,0,.18]));
+  const view=async name=>{
+    await page.getByRole('button',{name,exact:true}).click();
+    await page.evaluate(()=>new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(ok))));
+  };
   await page.waitForTimeout(1500);
-  await page.screenshot({path:'artifacts/screenshots/insertion-layout-2026-10-07.png'});
+  await page.screenshot({path:'artifacts/screenshots/hanger-layout-2026-12-02.png'});
   if(!process.env.STATIC_ONLY){
     const program=JSON.parse(await readFile('public/assets/franka-cooperative/insertion-motion.json','utf8'));
     await page.getByRole('button',{name:'Play task',exact:true}).click();
@@ -25,26 +28,39 @@ try{
     await page.waitForTimeout(200);
     const paused=await page.evaluate(()=>window.cooperativeMotion.time);await page.waitForTimeout(400);
     assert.equal(await page.evaluate(()=>window.cooperativeMotion.time),paused);
-    const deadline=Date.now()+25*60*1000;let stage=-1;let captured=false;
-    while(Date.now()<deadline){
-      const cur=await page.evaluate(()=>({time:window.cooperativeMotion.time,phaseTime:window.cooperativeMotion.phaseTime,stage:window.cooperativeMotion.state.stage}));
-      const left=program.phases[cur.stage].duration-cur.phaseTime;
-      const ticks=left<=0?25:Math.min(1000,Math.max(1,Math.ceil(left/.002)+1));
-      assert.equal(await page.evaluate(n=>window.cooperativeMotion.stepInspection(n),ticks),true);
-      await page.waitForFunction(t=>window.cooperativeMotion.time>=t||window.cooperativeMotion.state.phase!=='running',cur.time+(ticks-1)*.002-1e-7,{timeout:120000});
-      result=await page.evaluate(()=>{const {stepInspection,...r}=window.cooperativeMotion;return r;});
-      assert.notEqual(result.state.phase,'error',JSON.stringify(result.state));
-      if(stage!==result.state.stage){stage=result.state.stage;console.log(stage,result.state.label,result.time);}
-      if(!captured&&result.history.some(h=>h.phase==='Confirm supported insertion')){
-        await page.screenshot({path:'artifacts/screenshots/insertion-seated-2026-10-07.png'});captured=true;
+    // Batch only the Playwright round trips; all real 2-ms controller and
+    // contact updates still run in the provider, including the photographed gate.
+    const advance=async stop=>page.evaluate(async ({stop,program})=>{
+      const until=performance.now()+5*60*1000;
+      while(performance.now()<until){
+        const r=window.cooperativeMotion;
+        if(r.state.phase!=='running'||(stop&&r.history.at(-1)?.phase===stop))break;
+        const current=r.state.stage,remaining=stop?
+          program.phases.slice(current,program.phases.findIndex(p=>p.name===stop)+1).reduce((s,p)=>s+p.duration,0)-r.phaseTime:2;
+        const n=Math.min(1000,Math.max(1,Math.ceil(remaining/.002))),start=r.time;
+        if(!r.stepInspection(n))throw new Error('Inspection step rejected');
+        do {await new Promise(ok=>requestAnimationFrame(ok));}
+        while(window.cooperativeMotion.time<start+(n-1)*.002-1e-7&&window.cooperativeMotion.state.phase==='running'&&performance.now()<until);
       }
-      if(result.state.phase==='complete')break;
-    }
+      const {stepInspection,...state}=window.cooperativeMotion;return state;
+    },{stop,program});
+    result=await advance('Arm 2 align above actual socket');
+    assert.equal(result.history.at(-1)?.phase,'Arm 2 align above actual socket',JSON.stringify(result.state));
+    await view('Socket');
+    await page.screenshot({path:'artifacts/screenshots/hanger-alignment-2026-12-02.png'});
+    result=await advance('Arm 2 return toward its own side');
+    assert.equal(result.history.at(-1)?.phase,'Arm 2 return toward its own side',JSON.stringify(result.state));
+    await page.screenshot({path:'artifacts/screenshots/hanger-seated-2026-12-02.png'});
+    await view('Overview');
+    result=await advance(null);
     assert.equal(result.state.phase,'complete');assert.equal(result.history.length,program.phases.length);
+    assert.equal(await page.getByLabel('Height gauge reading').innerText(),`Gauge passed · ${result.state.datumHeightMm.toFixed(2)} mm`);
     assert.ok(result.metrics.maxForbiddenPenetration<.001);assert.ok(result.metrics.maxLimitedContactPenetration<.001);
     completedDiagnostics=await page.evaluate(()=>window.robotDemo.getPhysicsDiagnostics());
     assert.ok(completedDiagnostics.warnings.every(w=>w.count===0));
-    await page.screenshot({path:'artifacts/screenshots/insertion-complete-2026-10-07.png'});
+    await page.screenshot({path:'artifacts/screenshots/hanger-complete-2026-12-02.png'});
+    await view('Gauge');
+    await page.screenshot({path:'artifacts/screenshots/hanger-gauge-2026-12-02.png'});
     await page.getByRole('button',{name:'reset',exact:true}).click();await page.waitForFunction(()=>!window.cooperativeMotion);
     await page.getByLabel('paused',{exact:true}).evaluate(e=>{if(e.checked)e.click();});
     await selector.selectOption({label:'Franka Demo5'});

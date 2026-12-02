@@ -133,8 +133,28 @@
     0,
     0.04875
   ],
+  "gauge": {
+    "type": "datum",
+    "object": "insert",
+    "body": "hook_gauge",
+    "tip": [
+      -0.04375,
+      0,
+      0.102
+    ],
+    "target": [
+      0,
+      -0.17,
+      0.285
+    ],
+    "tolerance": [
+      0.004,
+      0.006,
+      0.003
+    ]
+  },
   "densityOverrides": {
     "insert_grip": 1000
   },
-  "note": "Source-generated geometry, no remeshing; two independent free objects. Dimensions and densities are simulation assumptions."
+  "note": "Source-generated free parts and open socket. Fixed tabletop fixtures and a noncontact hook-tip height comparator are parametric; inspection uses state geometry."
 }

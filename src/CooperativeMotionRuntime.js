@@ -68,6 +68,10 @@ export class CooperativeMotionRuntime {
       const depth=-delta.reduce((s,v,j)=>s+v*axis[j],0);
       return {depth,lateral:Math.hypot(...delta.map((v,j)=>v+depth*axis[j])),alignment:axis.reduce((s,v,j)=>s+v*insertAxis[j],0),supported:contacts.has(socket),speed};
     }
+    if(g.type==='datum'){
+      const frame=r.body(g.body),delta=worldPoint(d,id,g.tip).map((v,j)=>v-d.xpos[frame*3+j]);
+      return {errorXYZ:g.target.map((v,k)=>delta.reduce((s,x,j)=>s+x*d.xmat[frame*9+j*3+k],0)-v)};
+    }
     if(g.type==='support')return {supported:contacts.has(r.body(g.body)),speed};
     if(g.type==='inside'){
       const container=r.body(g.container),offset=vec(d.xipos,id).map((v,j)=>v-d.xpos[container*3+j]);
@@ -141,7 +145,12 @@ export class CooperativeMotionRuntime {
       this.history.push({phase:p.name,time:this.time,observations});
       this.command=sampleCooperativePhase(p,1);
       const next=this.state.stage+1;
-      if(next===this.plan.phases.length){this.state={phase:'complete',label:'Task complete · all arms returned',stage:this.state.stage,active:true};this.apply(m,d);return;}
+      if(next===this.plan.phases.length){
+        const measurement=p.gates.findIndex(g=>g.type==='datum');
+        this.state={phase:'complete',label:'Task complete · all arms returned',stage:this.state.stage,active:true,
+          ...(measurement>=0?{datumHeightMm:1000*(p.gates[measurement].target[2]+observations[measurement].errorXYZ[2])}:{})};
+        this.apply(m,d);return;
+      }
       this.phaseTime=this.waiting?0:Math.max(0,this.phaseTime-p.duration);this.waiting=false;this.loss.clear();p=this.plan.phases[next];
       this.state={phase:'running',label:p.name,stage:next,active:true};
     }

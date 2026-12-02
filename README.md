@@ -14,6 +14,12 @@ Select **Franka Demo7**, then **Play task**. The board is ready for collection a
 
 [Workcell redesign, contact checks and before/after views](docs/progress/2026-12-02-board-offloading.md) · [Original relay design and board provenance](docs/progress/2026-10-07-panel-relay.md).
 
+### Franka Demo6 — bench tool hanger assembly
+
+Select **Franka Demo6 → Play task**. Arm 3 takes the hook from a parts tray and presents it in a three-pad jig. Arm 1 steadies the socket while Arm 2 turns the hook upright and seats its shoulder. Arm 4 carries the upright hanger to the inspection nest, releases it, and clears the bench. The final reading is taken from the free hook tip against a **285 ± 3 mm** height gauge. Use **Socket** for a close-up of the joint or **Gauge** to sight along the inspection marks.
+
+[Workcell overview](artifacts/screenshots/hanger-layout-2026-12-02.png) · [Final gauge reading](artifacts/screenshots/hanger-gauge-2026-12-02.png) · [Design, contact tests and timing](docs/progress/2026-12-02-tool-hanger.md).
+
 ### Franka Demo3 / Demo4 — cooperative workcells
 
 Select either scene, then **Play task**. **Franka Demo3** presents and geometrically inspects two products with a physically held scanner, transfers and packs them, then pushes the supported order tray to dispatch (130.5 simulated seconds). **Franka Demo4** has Arms 1/3 hold the pot while Arms 2/4 load sourced carrot/tomato objects, then safely sets it down and returns all arms (71.1 seconds). Both use RoboTwin/RoboCasa assets, independent four-arm manual controls, real contacts and actuator-only motion. No barcode recognition or liquid cooking is claimed. Demo1 remains the default. See [design, verification and progress](docs/progress/2026-10-07-cooperative-workcells.md).

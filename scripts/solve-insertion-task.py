@@ -10,6 +10,9 @@ spec=importlib.util.spec_from_file_location('cooperative_solver',Path(__file__).
 base=importlib.util.module_from_spec(spec);spec.loader.exec_module(base)
 ROOT,HOME,top_rotation=base.ROOT,base.HOME,base.top_rotation
 GEOMETRY=json.loads((ROOT/'insertion-manifest.json').read_text())
+LIMITS=[{'a':'stand','b':'insert','maxPenetration':.001}]+[
+    {'a':part,'b':body,'maxPenetration':0} for part,bodies in [
+        ('stand',['hook_gauge','incoming_insert','insert_staging']),('insert',['hook_gauge','stand_support','assembly_output'])] for body in bodies]
 
 
 def inserted():
@@ -20,17 +23,26 @@ def inserted():
 class InsertionWorkcell(base.Workcell):
     def __init__(self):
         super().__init__('insertion');self.max_limited=0.
+        self.limits={frozenset((self.m.body(g['a']).id,self.m.body(g['b']).id)):g for g in LIMITS}
+        self.gauge_body=self.m.body('hook_gauge').id
         for o in self.initial:o.update(quaternion=self.d.body(o['name']).xquat.tolist(),orientationTolerance=.12)
 
     def contacts(self):
-        contacts=super().contacts();parts={self.m.body('stand').id,self.m.body('insert').id}
+        contacts=super().contacts()
         for a,b,c in contacts:
-            if {a,b}==parts:
+            if self.gauge_body in (a,b) and c.dist<0:
+                raise RuntimeError(f'Height gauge obstructed by {self.m.body(b if a==self.gauge_body else a).name}')
+            limit=self.limits.get(frozenset((a,b)))
+            if limit:
                 self.max_limited=max(self.max_limited,-float(c.dist))
-                if c.dist<-.001:raise RuntimeError(f'Insertion pair penetration {-c.dist:.6f} m')
+                if c.dist < -limit['maxPenetration']:raise RuntimeError(f"Forbidden {limit['a']}/{limit['b']} penetration {-c.dist:.6f} m")
         return contacts
 
     def gate(self,g):
+        if g['type']=='datum':
+            p,r=self.pose(g['object']);base,axes=self.pose(g['body'])
+            error=axes.T@(p+r@np.array(g['tip'])-base)-g['target']
+            return bool(np.all(np.abs(error)<=g['tolerance'])),{'errorXYZ':error.tolist()}
         if g['type']!='inserted':return super().gate(g)
         pos,rot=self.pose(g['object']);sp,sr=self.pose(g['socket'])
         axis=sr@np.array(g['socketAxis']);delta=pos+rot@np.array(g['tip'])-(sp+sr@np.array(g['mouth']))
@@ -44,7 +56,7 @@ class InsertionWorkcell(base.Workcell):
 
     def export(self):
         plan={'version':1,'scene':'insertion','initialJoints':HOME.tolist(),'initialObjects':self.initial,
-          'contactLimits':[{'a':'stand','b':'insert','maxPenetration':.001}],'phases':self.phases}
+          'contactLimits':LIMITS,'phases':self.phases}
         (ROOT/'insertion-motion.json').write_text(json.dumps(plan,separators=(',',':'))+'\n')
         report={'success':True,'engine':mujoco.mj_versionString(),'maxForbiddenPenetration':self.max_forbidden,
           'maxGripPenetration':self.max_grip,'maxLimitedContactPenetration':self.max_limited,'history':self.history}
@@ -77,7 +89,9 @@ def run(w):
     rotation=sr@upright
     w.move_object('Arm 2 align above actual socket',1,'insert',mouth+[0,0,.035]-rotation@tip,rotation,3)
     # Lower until the source grip shoulder rests on the real four-wall rim.
-    w.move_object('Arm 2 insert frame into socket',1,'insert',mouth+[0,0,-.107]-rotation@tip,rotation,4)
+    w.move_object('Arm 2 enter socket mouth',1,'insert',mouth+[0,0,-.012]-rotation@tip,rotation,1.6)
+    w.move_object('Arm 2 lower hook shank',1,'insert',mouth+[0,0,-.100]-rotation@tip,rotation,2.8)
+    w.move_object('Arm 2 seat the grip shoulder',1,'insert',mouth+[0,0,-.1074]-rotation@tip,rotation,1.4)
     w.phase('Confirm supported insertion',.8,gates=[inserted()])
     w.phase('Arm 2 release seated frame',1.4,grippers={1:255},carry={0:'stand'},gates=[inserted(),{'type':'released','object':'insert'}])
     del w.holds[1]
@@ -99,7 +113,20 @@ def run(w):
     w.holds[3]='stand'
     w.phase('Arm 4 lift assembled stand',3,{3:(point+[0,0,.06],side_rotation)},gates=[inserted()])
     w.phase('Verify seated assembly during lift',.6,gates=[inserted()])
-    w.place(3,'stand',[-.30,-.06],.22,'assembly_output')
+    # Between waypoints reobserve the stand, not just a TCP offset: the
+    # tall rack can tilt under load in a side grip. Level it before docking.
+    landing=np.array([-.30,-.06,.220])
+    for name,h,t in [('Carry to gauge',.105,3.5),('Level above inspection nest',.010,2.7),('Lower onto nest',.0003,1.3)]:
+        w.move_object('Arm 4 '+name,3,'stand',landing+[0,0,h],np.eye(3),t)
+    supported={'type':'support','object':'stand','body':'assembly_output'}
+    for i in range(5):
+        if w.gate(supported)[0]:break
+        w.move_object('Arm 4 touch down',3,'stand',landing-[0,0,.0005*(i+1)],np.eye(3),.55)
+    w.phase('Verify inspection nest support',.5,gates=[supported,inserted()])
+    w.phase('Arm 4 release level stand',1.2,grippers={3:255},carry={},
+            gates=[supported,inserted(),{'type':'released','object':'stand'}])
+    del w.holds[3]
+    w.phase('Arm 4 clear stand',2,{3:(w.tcp(3)+[0,0,.12],w.rot(3))},touch={3:'stand'})
     # Clear the overhanging L before rotating the wrist. A direct joint-space
     # HOME sweeps through the assembly even when the starting TCP is clear.
     for name,delta in [('Arm 4 withdraw below overhang',[-.06,0,-.08]),
@@ -107,7 +134,7 @@ def run(w):
                        ('Arm 4 rise outside assembly',[0,0,.22])]:
         w.phase(name,2,{3:(w.tcp(3)+delta,w.rot(3))},gates=[inserted()])
     w.phase('Arm 4 clear completed assembly',3,joint_targets={3:HOME})
-    w.phase('Assembly complete - all arms home',1,gates=[inserted(),{'type':'support','object':'stand','body':'assembly_output'},
+    w.phase('Inspect unloaded hook tip at the height gauge',1,gates=[GEOMETRY['gauge'],inserted(),{'type':'support','object':'stand','body':'assembly_output'},
       {'type':'released','object':'stand'},{'type':'released','object':'insert'},{'type':'home'}])
     w.export()
 

@@ -12,5 +12,12 @@ export function CooperativeWorkcellPanel({scene,state,ready,paused,onRun}:{scene
     <p role="status">{state.label}{paused?' · Paused':''}</p>
     {state.reason&&<p className="cooperative-panel__error">{state.reason}. {state.active?'Reset to restore manual control.':'Manual scene inspection remains available.'}</p>}
     <small>{cell.note}</small>
+    {scene==='insertion'&&state.phase==='complete'&&state.datumHeightMm!==undefined&&
+      <output aria-label="Height gauge reading">Gauge passed · {state.datumHeightMm.toFixed(2)} mm</output>}
+    {scene==='insertion'&&<div className="hanger-views" role="group" aria-label="Inspection views">
+      <button disabled={!ready} onClick={()=>window.robotDemo?.setInspectionCamera(cell.camera.position,cell.orbitTarget)}>Overview</button>
+      <button disabled={!ready} onClick={()=>window.robotDemo?.setInspectionCamera([-.57,-.18,.51],[0,-.015,.285])}>Socket</button>
+      <button disabled={!ready} onClick={()=>window.robotDemo?.setInspectionCamera([-.3875,-.79,.385],[-.3875,0,.385])}>Gauge</button>
+    </div>}
   </aside>;
 }
