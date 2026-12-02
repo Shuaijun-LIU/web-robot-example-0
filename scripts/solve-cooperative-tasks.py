@@ -95,12 +95,14 @@ class Workcell:
         if kind=='inside':
             container=m.body(g['container']).id;relative=d.xmat[container].reshape(3,3).T@(d.xipos[id]-d.xpos[container])
             o={'relative':relative.tolist(),'supported':container in touch,'speed':speed}
-            return o['supported'] and speed<.04 and np.linalg.norm(relative[:2])<g['radius'] and g['minZ']<=relative[2]<=g['maxZ'],o
+            return o['supported'] and speed<.04 and np.linalg.norm(relative[:2])<g['radius'] and g['minZ']<=relative[2]<=g['maxZ'] and g.get('minX',-np.inf)<=relative[0]<=g.get('maxX',np.inf),o
         if kind=='scan':
             sp,sr=self.pose(g['scanner']);op,orr=self.pose(g['object']);axis=sr@np.array(g['axis'])
             delta=op+orr@np.array(g['target'])-(sp+sr@np.array(g['origin']));distance=float(delta@axis)
             o={'distance':distance,'offAxis':float(np.linalg.norm(delta-distance*axis)),'facing':float(-(orr@np.array(g['normal']))@axis)}
-            return .025<=distance<=.09 and o['offAxis']<.02 and o['facing']>.9,o
+            from checkout_optics import read
+            o['decodedSku']=read(self,g)
+            return .025<=distance<=.09 and o['offAxis']<.02 and o['facing']>.9 and o['decodedSku']==g['expectedSku'],o
         raise ValueError(g)
 
     def phase(self,name,duration,targets=None,grippers=None,touch=None,carry=None,gates=None,joint_targets=None,settle_timeout=0.):
@@ -187,6 +189,7 @@ class Workcell:
 
 
 def scan(w):
+    from checkout_optics import SKUS
     # Grasp annotation from RoboTwin scanner model_data0, transformed with the
     # same Y-up→Z-up conversion as the imported mesh.
     sp,sr=w.pose('scanner');scanner_grasp=sp+sr@np.array([0,.0115912,.048668])
@@ -198,18 +201,19 @@ def scan(w):
         bp,_=w.pose(box)
         w.pick(0,box,bp+[0,0,grasp_z],top_rotation(np.pi))
         w.move_object(f'Present {box}',0,box,[0,-.10,.25],np.eye(3))
-        gate={'type':'scan','object':box,'scanner':'scanner','origin':[0,-.0497656,.0500392],
-              'axis':[0,-1,0],'target':[width,0,grasp_z-.01],'normal':[1,0,0]}
+        gate={'type':'scan','object':box,'scanner':'scanner','origin':[0,-.064,.0500392],
+              'axis':[0,-1,0],'target':[width,0,grasp_z-.01],'normal':[1,0,0],'expectedSku':SKUS[box]}
         bp,br=w.pose(box);target=bp+br@np.array(gate['target'])
         scanner_pos=target+[.055,0,0]-body_rotation@np.array(gate['origin'])
-        w.move_object(f'Inspect {box}',1,'scanner',scanner_pos,body_rotation,gates=[gate])
+        w.move_object(f'Align reader with {box}',1,'scanner',scanner_pos,body_rotation)
+        w.phase(f'Inspect {box}',.45,gates=[gate])
         w.phase('Scanner clear of transfer lane',2,{1:([.335,-.16,.32],top_rotation(np.pi))})
         w.place(0,box,[0,0],.1205,'handoff')
         w.phase('Arm 1 clear of handoff',2.5,joint_targets={0:HOME})
         bp,_=w.pose(box)
         w.pick(2,box,bp+[0,0,grasp_z],top_rotation(0))
         tp,_=w.pose('order_tray')
-        w.place(2,box,[tp[0]+slot,tp[1]],tp[2]+.009,'order_tray')
+        w.place(2,box,[tp[0]+slot,tp[1]],tp[2]+.0034,'order_tray')
         w.phase('Arm 3 clear of packing area',2.5,joint_targets={2:HOME})
     w.place(1,'scanner',[.32,-.16],.11575,'scanner_dock')
     w.phase('Arm 2 return home',2.5,joint_targets={1:HOME})
@@ -220,12 +224,14 @@ def scan(w):
     w.phase('Arm 4 lower behind tray',2,{3:(point,tray_push_rotation)},touch={3:'order_tray'})
     # Two separated fingertips push the outside wall; this is explicitly a
     # supported push, not a grasp or an airborne carry. No carry gate is used.
-    end=point+np.array([-.4-tp[0],-.16-tp[1]-.025,0])
+    end=point+np.array([-.32-tp[0],-.16-tp[1]-.014,0])
     w.phase('Arm 4 push loaded tray to dispatch',7,{3:(end,tray_push_rotation)},touch={3:'order_tray'},gates=[{'type':'support','object':'order_tray','body':'dispatch'}])
     w.phase('Arm 4 clear dispatched tray',2,{3:(end+[0,.04,.15],tray_push_rotation)},touch={3:'order_tray'},gates=[{'type':'released','object':'order_tray'}])
     w.phase('Order complete - all arms home',3,joint_targets={a:HOME for a in range(4)},gates=[
-        {'type':'inside','object':box,'container':'order_tray','radius':.13,'minZ':.005,'maxZ':.085}
-        for box in ['tea_box','coffee_box']]+[{'type':'home'},{'type':'support','object':'order_tray','body':'dispatch'}])
+        {'type':'inside','object':box,'container':'order_tray','radius':.13,'minZ':.005,'maxZ':.085,
+         'minX':-.13 if box=='tea_box' else .025,'maxX':-.025 if box=='tea_box' else .13}
+        for box in ['tea_box','coffee_box']]+[{'type':'home'},{'type':'inside','object':'order_tray','container':'dispatch','radius':.021,'minZ':.005,'maxZ':.04},
+        {'type':'support','object':'scanner','body':'scanner_dock'},{'type':'support','object':'order_tray','body':'dispatch'}])
 
 
 def main():

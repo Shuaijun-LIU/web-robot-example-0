@@ -34,7 +34,9 @@ test('inside and scan gates reject the wrong geometric destination',()=>{
   assert.ok(checkCooperativeGate({type:'inside',radius:.065,minZ:0,maxZ:.11},{relative:[.15,0,.05],supported:true,speed:0}));
   assert.equal(checkCooperativeGate({type:'inside',radius:.065,minZ:0,maxZ:.11},{relative:[.02,0,.04],supported:true,speed:0}),null);
   assert.ok(checkCooperativeGate({type:'scan'},{distance:.05,offAxis:.05,facing:1}));
-  assert.equal(checkCooperativeGate({type:'scan'},{distance:.05,offAxis:.005,facing:.98}),null);
+  const pose={distance:.05,offAxis:.005,facing:.98};
+  assert.equal(checkCooperativeGate({type:'scan'},pose),'unreadable-or-wrong-SKU');
+  assert.equal(checkCooperativeGate({type:'scan',expectedSku:'25031010'},{...pose,decodedSku:'25031010'}),null);
 });
 test('static hosting HTML and HTTP errors are reported before JSON parsing',async()=>{
   await assert.rejects(loadCooperativePlan(async()=>new Response('<html>Missing</html>',{status:404}),'scan','/motion.json'),/HTTP 404/);

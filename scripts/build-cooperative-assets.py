@@ -197,7 +197,9 @@ class Package:
         self.object(w,'scan','tea_box','tea',[-.28,-.34,.116],.09)
         self.object(w,'scan','coffee_box','coffee',[-.10,-.34,.116],.10)
         self.object(w,'scan','scanner','scanner',[.32,-.16,.120],.13,yaw=-90)
-        self.object(w,'scan','order_tray','tray',[-.28,.25,.116],.12)
+        self.object(w,'scan','order_tray','tray',[-.32,.25,.116],.12)
+        from checkout_bench import install
+        install(root,self.out/'assets')
         save(root,self.out/'scan.xml')
 
     def pot(self):

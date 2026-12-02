@@ -1,6 +1,7 @@
 import {validateCooperativePlan,sampleCooperativePhase,checkCooperativeGate} from './cooperativeMotion.js';
 import {consumeMujocoContacts} from './mujocoContact.js';
 import {PantryScale} from './pantryScale.js';
+import {readCheckoutLabel} from './checkoutOptics.js';
 
 const pair=(a,b)=>a<b?`${a}:${b}`:`${b}:${a}`;
 const vec=(array,id)=>Array.from(array.slice(id*3,id*3+3));
@@ -14,7 +15,7 @@ export class CooperativeMotionRuntime {
     this.plan=plan;this.find=find;this.reset();
   }
   reset(){
-    this.scale=null;this.weighed={};
+    this.scale=null;this.weighed={};this.receipt={};
     this.state={phase:'ready',label:'Ready',stage:0};this.time=0;this.phaseTime=0;this.previous=null;this.refs=null;
     this.history=[];this.metrics={maxForbiddenPenetration:0,maxGripPenetration:0};this.loss=new Map();this.touching=new Map();this.waiting=false;
   }
@@ -85,7 +86,8 @@ export class CooperativeMotionRuntime {
     if(g.type==='scan'){
       const scanner=r.body(g.scanner),origin=worldPoint(d,scanner,g.origin),axis=rotated(d.xmat,scanner,g.axis),target=worldPoint(d,id,g.target),normal=rotated(d.xmat,id,g.normal);
       const delta=target.map((v,j)=>v-origin[j]),distance=delta.reduce((s,v,j)=>s+v*axis[j],0);
-      return {distance,offAxis:Math.hypot(...delta.map((v,j)=>v-distance*axis[j])),facing:-normal.reduce((s,v,j)=>s+v*axis[j],0)};
+      return {distance,offAxis:Math.hypot(...delta.map((v,j)=>v-distance*axis[j])),facing:-normal.reduce((s,v,j)=>s+v*axis[j],0),
+        ...(g.expectedSku?{decodedSku:readCheckoutLabel(this.find.module,m,d,g,r.body)}:{})};
     }
     return {};
   }
@@ -149,6 +151,7 @@ export class CooperativeMotionRuntime {
       }}
       for(let i=0;i<p.gates.length;i++){
         const kind=p.gates[i].type;
+        if(kind==='scan'&&p.gates[i].expectedSku)this.receipt={readSkus:[...(this.receipt.readSkus??[]),observations[i].decodedSku]};
         if(kind==='tare-scale'){this.scale.tare=observations[i].grossGrams;observations[i].netGrams=0;}
         if(kind==='tare-scale'||kind==='net-load')this.weighed={scale:{tareGrams:this.scale.tare,netGrams:observations[i].netGrams}};
       }
@@ -158,13 +161,13 @@ export class CooperativeMotionRuntime {
       if(next===this.plan.phases.length){
         const measurement=p.gates.findIndex(g=>g.type==='datum');
         const hob=this.plan.scene==='pot'?p.gates.findIndex(g=>g.type==='inside'&&g.container==='cold_hob'):-1;
-        this.state={phase:'complete',label:this.scale?'Order verified · all arms home':'Task complete · all arms returned',stage:this.state.stage,active:true,...this.weighed,
+        this.state={phase:'complete',label:this.receipt.readSkus?'Released for pickup · all arms home':this.scale?'Order verified · all arms home':'Task complete · all arms returned',stage:this.state.stage,active:true,...this.weighed,...this.receipt,
           ...(hob>=0?{burnerOffsetMm:1000*Math.hypot(...observations[hob].relative.slice(0,2))}:{}),
           ...(measurement>=0?{datumHeightMm:1000*(p.gates[measurement].target[2]+observations[measurement].errorXYZ[2])}:{})};
         this.apply(m,d);return;
       }
       this.phaseTime=this.waiting?0:Math.max(0,this.phaseTime-p.duration);this.waiting=false;this.loss.clear();p=this.plan.phases[next];
-      this.state={phase:'running',label:p.name,stage:next,active:true,...this.weighed};
+      this.state={phase:'running',label:p.name,stage:next,active:true,...this.weighed,...this.receipt};
     }
     this.command=sampleCooperativePhase(p,this.phaseTime/p.duration);this.apply(m,d);
   }

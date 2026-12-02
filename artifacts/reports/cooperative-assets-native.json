@@ -6,31 +6,31 @@
       "actuators": 32,
       "maxRobotPenetration": 2.6020852139652106e-18,
       "lastSecondObjectDrift": {
-        "tea_box": 2.3142393985336157e-06,
-        "coffee_box": 1.6211047103168156e-13,
-        "scanner": 3.034227461456219e-08,
-        "order_tray": 0.0
+        "tea_box": 1.8049295884759534e-05,
+        "coffee_box": 2.9592798344006667e-07,
+        "scanner": 8.24019770954849e-08,
+        "order_tray": 1.0121483778715058e-11
       },
       "positions": {
         "tea_box": [
-          -0.2800012801042391,
-          -0.33999941093667174,
-          0.11456126506614801
+          -0.280001542579862,
+          -0.3399951327450723,
+          0.1139310473108496
         ],
         "coffee_box": [
-          -0.0999999618472715,
-          -0.33999997018260986,
-          0.11460853323619791
+          -0.09999999994472239,
+          -0.3399999993752154,
+          0.11397621850312144
         ],
         "scanner": [
-          0.31998244759473027,
-          -0.15998313101074807,
-          0.1157439118519284
+          0.32000795790338327,
+          -0.1599816954729696,
+          0.11574389501051298
         ],
         "order_tray": [
-          -0.2799996702690155,
-          0.25000004623136923,
-          0.11669146660422763
+          -0.3200002191299549,
+          0.2500004014578695,
+          0.11397077941471735
         ]
       }
     },
@@ -111,7 +111,7 @@
       "collisionPieces": 1
     }
   },
-  "alignmentScope": "Packaged source decomposition bounds. Demo4 has dedicated contact fits; measure actual finger/visible geometry with test/cooperative-wasm.test.mjs.",
+  "alignmentScope": "Packaged source decomposition bounds. Demos 3 and 4 have dedicated contact fits; test/cooperative-wasm.test.mjs measures real finger contacts against visible mesh surfaces.",
   "cavityProbe": {
     "heightAbovePotOrigin": 0.02183858825597522,
     "supportedByPot": true

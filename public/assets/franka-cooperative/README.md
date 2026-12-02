@@ -1,9 +1,15 @@
 # Cooperative workcell assets
 
-This self-contained package serves Franka Demo3 (product inspection/packing),
+This self-contained package serves Franka Demo3 (scan-to-collect checkout),
 Franka Demo4 (two-arm pot support with solid ingredient loading),
 Franka Demo5 (drawer access and order kitting), and Franka Demo6 (supported
 insertion and dispatch).
+
+## Franka Demo3: scan-to-collect checkout
+
+The four RoboTwin meshes and original carton artwork are retained. Demo3 adds printed EAN-8 labels on the presented faces, a smoked optical window on the scan head, a moulded intake bin, lined transfer nest, weighted reader cradle, divided tray and passive pickup track. The cartons use their visible mesh hulls; the open tray is represented by 25 local pieces from its visible surface. No fixture drives the tray.
+
+The slip track finish is adapted from the RoboCasa Team's `robocasa/models/assets/textures/steel-brushed.png` ([project and asset license](https://github.com/robocasa/robocasa#license), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)); original SHA-256 `43f30e7a2d0e8085aa15f58623b1753a003f93e5fe336eeaf65c146f955a81d5`. The packaged image is grayscale with reduced contrast for a satin finish. See [workflow, validation and reproduction](../../../docs/progress/2026-12-02-scan-to-collect.md).
 
 ## Franka Demo6: source-generated insertion components
 
@@ -91,11 +97,11 @@ No weld, magnet, object-following constraint or scripted free-body pose is used.
 
 The pot's collision cavity is tested by dropping a physical probe and requiring
 it to rest on the inner floor below the rim. A whole-pot convex hull is never
-used. Barcode inspection is a geometric pose gate, not image recognition.
+used. Barcode inspection decodes the printed stripes from an ideal first-surface optical line scan; it is not an RGB camera perception model.
 
 `scan-motion.json` and `pot-motion.json` contain verified actuator programs.
-Inspection reuses scanner `model_data0.json` functional point 1 (the optical
-head center), with its transformed local -Y direction facing the product.
+Inspection uses the source scan-head annotation and its transformed local
+-Y direction; the line originates at the exterior window facing the product.
 Demo3 dispatch is a two-fingertip outside-wall push along a continuous support
 bed, not an airborne tray grasp. Demo4 keeps two real bilateral handle grasps
 during loading and reverses the insertion corridor to release the handle loops.
@@ -105,7 +111,7 @@ during loading and reverses the insertion corridor to release the handle loops.
 Use the existing MuJoCo Menagerie, RoboTwin and RoboCasa asset checkouts:
 
 ```bash
-uv run --with trimesh --with pillow python scripts/build-cooperative-assets.py \
+uv run --with trimesh --with pillow --with scipy --with shapely python scripts/build-cooperative-assets.py \
   --menagerie PATH_TO_MENAGERIE --robotwin PATH_TO_ROBOTWIN \
   --robocasa-objects PATH_TO_ROBOCASA_OBJECTS
 uv run --with 'mujoco==3.3.7' --with trimesh --with pillow \

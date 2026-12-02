@@ -5,10 +5,11 @@ const common={
   camera:{position:[2.1,-2.1,2.6],fov:42},orbitTarget:[0,0,.24],
 };
 export const COOPERATIVE_WORKCELLS={
-  scan:{...common,key:'frankaDemo3',sceneFile:'scan.xml',title:'Product inspection & packing',
-    description:'Present two products, inspect their faces with a handheld scanner, then pack and dispatch the order.',
-    roles:['Present products','Operate scanner','Pack inspected items','Manage order tray'],
-    note:'Inspection uses a geometric pose gate; no barcode decoding is claimed.'},
+  scan:{...common,key:'frankaDemo3',sceneFile:'scan.xml',title:'Scan-to-collect checkout',
+    camera:{position:[.89,-1.53,1.57],fov:41},orbitTarget:[-.055,-.015,.20],
+    description:'Scan one tea and one coffee, pack them in separate bays, then slide the order to pickup.',
+    roles:['Present each barcode','Read codes & dock reader','Pack verified items','Push tray to pickup'],
+    note:'The receipt records the codes read from the cartons.'},
   pot:{...common,key:'frankaDemo4',sceneFile:'pot.xml',title:'Vegetable stock prep',
     camera:{position:[.80,-1.76,1.78],fov:41},orbitTarget:[-.025,.035,.18],
     description:'Load one carrot and one tomato, then carry the stockpot from the wooden trivet to the cold burner.',

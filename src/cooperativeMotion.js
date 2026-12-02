@@ -20,7 +20,7 @@ function validGate(g){
     g.minDepth>0&&g.maxDepth>g.minDepth&&g.maxLateral>0&&g.minAlignment>0&&g.minAlignment<=1&&g.maxSpeed>=0;
   if(g.type==='support')return name(g.body);
   if(g.type==='inside')return name(g.container)&&Number.isFinite(g.radius)&&g.radius>0&&Number.isFinite(g.minZ)&&Number.isFinite(g.maxZ)&&g.minZ<g.maxZ&&((g.minX===undefined&&g.maxX===undefined)||([g.minX,g.maxX].every(Number.isFinite)&&g.minX<g.maxX));
-  if(g.type==='scan')return name(g.scanner)&&[g.origin,g.axis,g.target,g.normal].every(point)&&Math.abs(Math.hypot(...g.axis)-1)<.001&&Math.abs(Math.hypot(...g.normal)-1)<.001;
+  if(g.type==='scan')return typeof g.expectedSku==='string'&&/^\d{8}$/.test(g.expectedSku)&&name(g.scanner)&&[g.origin,g.axis,g.target,g.normal].every(point)&&Math.abs(Math.hypot(...g.axis)-1)<.001&&Math.abs(Math.hypot(...g.normal)-1)<.001;
   return false;
 }
 export function validateCooperativePlan(p,scene) {
@@ -73,7 +73,10 @@ export function checkCooperativeGate(g,o) {
   if(g.type==='inserted')return [o.depth,o.lateral,o.alignment,o.speed].every(Number.isFinite)&&o.supported===true&&o.depth>=g.minDepth&&o.depth<=g.maxDepth&&o.lateral<=g.maxLateral&&o.lateral>=0&&o.alignment>=g.minAlignment&&o.alignment<=1.000001&&o.speed>=0&&o.speed<=g.maxSpeed?null:'insertion-not-seated';
   if(g.type==='home')return o.error<.025?null:'arms-not-home';
   if(g.type==='inside')return o.supported&&o.speed<.04&&Math.hypot(o.relative[0],o.relative[1])<g.radius&&o.relative[2]>=g.minZ&&o.relative[2]<=g.maxZ&&(g.minX===undefined||(o.relative[0]>=g.minX&&o.relative[0]<=g.maxX))?null:'outside-destination';
-  if(g.type==='scan')return o.distance>=.025&&o.distance<=.09&&o.offAxis<.02&&o.facing>.9?null:'scan-pose-mismatch';
+  if(g.type==='scan'){
+    if(!(o.distance>=.025&&o.distance<=.09&&o.offAxis<.02&&o.facing>.9))return 'scan-pose-mismatch';
+    return g.expectedSku&&g.expectedSku===o.decodedSku?null:'unreadable-or-wrong-SKU';
+  }
   return 'unknown-gate';
 }
 export async function loadCooperativePlan(fetcher,scene,url,signal) {

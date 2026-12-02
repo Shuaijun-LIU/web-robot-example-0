@@ -106,6 +106,8 @@ def main():
     root=ET.parse(out/'scan.xml').getroot();root.set('model','Four Panda drawer kitting')
     world=root.find('worldbody');assets=root.find('asset')
     for body in list(world.findall('body')):world.remove(body)
+    for el in list(assets):
+        if el.get('name','').startswith(('checkout_','pantry_')):assets.remove(el)
     wood=assetroot/'textures/wood/wood_grain_1.png'
     with Image.open(wood) as image:
         image.convert('RGB').resize((512,512),Image.Resampling.LANCZOS).save(out/'assets/pantry-wood.png')
@@ -127,6 +129,8 @@ def main():
                              ('order_tray','tray',[0,0],.12)]:
         original='order_tray' if asset=='tray' else asset+'_box'
         body=copy.deepcopy(old_world.find(f"body[@name='{original}']"));body.set('name',name)
+        for g in list(body.findall('geom')):
+            if g.get('name','').startswith(('print_','tray_divider')):body.remove(g)
         body.find('freejoint').set('name',name+'_free')
         bottom=fixtures[0]['floorHeight']+.001 if asset!='tray' else .136
         yaw=90 if asset=='tea' else 0

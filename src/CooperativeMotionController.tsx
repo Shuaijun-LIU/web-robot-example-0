@@ -1,5 +1,5 @@
 import {useEffect,useRef} from 'react';
-import {findBodyByName,findJointByName,findSensorByName,useBeforePhysicsStep,useMujoco} from 'mujoco-react';
+import {findBodyByName,findJointByName,findSensorByName,useBeforePhysicsStep,useMujoco,useMujocoWasm} from 'mujoco-react';
 import {loadCooperativePlan,requestCooperativeInspectionSteps} from './cooperativeMotion.js';
 import type {CooperativePlan,CooperativeState} from './cooperativeMotion.js';
 import type {CooperativeScene} from './cooperativeWorkcells.js';
@@ -8,7 +8,7 @@ import {CooperativeMotionRuntime} from './CooperativeMotionRuntime.js';
 declare global {interface Window {cooperativeMotion?:{scene:CooperativeScene;state:CooperativeState;time:number;phaseTime:number;history:unknown[];metrics:Record<string,number>;stepInspection?:(ticks:number)=>boolean}}}
 
 export function CooperativeMotionController({scene,requestId,resetGeneration,onStateChange}:{scene:CooperativeScene;requestId:number;resetGeneration:number;onStateChange:(s:CooperativeState)=>void}) {
-  const simulation=useMujoco();
+  const simulation=useMujoco(),{mujoco}=useMujocoWasm();
   const plan=useRef<CooperativePlan|null>(null),runtime=useRef<CooperativeMotionRuntime|null>(null),lastRequest=useRef(requestId);
   const lastState=useRef<CooperativeState|null>(null),callback=useRef(onStateChange);callback.current=onStateChange;
   useEffect(()=>{
@@ -25,7 +25,7 @@ export function CooperativeMotionController({scene,requestId,resetGeneration,onS
     if(requestId>lastRequest.current){
       lastRequest.current=requestId;if(!plan.current)return;
       try{
-        runtime.current=new CooperativeMotionRuntime(plan.current,{body:n=>findBodyByName(m,n),joint:n=>findJointByName(m,n),sensor:n=>findSensorByName(m,n)});
+        runtime.current=new CooperativeMotionRuntime(plan.current,{body:n=>findBodyByName(m,n),joint:n=>findJointByName(m,n),sensor:n=>findSensorByName(m,n),module:mujoco});
         runtime.current.start(m,d);
       }catch(error){runtime.current=null;callback.current({phase:'error',label:'Cannot start motion',stage:0,reason:String(error)});}
     }

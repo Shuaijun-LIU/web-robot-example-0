@@ -32,9 +32,11 @@ Select **Franka Demo4 → Play task**. Arms 2 and 4 load a carrot and a tomato w
 
 [Loading close-up](artifacts/screenshots/stockpot-load-2026-12-02.png) · [Final placement](artifacts/screenshots/stockpot-seated-2026-12-02.png) · [Design, sources and contact verification](docs/progress/2026-12-02-stockpot.md).
 
-### Franka Demo3 — product inspection & packing
+### Franka Demo3 — scan-to-collect checkout
 
-Select **Franka Demo3 → Play task**. The arms present and geometrically inspect two products with a physically held scanner, then pack them and push the order tray to dispatch (130.5 simulated seconds). No barcode decoding is claimed. See [design and verification](docs/progress/2026-10-07-cooperative-workcells.md).
+Select **Franka Demo3 → Play task**. Arm 1 presents each carton while Arm 2 aims the handheld reader at its printed barcode. The receipt fills from the decoded lines. Arm 3 picks up each verified item from the transfer pad and packs its assigned bay. Arm 4 slides the loaded tray to pickup; the scanner goes back in its cradle. Use **Intake**, **Reader**, and **Pickup** for close inspection.
+
+[Packaging & intake](artifacts/screenshots/checkout-intake-2026-12-02.png) · [Reading a carton](artifacts/screenshots/checkout-read-2026-12-02.png) · [Order at pickup](artifacts/screenshots/checkout-dispatch-2026-12-02.png) · [Design and physical checks](docs/progress/2026-12-02-scan-to-collect.md).
 
 ### Franka Demo2 — four-arm physical egg sorting
 
