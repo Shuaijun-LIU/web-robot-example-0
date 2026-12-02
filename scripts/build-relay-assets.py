@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
-"""Source-mesh-only payload and obstacle conversion for Demo7; CPU-only."""
+"""Build Demo7's sourced board and tabletop offloading fixtures; CPU-only."""
 import argparse
-import copy
 import hashlib
 import importlib.util
 import json
 import shutil
 from pathlib import Path
-import xml.etree.ElementTree as ET
+from relay_fixtures import fixtures
 import numpy as np
 import trimesh
 
@@ -37,30 +36,17 @@ def main():
             name=f'{key}-{kind}{path.suffix}';shutil.copy2(path,sources/name)
             records.append({'file':name,'source':f'RoboTwin/{folder}/{path.relative_to(args.objects/folder)}',
               'sha256':hashlib.sha256(path.read_bytes()).hexdigest()})
-    root,world=package.scene('relay',['relay_panel','relay_block'])
+    root,world=package.scene('relay',['relay_panel'])
     for f in world.findall('frame'):
         x,y,z=map(float,f.get('pos').split());f.set('pos',text([x*.85/.78,y*.85/.78,z]))
-    package.pad(world,'panel_start',0,-.05,.12,.10,height=.12)
-    package.pad(world,'panel_output',0,.38,.12,.10,height=.12)
+    fixtures(root.find('asset'),world)
     package.object(world,'relay','panel','relay_panel',[0,-.05,.222],.9)
-    # Sourced cube stacks: tall outer posts require payload elevation; the
-    # lower center leaves physical palm access for the north donor.
-    for i,x in enumerate([-.10,0,.10]):
-        b=package.object(world,'relay',f'barrier_{i}','relay_block',[x,.16,.1],.3)
-        b.remove(b.find('freejoint'));b.remove(b.find('inertial'))
-        if i!=1:
-            for level in [1,2]:
-                for geom in list(b.findall('geom'))[:2]:
-                    extra=copy.deepcopy(geom);extra.set('pos',text([0,0,level*.05]))
-                    if extra.get('name'):extra.set('name',extra.get('name')+f'_level{level}')
-                    b.append(extra)
-    package.manifest['scenes']['relay']['objects']=[o for o in package.manifest['scenes']['relay']['objects'] if o['name']=='panel']
     save(root,out/'relay.xml')
     manifest={'version':1,'sources':records,'assets':package.manifest['assets'],'armRingRadius':.85,
       'panelMass':.9,'panelInitial':[0,-.05,.222],'obstacles':[f'barrier_{i}' for i in range(3)],
       'license':'RoboTwin official asset distribution MIT; see licenses/RoboTwin.txt',
       'licenseSource':'https://huggingface.co/datasets/TianxingChen/RoboTwin2.0/blob/main/README.md',
-      'note':'Source visuals/textures retained; two visible support pads; no custom grip fixture. Mass is a simulation assumption.'}
+      'note':'RoboTwin board on a stationary twin-track roller bed, two urethane stops and a rubber-lined transfer skid. Fixed workholding hardware is parametrically modeled. The original block asset is archived. Panel mass is a simulation assumption.'}
     (out/'relay-manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
     common=json.loads((out/'manifest.json').read_text());common['scenes']['relay']=package.manifest['scenes']['relay']
     common['assets'].update(package.manifest['assets']);(out/'manifest.json').write_text(json.dumps(common,indent=2)+'\n')

@@ -7,8 +7,8 @@
     "stage": 21,
     "active": true
   },
-  "time": 48.90000000001655,
-  "phaseTime": 1.000000000022395,
+  "time": 48.90000000001636,
+  "phaseTime": 1.0000000000221534,
   "history": [
     {
       "phase": "Approach panel edges 1,3",
@@ -22,249 +22,249 @@
     },
     {
       "phase": "Arms 1 and 3 establish donor grips",
-      "time": 6.999999999999775,
+      "time": 6.999999999999715,
       "observations": [
         {
           "bilateral": true,
           "fingerContacts": 2,
-          "aperture": 0.043472596450820036
+          "aperture": 0.043460924274891184
         },
         {
           "bilateral": true,
           "fingerContacts": 2,
-          "aperture": 0.04348827056863046
+          "aperture": 0.04345269356063637
         },
         {
-          "alignment": 0.999998695525332,
-          "speed": 0.0000816464891964747
+          "alignment": 0.9999999991267264,
+          "speed": 5.7283596441817536e-8
         }
       ]
     },
     {
       "phase": "Arms 1 and 3 lift panel together",
-      "time": 11.000000000001112,
+      "time": 11.000000000001052,
       "observations": [
         {
-          "alignment": 0.9999983237044043,
-          "speed": 0.0012607425512842242
+          "alignment": 0.999999507276077,
+          "speed": 0.0012597093950605408
         },
         {
           "bilateral": true,
           "fingerContacts": 2,
-          "aperture": 0.043257745910704797
+          "aperture": 0.043267123548120526
         },
         {
           "bilateral": true,
           "fingerContacts": 2,
-          "aperture": 0.04342099290745318
+          "aperture": 0.043387074731018466
         }
       ]
     },
     {
       "phase": "Move panel to shared relay pose",
-      "time": 14.00000000000191,
+      "time": 14.00000000000197,
       "observations": [
         {
-          "alignment": 0.9999999758039833,
-          "speed": 0.0009324373737492278
+          "alignment": 0.9999999934138054,
+          "speed": 0.0009319011779720604
         },
         {
           "bilateral": true,
           "fingerContacts": 2,
-          "aperture": 0.04325612542806684
+          "aperture": 0.04326647992215507
         },
         {
           "bilateral": true,
           "fingerContacts": 2,
-          "aperture": 0.04341348158112976
+          "aperture": 0.04338115368991512
         }
       ]
     },
     {
       "phase": "Approach panel edges 2,4",
-      "time": 17.00000000000025,
+      "time": 17.000000000000306,
       "observations": []
     },
     {
       "phase": "Engage panel edges 2,4",
-      "time": 19.499999999998863,
+      "time": 19.49999999999892,
       "observations": []
     },
     {
       "phase": "Arm 2 establish receiver grip",
-      "time": 20.999999999998032,
+      "time": 20.99999999999809,
       "observations": [
         {
           "bilateral": true,
           "fingerContacts": 2,
-          "aperture": 0.043389302983941364
+          "aperture": 0.043373800999293805
         },
         {
-          "alignment": 0.9999986805376255,
-          "speed": 0.000004063338725693486
+          "alignment": 0.9999981224312712,
+          "speed": 0.0000047465763170411344
         }
       ]
     },
     {
       "phase": "Arm 4 establish receiver grip",
-      "time": 22.4999999999972,
+      "time": 22.499999999997257,
       "observations": [
         {
           "bilateral": true,
           "fingerContacts": 2,
-          "aperture": 0.04345173653488785
+          "aperture": 0.043453515026858444
         },
         {
-          "alignment": 0.9999994352508607,
-          "speed": 4.6727113597234175e-7
+          "alignment": 0.9999991262789827,
+          "speed": 0.00031956058243273587
         }
       ]
     },
     {
       "phase": "Arm 1 release to Arm 2",
-      "time": 23.99999999999637,
+      "time": 23.999999999996426,
       "observations": [
         {
           "bilateral": true,
           "fingerContacts": 2,
-          "aperture": 0.04333846205630898
+          "aperture": 0.04332736751964002
         },
         {
           "bilateral": true,
           "fingerContacts": 2,
-          "aperture": 0.04336435246845029
+          "aperture": 0.0433443548723081
         },
         {
           "bilateral": true,
           "fingerContacts": 2,
-          "aperture": 0.04345120245378901
+          "aperture": 0.04345496375567779
         },
         {
-          "alignment": 0.9999916283055713,
-          "speed": 0.0000025297805204805146
+          "alignment": 0.9999910418322893,
+          "speed": 0.0000026261096724031365
         }
       ]
     },
     {
       "phase": "Arm 3 release to Arm 4",
-      "time": 25.499999999995538,
+      "time": 25.499999999995595,
       "observations": [
         {
           "bilateral": true,
           "fingerContacts": 2,
-          "aperture": 0.04332957296054765
+          "aperture": 0.04335968575952741
         },
         {
           "bilateral": true,
           "fingerContacts": 2,
-          "aperture": 0.04326599054844205
+          "aperture": 0.043444992373286556
         },
         {
-          "alignment": 0.9999999843619554,
-          "speed": 0.000005959359220728758
+          "alignment": 0.9999993165795854,
+          "speed": 0.000006011581047082372
         }
       ]
     },
     {
       "phase": "Arms 1 and 3 clear relay",
-      "time": 27.999999999994152,
+      "time": 27.99999999999421,
       "observations": []
     },
     {
       "phase": "Arms 1 and 3 clear relay - home",
-      "time": 30.99999999999467,
+      "time": 30.999999999994486,
       "observations": []
     },
     {
       "phase": "Arms 2 and 4 carry panel over barrier",
-      "time": 36.00000000000078,
+      "time": 36.0000000000006,
       "observations": [
         {
-          "alignment": 0.9999993299814133,
-          "speed": 0.0014465067023872588
+          "alignment": 0.9999978285097221,
+          "speed": 0.0013979141512184853
         },
         {
           "bilateral": true,
           "fingerContacts": 2,
-          "aperture": 0.04339610255782771
+          "aperture": 0.043280456507833104
         },
         {
           "bilateral": true,
           "fingerContacts": 2,
-          "aperture": 0.04340858859226267
+          "aperture": 0.04347013604832767
         }
       ]
     },
     {
       "phase": "Arms 2 and 4 lower onto output",
-      "time": 39.00000000000445,
+      "time": 39.00000000000426,
       "observations": [
         {
-          "alignment": 0.9999998235570094,
-          "speed": 0.0013438695361854323
+          "alignment": 0.9999995488400559,
+          "speed": 0.0012597877750558726
         },
         {
           "bilateral": true,
           "fingerContacts": 2,
-          "aperture": 0.04328756743202972
+          "aperture": 0.043292901784639654
         },
         {
           "bilateral": true,
           "fingerContacts": 2,
-          "aperture": 0.04346891298544696
+          "aperture": 0.043496497898254924
         }
       ]
     },
     {
       "phase": "Settle panel at output",
-      "time": 39.800000000005426,
+      "time": 39.80000000000524,
       "observations": []
     },
     {
       "phase": "Seek panel output support",
-      "time": 40.40000000000616,
+      "time": 40.400000000005974,
       "observations": [
         {
-          "alignment": 0.9999993496120267,
-          "speed": 0.0022766469974611903
+          "alignment": 0.9999996175859762,
+          "speed": 0.00004304481719762073
         },
         {
           "bilateral": true,
           "fingerContacts": 2,
-          "aperture": 0.04313795386651951
+          "aperture": 0.043331745844893785
         },
         {
           "bilateral": true,
           "fingerContacts": 2,
-          "aperture": 0.04343039055325998
+          "aperture": 0.04348048973977117
         }
       ]
     },
     {
       "phase": "Confirm panel output support",
-      "time": 40.90000000000677,
+      "time": 40.900000000006585,
       "observations": [
         {
           "supported": true,
-          "speed": 0.0013271422259210485
+          "speed": 0.000014492740814357307
         },
         {
-          "alignment": 0.9999994242863272,
-          "speed": 0.0013271422259210485
+          "alignment": 0.9999998432006308,
+          "speed": 0.000014492740814357307
         }
       ]
     },
     {
       "phase": "Arms 2 and 4 release supported panel",
-      "time": 42.4000000000086,
+      "time": 42.40000000000842,
       "observations": [
         {
           "supported": true,
-          "speed": 0.00013217479925558333
+          "speed": 0.0000028937445149355274
         },
         {
-          "alignment": 0.9999991521656344,
-          "speed": 0.00013217479925558333
+          "alignment": 0.9999999703511039,
+          "speed": 0.0000028937445149355274
         },
         {
           "fingerContacts": 0
@@ -273,45 +273,54 @@
     },
     {
       "phase": "Arms 2 and 4 clear output",
-      "time": 44.90000000001166,
+      "time": 44.900000000011474,
       "observations": []
     },
     {
       "phase": "Arms 2 and 4 clear output - home",
-      "time": 47.900000000015325,
+      "time": 47.90000000001514,
       "observations": []
     },
     {
-      "phase": "Panel relay complete - all arms home",
-      "time": 48.90000000001655,
+      "phase": "Panel centered on pallet - all arms home",
+      "time": 48.90000000001636,
       "observations": [
         {
           "supported": true,
-          "speed": 0.0011427683720330866
+          "speed": 4.675215358353361e-7
         },
         {
-          "alignment": 0.9999987858928799,
-          "speed": 0.0011427683720330866
+          "relative": [
+            -0.000009284908397934395,
+            -0.0003226459550537686,
+            0.13296982362932994
+          ],
+          "speed": 4.675215358353361e-7,
+          "supported": true
+        },
+        {
+          "alignment": 0.9999999381132575,
+          "speed": 4.675215358353361e-7
         },
         {
           "fingerContacts": 0
         },
         {
-          "error": 2.0393867665641213e-7
+          "error": 2.0386600859035887e-7
         }
       ]
     }
   ],
   "metrics": {
     "maxForbiddenPenetration": 0,
-    "maxGripPenetration": 0.00019017738759048977,
+    "maxGripPenetration": 0.00018476323483114507,
     "maxLimitedContactPenetration": 0
   },
   "completedDiagnostics": {
-    "contacts": 4,
-    "constraints": 20,
+    "contacts": 20,
+    "constraints": 68,
     "arenaBytes": 15728640,
-    "peakArenaBytes": 489552,
+    "peakArenaBytes": 525560,
     "warnings": [
       {
         "index": 0,
@@ -356,8 +365,8 @@
     ]
   },
   "diagnostics": {
-    "contacts": 4,
-    "constraints": 16,
+    "contacts": 40,
+    "constraints": 124,
     "arenaBytes": 15728640,
     "peakArenaBytes": 489552,
     "warnings": [

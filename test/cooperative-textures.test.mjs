@@ -3,6 +3,22 @@ import assert from 'node:assert/strict';
 import * as THREE from 'three';
 import {installCooperativeTextures} from '../src/cooperativeTextures.js';
 
+test('hardware finishes are opt-in, limited to fixture primitives and reversible',()=>{
+  const m={geom_matid:[0,0],geom_dataid:[-1,-1],geom_group:[1,0],mat_roughness:[.63],mat_metallic:[.27]};
+  const scene=new THREE.Scene();
+  const parts=[0,1].map(g=>{
+    const mesh=new THREE.Mesh(new THREE.BoxGeometry(),new THREE.MeshStandardMaterial());
+    mesh.userData.geomID=g;scene.add(mesh);return mesh;
+  });
+  installCooperativeTextures(scene,m).dispose();
+  assert.deepEqual(parts.map(p=>p.material.metalness),[0,0]);
+  const installed=installCooperativeTextures(scene,m,true);
+  assert.deepEqual(parts.map(p=>[p.material.roughness,p.material.metalness]),[[.63,.27],[1,0]]);
+  installed.dispose();
+  assert.deepEqual(parts.map(p=>[p.material.roughness,p.material.metalness]),[[1,0],[1,0]]);
+  for(const p of parts){p.geometry.dispose();p.material.dispose();}
+});
+
 test('source texture and per-face UV seams reach the rendered mesh and clean up',()=>{
   const m={nmat:1,geom_matid:[0],geom_dataid:[0],mat_texid:[-1,0,-1,-1,-1,-1,-1,-1,-1,-1],
     mesh_faceadr:[0],mesh_facenum:[2],mesh_facetexcoord:[0,1,2,3,2,1],mesh_texcoordadr:[0],

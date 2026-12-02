@@ -11,13 +11,18 @@ export class RelayContactAudit {
   }
   update(m,d){
     this.currentPoints=[];
+    this.supportContacts=[];
     const vector=d.contact,latest=new Map();
     try{for(let i=0;i<d.ncon;i++){
       const c=vector.get(i);
       try{
         const a=m.geom_bodyid[c.geom1],b=m.geom_bodyid[c.geom2];
         if(c.dist>0||![a,b].includes(this.panel))continue;
-        const finger=a===this.panel?b:a;if(!this.fingers.has(finger))continue;
+        const finger=a===this.panel?b:a;
+        if(!this.fingers.has(finger)){
+          this.supportContacts.push({geom:a===this.panel?c.geom2:c.geom1,depth:-c.dist});
+          continue;
+        }
         const p1=Array.from(c.pos).map((v,j)=>v-c.frame[j]*c.dist/2);
         const p2=Array.from(c.pos).map((v,j)=>v+c.frame[j]*c.dist/2);
         this.currentPoints.push({finger,point:local(d,this.panel,a===this.panel?p1:p2)});
@@ -34,7 +39,20 @@ export class RelayContactAudit {
   }
 }
 
-export function meshBounds(m,d,g){
+export function geomBounds(m,d,g){
+  // MuJoCo enum values 5 and 6 represent cylinders and boxes respectively.
+  const type=m.geom_type[g];
+  if(type===5||type===6){
+    const size=m.geom_size.subarray(g*3,g*3+3);
+    const pos=d.geom_xpos.subarray(g*3,g*3+3);
+    const extents=[0,1,2].map(j=>{
+      const [x,y,z]=d.geom_xmat.subarray(g*9+j*3,g*9+j*3+3);
+      return type===5 ? size[0]*Math.hypot(x,y)+size[1]*Math.abs(z)
+        : Math.abs(x)*size[0]+Math.abs(y)*size[1]+Math.abs(z)*size[2];
+    });
+    return [-1,1].map(sign=>extents.map((e,j)=>pos[j]+sign*e));
+  }
+  if(m.geom_dataid[g]<0)throw Error('Unsupported relay clearance geometry');
   const mesh=m.geom_dataid[g],start=m.mesh_vertadr[mesh]*3,end=start+m.mesh_vertnum[mesh]*3;
   const lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];
   for(let v=start;v<end;v+=3)for(let j=0;j<3;j++){

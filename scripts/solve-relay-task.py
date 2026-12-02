@@ -18,8 +18,8 @@ ROTATIONS=[np.array(r,dtype=float) for r in [
 ANGLE=np.deg2rad(35);TILT=np.array([[1,0,0],[0,np.cos(ANGLE),-np.sin(ANGLE)],[0,np.sin(ANGLE),np.cos(ANGLE)]])
 ROTATIONS=[r@TILT for r in ROTATIONS]
 # The east underside has a decorative groove outside x=.180. An extra
-# 10-mm inset puts Arm 2's lower pad on the REAL flat face, not a hull bridge.
-GRIPS=[np.array(p) for p in [[0,-.16,.013],[.16,0,.013],[0,.16,.013],[-.17,0,.013]]]
+# A 12.5-mm inset keeps Arm 2's lower pad on the flat face as the skid takes load.
+GRIPS=[np.array(p) for p in [[0,-.16,.013],[.1575,0,.013],[0,.16,.013],[-.17,0,.013]]]
 
 
 def grasp(arm):return {'type':'grasp','object':'panel','arm':arm}
@@ -36,9 +36,20 @@ class RelayWorkcell(base.Workcell):
         for o in self.initial:o.update(quaternion=self.d.body(o['name']).xquat.tolist(),orientationTolerance=.12)
 
     def mesh_bounds(self,g):
-        m,d=self.m,self.d;mesh=m.geom_dataid[g];v=m.mesh_vert[m.mesh_vertadr[mesh]:m.mesh_vertadr[mesh]+m.mesh_vertnum[mesh]]
-        world=v@d.geom_xmat[g].reshape(3,3).T+d.geom_xpos[g]
-        return np.array([world.min(axis=0),world.max(axis=0)])
+        m,d=self.m,self.d
+        rotation=d.geom_xmat[g].reshape(3,3)
+        size=m.geom_size[g]
+        if m.geom_type[g]==mujoco.mjtGeom.mjGEOM_BOX:
+            extent=abs(rotation)@size
+        elif m.geom_type[g]==mujoco.mjtGeom.mjGEOM_CYLINDER:
+            extent=np.linalg.norm(rotation[:,:2],axis=1)*size[0]+abs(rotation[:,2])*size[1]
+        else:
+            assert m.geom_type[g]==mujoco.mjtGeom.mjGEOM_MESH
+            mesh=m.geom_dataid[g]
+            v=m.mesh_vert[m.mesh_vertadr[mesh]:m.mesh_vertadr[mesh]+m.mesh_vertnum[mesh]]
+            world=v@rotation.T+d.geom_xpos[g]
+            return np.array([world.min(axis=0),world.max(axis=0)])
+        return np.array([d.geom_xpos[g]-extent,d.geom_xpos[g]+extent])
 
     def witness_gap(self,finger):
         if finger not in self.witness:return float('inf')
@@ -149,17 +160,22 @@ def run(w):
     # Open sequentially (4 -> 3 -> 2 verified supports), then withdraw the
     # opposing empty hands together. Contact speeds/forces stay unchanged.
     retreat(w,[0,2],'Arms 1 and 3 clear relay')
-    w.coupled('Arms 2 and 4 carry panel over barrier',[0,.38,.30],5)
+    w.coupled('Arms 2 and 4 carry panel over barrier',[0,.38,.297],5)
     w.coupled('Arms 2 and 4 lower onto output',[0,.38,.221],3)
     support={'type':'support','object':'panel','body':'panel_output'}
     w.phase('Settle panel at output',.8)
     for _ in range(5):
         if w.gate(support)[0]:break
-        pos,_=w.pose('panel');w.coupled('Seek panel output support',pos-[0,0,.002],.6)
+        # The last gap is submillimetric. Approach in small increments so the
+        # fingertips do not continue to press the board into the lined deck.
+        pos,_=w.pose('panel');w.coupled('Seek panel output support',pos-[0,0,.0009],.6)
     w.phase('Confirm panel output support',.5,gates=[support,UPRIGHT])
     w.phase('Arms 2 and 4 release supported panel',1.5,grippers={1:255,3:255},carry={},gates=[support,UPRIGHT,{'type':'released','object':'panel'}])
     w.holds={};retreat(w,[1,3],'Arms 2 and 4 clear output')
-    w.phase('Panel relay complete - all arms home',1,gates=[support,UPRIGHT,{'type':'released','object':'panel'},{'type':'home'}])
+    # The deck is 120 mm above the skid origin. Check the board's centre
+    # of mass against the packing position after release.
+    packed={'type':'inside','object':'panel','container':'panel_output','radius':.012,'minZ':.128,'maxZ':.138}
+    w.phase('Panel centered on pallet - all arms home',1,gates=[support,packed,UPRIGHT,{'type':'released','object':'panel'},{'type':'home'}])
     w.export()
 
 

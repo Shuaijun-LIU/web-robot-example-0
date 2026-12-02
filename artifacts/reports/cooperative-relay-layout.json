@@ -1,8 +1,8 @@
 {
   "success": true,
   "diagnostics": {
-    "contacts": 4,
-    "constraints": 20,
+    "contacts": 40,
+    "constraints": 128,
     "arenaBytes": 15728640,
     "peakArenaBytes": 489552,
     "warnings": [

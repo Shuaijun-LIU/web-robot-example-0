@@ -13,10 +13,16 @@ try{
   await page.waitForFunction(()=>document.documentElement.dataset.sceneKey==='frankaDemo7'&&document.documentElement.dataset.sceneStatus==='ready',null,{timeout:120000});
   await page.getByLabel('IK gizmo',{exact:true}).evaluate(e=>{if(e.checked)e.click();});
   // Inspect the view delivered to users; do not silently override its camera.
-  const panel=page.getByRole('complementary',{name:'Panel relay over an obstacle'});
+  const panel=page.getByRole('complementary',{name:'Board offloading & palletizing'});
   const panelBounds=await panel.boundingBox();
   assert.ok(panelBounds.height<=365,`task panel obscures the scene: ${panelBounds.height}px`);
-  await page.waitForTimeout(1500);await page.screenshot({path:'artifacts/screenshots/relay-layout-2026-10-07.png'});
+  await page.waitForTimeout(1500);await page.screenshot({path:'artifacts/screenshots/relay-layout-2026-12-02.png'});
+  if(process.env.STATIC_ONLY){
+    await page.evaluate(()=>window.robotDemo.setInspectionCamera([.72,-.84,.68],[0,.06,.18]));
+    await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+    await page.screenshot({path:'artifacts/screenshots/relay-fixtures-2026-12-02.png',
+      clip:{x:246,y:165,width:696,height:566}});
+  }
   if(!process.env.STATIC_ONLY){
     const program=JSON.parse(await readFile('public/assets/franka-cooperative/relay-motion.json','utf8'));
     await page.getByRole('button',{name:'Play task',exact:true}).click();
@@ -35,7 +41,7 @@ try{
       assert.notEqual(result.state.phase,'error',JSON.stringify(result.state));
       if(stage!==result.state.stage){stage=result.state.stage;console.log(stage,result.state.label,result.time);}
       if(!captured&&result.history.some(h=>h.phase==='Arm 4 establish receiver grip')){
-        await page.screenshot({path:'artifacts/screenshots/relay-handover-2026-10-07.png'});captured=true;
+        await page.screenshot({path:'artifacts/screenshots/relay-handover-2026-12-02.png'});captured=true;
       }
       if(result.state.phase==='complete')break;
     }
@@ -43,7 +49,7 @@ try{
     assert.ok(result.metrics.maxForbiddenPenetration<.001);assert.equal(result.metrics.maxLimitedContactPenetration,0);
     completedDiagnostics=await page.evaluate(()=>window.robotDemo.getPhysicsDiagnostics());
     assert.ok(completedDiagnostics.warnings.every(w=>w.count===0));
-    await page.screenshot({path:'artifacts/screenshots/relay-complete-2026-10-07.png'});
+    await page.screenshot({path:'artifacts/screenshots/relay-complete-2026-12-02.png'});
     await page.getByRole('button',{name:'reset',exact:true}).click();await page.waitForFunction(()=>!window.cooperativeMotion);
     await page.getByLabel('paused',{exact:true}).evaluate(e=>{if(e.checked)e.click();});
     await selector.selectOption({label:'Franka Demo6'});

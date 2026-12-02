@@ -6,13 +6,13 @@ An interactive browser simulation built with React, Three.js, `mujoco-react`, an
 
 ## Verified scenes
 
-### Franka Demo7 — panel relay over an obstacle
+### Franka Demo7 — board offloading and palletizing
 
-Select **Franka Demo7**, then **Play task**. Arms 1/3 lift a sourced wooden panel; receiving Arms 2/4 approach together and establish real contact separately before either donor releases. The original pair withdraws together, then the receiving pair carries the panel over stacked source blocks, places it on the output support, releases and returns home. The optimized 22-phase program takes **48.9 simulated seconds** (18% less than the initial 59.9-second version), without speeding up contact motions. A compact panel and closer default view keep the handover visible. No payload attachment or scripted body motion is used; the Demo1 default and existing scenes are preserved.
+Select **Franka Demo7**, then **Play task**. The board is ready for collection at the end of a stationary roller bed. Arms 1 and 3 lift its north/south edges. Arms 2 and 4 take the east/west edges before either donor lets go, carry it clear of the two end stops, and lower it onto a rubber-lined pallet. Completion requires the board to rest within 12 mm of the pallet center, with all fingers released and all four arms home. The 22 phases take **48.9 simulated seconds**.
 
-![Four-arm panel handover](artifacts/screenshots/relay-handover-2026-10-07.png)
+![Four arms transferring a wooden board from the roller bed to the pallet](artifacts/screenshots/relay-handover-2026-12-02.png)
 
-[Design, source provenance, physical checks and screenshots](docs/progress/2026-10-07-panel-relay.md).
+[Workcell redesign, contact checks and before/after views](docs/progress/2026-12-02-board-offloading.md) · [Original relay design and board provenance](docs/progress/2026-10-07-panel-relay.md).
 
 ### Franka Demo3 / Demo4 — cooperative workcells
 

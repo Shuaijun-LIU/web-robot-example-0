@@ -110,5 +110,5 @@
   ],
   "license": "RoboTwin official asset distribution MIT; see licenses/RoboTwin.txt",
   "licenseSource": "https://huggingface.co/datasets/TianxingChen/RoboTwin2.0/blob/main/README.md",
-  "note": "Source visuals/textures retained; two visible support pads; no custom grip fixture. Mass is a simulation assumption."
+  "note": "RoboTwin board on a stationary twin-track roller bed, two urethane stops and a rubber-lined transfer skid. Fixed workholding hardware is parametrically modeled. The original block asset is archived. Panel mass is a simulation assumption."
 }

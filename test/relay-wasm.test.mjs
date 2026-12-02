@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {existsSync,readFileSync,writeFileSync} from 'node:fs';
 import {relayEngine} from './helpers/relay-engine.mjs';
 import {CooperativeMotionRuntime} from '../src/CooperativeMotionRuntime.js';
-import {RelayContactAudit,meshBounds,boundsSeparation} from './helpers/relay-contact-audit.mjs';
+import {RelayContactAudit,geomBounds,boundsSeparation} from './helpers/relay-contact-audit.mjs';
 import {MeshBVH} from 'three-mesh-bvh';
 import {OBJLoader} from 'three/examples/jsm/loaders/OBJLoader.js';
 import {Vector3} from 'three';
@@ -26,7 +26,14 @@ test('two physical support pairs relay a level panel over the barrier and releas
     const audit=new RelayContactAudit(m,d,find.body('panel'),r.refs.fingers);
     const obstacles=new Set([0,1,2].map(i=>find.body(`barrier_${i}`)));
     const obstacleGeoms=Array.from({length:m.ngeom},(_,g)=>g).filter(g=>obstacles.has(m.geom_bodyid[g])&&m.geom_contype[g]);
-    const obstacleBounds=obstacleGeoms.map(g=>meshBounds(m,d,g));
+    const obstacleBounds=obstacleGeoms.map(g=>geomBounds(m,d,g));
+    const names=Array.from({length:m.ngeom},(_,g)=>mj.mj_id2name(m,mj.mjtObj.mjOBJ_GEOM.value,g));
+    const pads=names.flatMap((name,g)=>/^deck_\d+_rubber$/.test(name)?[geomBounds(m,d,g)]:[]);
+    assert.equal(pads.length,5);
+    const deckMiddle=[0,1].map(k=>(Math.min(...pads.map(b=>b[0][k]))+Math.max(...pads.map(b=>b[1][k])))/2);
+    const skidOrigin=find.body('panel_output')*3;
+    assert.ok(deckMiddle.every((v,k)=>Math.abs(v-d.xpos[skidOrigin+k])<.00001),'packing target must match the visible deck center');
+    evidence.maxSupportPenetration=0;
     const established=new Set();
     function physicalSupport(arm){
       const grasp=r.grasp(d,'panel',arm);
@@ -42,6 +49,12 @@ test('two physical support pairs relay a level panel over the barrier and releas
     for(let i=0;i<budget&&r.state.phase==='running';i++){
       r.step(m,d);
       audit.update(m,d);
+      for(const {geom,depth} of audit.supportContacts){
+        assert.match(names[geom]??'',/^(?:(?:east|west)_roll_\d+|deck_\d+_rubber)$/,
+          `Board contacted unintended hardware ${names[geom]} during ${r.state.label}`);
+        evidence.maxSupportPenetration=Math.max(evidence.maxSupportPenetration,depth);
+        assert.ok(depth<.001,`Board sank into ${names[geom]} by ${depth} m`);
+      }
       for(const c of audit.currentPoints){
         const distance=bvh.closestPointToPoint(point.fromArray(c.point),{}).distance;
         evidence.visualContactSamples++;evidence.maxVisualContactGap=Math.max(evidence.maxVisualContactGap,distance);
@@ -50,7 +63,7 @@ test('two physical support pairs relay a level panel over the barrier and releas
       const o=r.observeGate(m,d,upright);evidence.maxTilt=Math.max(evidence.maxTilt,Math.acos(Math.min(1,Math.max(-1,o.alignment))));
       assert.ok(o.alignment>=upright.minAlignment,`tilted at ${r.state.label}: ${JSON.stringify(o)}`);
       if(r.state.stage>=lift){
-        const panelBounds=meshBounds(m,d,panelGeom);
+        const panelBounds=geomBounds(m,d,panelGeom);
         for(const [i,b] of obstacleBounds.entries()){const distance=boundsSeparation(panelBounds,b);
           if(distance<evidence.minObstacleClearance){evidence.minObstacleClearance=distance;evidence.closestObstacle={geom:obstacleGeoms[i],phase:r.state.label,time:r.time,position:Array.from(d.xpos.slice(find.body('panel')*3,find.body('panel')*3+3))};}}
         const supported=['panel_start','panel_output'].some(body=>r.observeGate(m,d,{type:'support',object:'panel',body}).supported);
@@ -77,7 +90,9 @@ test('two physical support pairs relay a level panel over the barrier and releas
     assert.ok(evidence.visualContactSamples>1000);visual.dispose();
     assert.ok(evidence.minObstacleClearance>.002,`panel must clear the real obstacle: ${JSON.stringify(evidence)}`);
     assert.ok(r.observeGate(m,d,{type:'support',object:'panel',body:'panel_output'}).supported);
-    assert.ok(d.xpos[find.body('panel')*3+1]>.30);
+    const center=r.observeGate(m,d,{type:'inside',object:'panel',container:'panel_output'});
+    evidence.finalCenterError=Math.hypot(...center.relative.slice(0,2));
+    assert.ok(evidence.finalCenterError<.012);
     assert.equal(r.observeGate(m,d,{type:'released',object:'panel'}).fingerContacts,0);
     assert.ok(r.observeGate(m,d,{type:'home'}).error<.025);
     assert.ok(r.metrics.maxForbiddenPenetration<.001);assert.equal(r.metrics.maxLimitedContactPenetration,0);

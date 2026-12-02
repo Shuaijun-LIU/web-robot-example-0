@@ -11,34 +11,36 @@
   "time": 48.90000000001502,
   "metrics": {
     "maxForbiddenPenetration": 0,
-    "maxGripPenetration": 0.00018668694867667826,
+    "maxGripPenetration": 0.00018476323483205222,
     "maxLimitedContactPenetration": 0
   },
   "evidence": {
-    "airborneSamples": 16399,
+    "airborneSamples": 16420,
     "minBilateralSupports": 1,
     "minSurfaceSupports": 2,
     "surfaceFallbackSamples": 2,
-    "maxSurfaceGap": 0.0000011794771141207497,
-    "minAirborneHeight": 0.22007417803464704,
-    "minObstacleClearance": 0.0031887103627724345,
-    "maxTilt": 0.004345532415724127,
-    "maxVisualContactGap": 0.00014862006968853418,
-    "visualContactSamples": 278454,
+    "maxSurfaceGap": 0.0000014705524762724159,
+    "minAirborneHeight": 0.21999962675734752,
+    "minObstacleClearance": 0.012490339486743107,
+    "maxTilt": 0.004233625115138078,
+    "maxVisualContactGap": 0.00016210445259299506,
+    "visualContactSamples": 287268,
     "relayChecks": [
       "Arm 1 release to Arm 2",
       "Arm 3 release to Arm 4"
     ],
+    "maxSupportPenetration": 0.000059835077520947193,
     "closestObstacle": {
-      "geom": 335,
+      "geom": 382,
       "phase": "Arms 1 and 3 lift panel together",
-      "time": 8.427999999999818,
+      "time": 8.515999999999847,
       "position": [
-        -0.000030885477007400864,
-        -0.04991001814684266,
-        0.25327831205519213
+        -0.000035109337348843005,
+        -0.04991594170466059,
+        0.2585554942898971
       ]
-    }
+    },
+    "finalCenterError": 0.0003277410713678152
   },
   "history": [
     {
@@ -58,16 +60,16 @@
         {
           "bilateral": true,
           "fingerContacts": 2,
-          "aperture": 0.0434697064312464
+          "aperture": 0.043460924274901606
         },
         {
           "bilateral": true,
           "fingerContacts": 2,
-          "aperture": 0.0434637459164568
+          "aperture": 0.04345269356063419
         },
         {
-          "alignment": 0.9999986681212265,
-          "speed": 0.0009364200485927067
+          "alignment": 0.9999999991267264,
+          "speed": 5.728359492378445e-8
         }
       ]
     },
@@ -76,18 +78,18 @@
       "time": 11.000000000000677,
       "observations": [
         {
-          "alignment": 0.9999985355907934,
-          "speed": 0.0012611045666460715
+          "alignment": 0.9999995072760754,
+          "speed": 0.0012597093950755937
         },
         {
           "bilateral": true,
           "fingerContacts": 2,
-          "aperture": 0.04326579011718651
+          "aperture": 0.04326712354812875
         },
         {
           "bilateral": true,
           "fingerContacts": 2,
-          "aperture": 0.043396511476453126
+          "aperture": 0.043387074731018056
         }
       ]
     },
@@ -96,18 +98,18 @@
       "time": 14.000000000001679,
       "observations": [
         {
-          "alignment": 0.9999999878034479,
-          "speed": 0.0009325810376883195
+          "alignment": 0.9999999934138061,
+          "speed": 0.0009319011779681034
         },
         {
           "bilateral": true,
           "fingerContacts": 2,
-          "aperture": 0.04326412693714546
+          "aperture": 0.04326647992216327
         },
         {
           "bilateral": true,
           "fingerContacts": 2,
-          "aperture": 0.04338841424414337
+          "aperture": 0.04338115368991506
         }
       ]
     },
@@ -128,11 +130,11 @@
         {
           "bilateral": true,
           "fingerContacts": 2,
-          "aperture": 0.043315120173569976
+          "aperture": 0.043373800999290474
         },
         {
-          "alignment": 0.9999972501350458,
-          "speed": 0.000006015360728463919
+          "alignment": 0.9999981224312723,
+          "speed": 0.000004746576327405533
         }
       ]
     },
@@ -143,11 +145,11 @@
         {
           "bilateral": true,
           "fingerContacts": 2,
-          "aperture": 0.04345893872666595
+          "aperture": 0.04345351502687406
         },
         {
-          "alignment": 0.9999985961395758,
-          "speed": 0.000003923969084403294
+          "alignment": 0.9999991262789835,
+          "speed": 0.00031956058243403507
         }
       ]
     },
@@ -158,21 +160,21 @@
         {
           "bilateral": true,
           "fingerContacts": 2,
-          "aperture": 0.043307275883507974
+          "aperture": 0.04332736751963836
         },
         {
           "bilateral": true,
           "fingerContacts": 2,
-          "aperture": 0.043279828026075676
+          "aperture": 0.043344354872305965
         },
         {
           "bilateral": true,
           "fingerContacts": 2,
-          "aperture": 0.043466251340694304
+          "aperture": 0.04345496375569395
         },
         {
-          "alignment": 0.9999905593870249,
-          "speed": 0.000003437659332320806
+          "alignment": 0.9999910418322876,
+          "speed": 0.0000026261096730291443
         }
       ]
     },
@@ -183,16 +185,16 @@
         {
           "bilateral": true,
           "fingerContacts": 2,
-          "aperture": 0.04329623525250806
+          "aperture": 0.04335968575952652
         },
         {
           "bilateral": true,
           "fingerContacts": 2,
-          "aperture": 0.04345289890125645
+          "aperture": 0.04344499237330112
         },
         {
-          "alignment": 0.9999988186832653,
-          "speed": 0.000005975123973095395
+          "alignment": 0.9999993165795839,
+          "speed": 0.000006011581046856892
         }
       ]
     },
@@ -211,18 +213,18 @@
       "time": 35.999999999999254,
       "observations": [
         {
-          "alignment": 0.9999984905938663,
-          "speed": 0.001420034094974626
+          "alignment": 0.9999978285972899,
+          "speed": 0.001397914245855384
         },
         {
           "bilateral": true,
           "fingerContacts": 2,
-          "aperture": 0.04324179587783883
+          "aperture": 0.043280456255936225
         },
         {
           "bilateral": true,
           "fingerContacts": 2,
-          "aperture": 0.04346417259978132
+          "aperture": 0.04347013660101807
         }
       ]
     },
@@ -231,18 +233,18 @@
       "time": 39.00000000000292,
       "observations": [
         {
-          "alignment": 0.9999998395939331,
-          "speed": 0.0013031766677747678
+          "alignment": 0.9999995488248055,
+          "speed": 0.0012597911202070473
         },
         {
           "bilateral": true,
           "fingerContacts": 2,
-          "aperture": 0.043255534271796015
+          "aperture": 0.04329290462084512
         },
         {
           "bilateral": true,
           "fingerContacts": 2,
-          "aperture": 0.04349175723454501
+          "aperture": 0.04349650388144154
         }
       ]
     },
@@ -256,18 +258,18 @@
       "time": 40.40000000000463,
       "observations": [
         {
-          "alignment": 0.9999989569221451,
-          "speed": 0.0017332584854226362
+          "alignment": 0.999999610404526,
+          "speed": 0.00004007686821859628
         },
         {
           "bilateral": true,
           "fingerContacts": 2,
-          "aperture": 0.04311799881235986
+          "aperture": 0.04333179591036566
         },
         {
           "bilateral": true,
           "fingerContacts": 2,
-          "aperture": 0.04345819752154263
+          "aperture": 0.04348020075960217
         }
       ]
     },
@@ -277,11 +279,11 @@
       "observations": [
         {
           "supported": true,
-          "speed": 0.0017832850207605434
+          "speed": 0.00001759467569847263
         },
         {
-          "alignment": 0.9999990901329222,
-          "speed": 0.0017832850207605434
+          "alignment": 0.9999998427406872,
+          "speed": 0.00001759467569847263
         }
       ]
     },
@@ -291,11 +293,11 @@
       "observations": [
         {
           "supported": true,
-          "speed": 0.0009657723258482366
+          "speed": 0.0000030840386409551643
         },
         {
-          "alignment": 0.9999987614864629,
-          "speed": 0.0009657723258482366
+          "alignment": 0.9999999702979133,
+          "speed": 0.0000030840386409551643
         },
         {
           "fingerContacts": 0
@@ -313,22 +315,31 @@
       "observations": []
     },
     {
-      "phase": "Panel relay complete - all arms home",
+      "phase": "Panel centered on pallet - all arms home",
       "time": 48.90000000001502,
       "observations": [
         {
           "supported": true,
-          "speed": 0.00006728965669854567
+          "speed": 2.636353841378824e-7
         },
         {
-          "alignment": 0.9999990088599174,
-          "speed": 0.00006728965669854567
+          "relative": [
+            -0.000008152722735160196,
+            -0.00032763958844961305,
+            0.13297149156359425
+          ],
+          "speed": 2.636353841378824e-7,
+          "supported": true
+        },
+        {
+          "alignment": 0.9999999334322885,
+          "speed": 2.636353841378824e-7
         },
         {
           "fingerContacts": 0
         },
         {
-          "error": 2.0393867665751753e-7
+          "error": 2.0386600859076965e-7
         }
       ]
     }

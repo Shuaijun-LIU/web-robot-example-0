@@ -1,2 +1,2 @@
 import type {Scene} from 'three';
-export function installCooperativeTextures(scene:Scene,model:unknown):{count:number;dispose():void};
+export function installCooperativeTextures(scene:Scene,model:unknown,fixtureFinishes?:boolean):{count:number;dispose():void};

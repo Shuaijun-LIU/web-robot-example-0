@@ -2,12 +2,21 @@ import * as THREE from 'three';
 
 // Scoped adapter: upstream GeomBuilder renders RGB but drops texture maps and
 // UV seams. Keep its exact mesh coordinates/body transforms; add only shading.
-export function installCooperativeTextures(scene,m) {
+export function installCooperativeTextures(scene,m,fixtureFinishes=false) {
   const restores=[],textures=new Map();let count=0;
   scene.traverse(mesh=>{
     const g=mesh.userData.geomID;
     if(!mesh.isMesh||!Number.isInteger(g))return;
     const mat=m.geom_matid[g],id=m.geom_dataid[g];
+    // Relay fixture primitives carry their finish in MJCF. The default
+    // geometry builder imports the base colour only.
+    if(fixtureFinishes && mat>=0 && m.geom_group[g]===1 && id<0){
+      const surface=mesh.material;
+      const {roughness,metalness}=surface;
+      surface.roughness=m.mat_roughness[mat];
+      surface.metalness=m.mat_metallic[mat];
+      restores.push(()=>{surface.roughness=roughness;surface.metalness=metalness;});
+    }
     if(mat<0||id<0)return;
     const stride=m.mat_texid.length/m.nmat,tex=m.mat_texid[mat*stride+1];
     if(tex<0||m.mesh_texcoordadr[id]<0)return;
