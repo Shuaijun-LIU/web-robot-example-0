@@ -269,6 +269,8 @@ def main():
         initial_egg_positions.append(pose.xpos.copy())
     qpos = sum((home + [.05, .05] for _ in range(4)), []) + sum((e['position'] + e['quaternion'] for e in eggs), [])
     keys.find('key').set('qpos', ' '.join(map(str, qpos)))
+    from egg_packing_bench import shell,paper,install
+    shell(out/'assets',egg_source);paper(out/'assets');install(scene,out/'assets')
     save_xml(scene, out / 'scene.xml')
     # Re-load exported initial conditions with zero velocity, like browser Reset.
     model = mujoco.MjModel.from_xml_path(str((out / 'scene.xml').resolve()))

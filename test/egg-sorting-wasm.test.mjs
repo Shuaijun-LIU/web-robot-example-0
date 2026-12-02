@@ -49,6 +49,9 @@ for(const trial of [
     writeFileSync(`artifacts/reports/demo2-${trial.name}-wasm.json`,JSON.stringify(result,null,2)+'\n');
     assert.equal(runtime.state.phase,'complete',JSON.stringify(result.state));
     assert.deepEqual(runtime.state.counts,trial.counts);
+    assert.equal(runtime.state.inspection.worstTiltDeg,Math.max(...runtime.observations.map(o=>o.tiltDegrees)));
+    assert.equal(runtime.state.inspection.worstOffsetMm,1000*Math.max(...runtime.observations.map(o=>o.cellError)));
+    assert.ok(runtime.state.inspection.homeError<.025&&runtime.state.inspection.worstTiltDeg<=20);
     assert.ok(runtime.metrics.parallelSeconds>1);
     assert.ok(runtime.metrics.maxSimultaneousArms===trial.arms);
     assert.ok(runtime.metrics.maxForbiddenPenetration<=.0001);

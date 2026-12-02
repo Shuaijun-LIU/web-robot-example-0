@@ -40,7 +40,9 @@ Select **Franka Demo3 → Play task**. Arm 1 presents each carton while Arm 2 ai
 
 ### Franka Demo2 — four-arm physical egg sorting
 
-Select **Franka Demo2**, then **Run four-arm sorting**. The four arms sort all 16 mixed eggs into their class-owned trays, align them upright, release them and return home. Source-corridor reservations stagger conflicting approaches while safe transport and placement overlap. Reset cancels playback. The workcell reuses RoboDojo eggs/holders and Menagerie UMI long-finger grippers; no object attachment or scripted egg motion is used.
+Select **Franka Demo2 → Run four-arm sorting**. Four arms pack four cartons from a single mixed crate: ivory, brown, pale green and cream. Each egg must be supported in its own pocket and released upright before the order is accepted. Conflicting approaches to the crate take turns; safe transport and placement overlap. Select **Mixed crate** for a close-up or click a shell colour to inspect that arm’s carton. The completion slip reports the measured worst tilt and pocket offset. Reset clears the slip.
+
+The egg shells retain the RoboDojo surface print. The open crate has through-handles and external ribs; each moulded-fibre carrier holds four open source-derived sockets. The Menagerie UMI long fingers still grasp by contact, without object attachment. [Mixed crate](artifacts/screenshots/egg-packing-crate-2026-12-02.png) · [Finished carton](artifacts/screenshots/egg-packing-packed-2026-12-02.png) · [Design and verification](docs/progress/2026-12-02-egg-packing.md).
 
 ![Four arms sharing the workcell with staggered source access](artifacts/screenshots/demo2-four-arm-parallel.png)
 

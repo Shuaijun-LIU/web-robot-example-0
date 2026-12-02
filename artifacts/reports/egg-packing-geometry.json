@@ -1,0 +1,153 @@
+{
+  "success": true,
+  "cupCount": 16,
+  "shoulderSamples": 1536,
+  "maxSkinGapMm": 2.4450592245317537e-07,
+  "openHandle": true,
+  "centers": [
+    {
+      "tray": 0,
+      "center": [
+        -0.442,
+        -0.442
+      ],
+      "visualDepthMm": 47.70935984674919,
+      "contactDepthMm": 47.14883004309172
+    },
+    {
+      "tray": 0,
+      "center": [
+        -0.442,
+        -0.35800000000000004
+      ],
+      "visualDepthMm": 47.7093599949955,
+      "contactDepthMm": 47.145150885191875
+    },
+    {
+      "tray": 0,
+      "center": [
+        -0.35800000000000004,
+        -0.442
+      ],
+      "visualDepthMm": 47.70936037196036,
+      "contactDepthMm": 47.14882875340956
+    },
+    {
+      "tray": 0,
+      "center": [
+        -0.35800000000000004,
+        -0.35800000000000004
+      ],
+      "visualDepthMm": 47.70935988897017,
+      "contactDepthMm": 47.1488266972974
+    },
+    {
+      "tray": 1,
+      "center": [
+        0.35800000000000004,
+        -0.442
+      ],
+      "visualDepthMm": 47.70935984674919,
+      "contactDepthMm": 47.14883004309172
+    },
+    {
+      "tray": 1,
+      "center": [
+        0.35800000000000004,
+        -0.35800000000000004
+      ],
+      "visualDepthMm": 47.7093599949955,
+      "contactDepthMm": 47.145150885191875
+    },
+    {
+      "tray": 1,
+      "center": [
+        0.442,
+        -0.442
+      ],
+      "visualDepthMm": 47.70936037196036,
+      "contactDepthMm": 47.14882875340956
+    },
+    {
+      "tray": 1,
+      "center": [
+        0.442,
+        -0.35800000000000004
+      ],
+      "visualDepthMm": 47.70935988897017,
+      "contactDepthMm": 47.1488266972974
+    },
+    {
+      "tray": 2,
+      "center": [
+        0.35800000000000004,
+        0.35800000000000004
+      ],
+      "visualDepthMm": 47.70935984674919,
+      "contactDepthMm": 47.14883004309172
+    },
+    {
+      "tray": 2,
+      "center": [
+        0.35800000000000004,
+        0.442
+      ],
+      "visualDepthMm": 47.7093599949955,
+      "contactDepthMm": 47.145150885191875
+    },
+    {
+      "tray": 2,
+      "center": [
+        0.442,
+        0.35800000000000004
+      ],
+      "visualDepthMm": 47.70936037196036,
+      "contactDepthMm": 47.14882875340956
+    },
+    {
+      "tray": 2,
+      "center": [
+        0.442,
+        0.442
+      ],
+      "visualDepthMm": 47.70935988897017,
+      "contactDepthMm": 47.1488266972974
+    },
+    {
+      "tray": 3,
+      "center": [
+        -0.442,
+        0.35800000000000004
+      ],
+      "visualDepthMm": 47.70935984674919,
+      "contactDepthMm": 47.14883004309172
+    },
+    {
+      "tray": 3,
+      "center": [
+        -0.442,
+        0.442
+      ],
+      "visualDepthMm": 47.7093599949955,
+      "contactDepthMm": 47.145150885191875
+    },
+    {
+      "tray": 3,
+      "center": [
+        -0.35800000000000004,
+        0.35800000000000004
+      ],
+      "visualDepthMm": 47.70936037196036,
+      "contactDepthMm": 47.14882875340956
+    },
+    {
+      "tray": 3,
+      "center": [
+        -0.35800000000000004,
+        0.442
+      ],
+      "visualDepthMm": 47.70935988897017,
+      "contactDepthMm": 47.1488266972974
+    }
+  ]
+}

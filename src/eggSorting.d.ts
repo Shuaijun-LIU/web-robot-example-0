@@ -4,7 +4,7 @@ export function checkSortingGate(gate:EggPhase['gate'],observation:EggObservatio
 export interface SortingTask {arm:number;classIndex:number;eggIndex:number;cellIndex:number;cell:number[];start:number;phases:Omit<EggPhase,'joints'>[]}
 export interface SortingPlan {schemaVersion:1;program:'sorting';success:true;initialJoints:number[];initialEggPositions:number[][];tasks:SortingTask[];duration:number;counts:number[]}
 export interface SortingEvent {time:number;taskIndex:number;stage:number}
-export interface SortingState {phase:'loading'|'ready'|'running'|'complete'|'error';label:string;counts:number[];arms:string[];reason?:string;failureSource?:'asset'|'runtime'}
+export interface SortingState {phase:'loading'|'ready'|'running'|'complete'|'error';label:string;counts:number[];arms:string[];reason?:string;failureSource?:'asset'|'runtime';inspection?:{worstTiltDeg:number;worstOffsetMm:number;homeError:number}}
 export function sortingLocksControls(state:Pick<SortingState,'phase'|'failureSource'>):boolean;
 export function reserveBatch(pending:number[],conflicts:number[][]):{running:number[];waiting:number[]};
 export function sourcePathsConflict(a:Pick<SortingTask,'arm'|'eggIndex'>,b:Pick<SortingTask,'arm'|'eggIndex'>):boolean;

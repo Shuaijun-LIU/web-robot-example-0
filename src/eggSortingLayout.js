@@ -9,6 +9,6 @@ export const EGG_SORTING_LAYOUT = {
   homeJoints: repeatPose([1.570796, -.785398, 0, -2.356194, 0, 1.570796, .785398, 255], 4),
   xmlPatches: [],
   sceneObjects: [],
-  camera: { position: [2.25, -2.25, 2.75], fov: 42 },
-  orbitTarget: [0, 0, .25],
+  camera: { position: [.89, -1.72, 1.76], fov: 41 },
+  orbitTarget: [0, 0, .18],
 };

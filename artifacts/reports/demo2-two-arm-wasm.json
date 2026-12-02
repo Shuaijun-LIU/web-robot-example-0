@@ -13,7 +13,12 @@
       "Complete",
       "Complete",
       "Complete"
-    ]
+    ],
+    "inspection": {
+      "worstTiltDeg": 0.18245072651133953,
+      "worstOffsetMm": 0.10553256774099107,
+      "homeError": 1.6721068973879483e-12
+    }
   },
   "history": [
     {

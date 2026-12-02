@@ -227,7 +227,7 @@ def build_and_verify(root):
     t.move('Lower into egg tray',cell-offset,correction,4.,gate='supported')
     # Open to 51 mm at the tray (42 mm egg + 9 mm clearance), then fully
     # open during withdrawal. Opening 63 mm here sweeps a tilted tip into the rim.
-    t.phase('Release egg',t.q,2.,grip=130,gate='released')
+    t.phase('Release egg',t.q,2.,grip=148,gate='released')
     released_aperture=sum(float(t.data.joint(f'r0_finger_joint{i}').qpos[0]) for i in [1,2])
     released_contact=any(t.egg in (a,b) and bool(t.fingers & {a,b}) for a,b,_ in t.contacts())
     t.move('Withdraw vertically',cell-offset+[0,0,.16],correction,3.,grip=255)

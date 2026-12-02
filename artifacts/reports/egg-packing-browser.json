@@ -1,0 +1,312 @@
+{
+  "success": true,
+  "state": {
+    "phase": "complete",
+    "label": "Sorted 16 / 16 · all arms returned",
+    "counts": [
+      4,
+      4,
+      4,
+      4
+    ],
+    "arms": [
+      "Complete",
+      "Complete",
+      "Complete",
+      "Complete"
+    ],
+    "inspection": {
+      "worstTiltDeg": 14.759855066675202,
+      "worstOffsetMm": 3.677139300886488,
+      "homeError": 1.645128477889557e-12
+    }
+  },
+  "time": 216,
+  "metrics": {
+    "maxForbiddenPenetration": 0.0000546769185141166,
+    "maxGripPenetration": 0.0004273323617044119,
+    "maxNeighborDisplacement": 0.0016898602368702414,
+    "parallelSeconds": 169.66200000020837,
+    "maxSimultaneousArms": 4,
+    "worstContact": [
+      11,
+      66
+    ]
+  },
+  "observations": [
+    {
+      "bilateral": false,
+      "fingerContacts": 0,
+      "traySupported": true,
+      "lift": 0.007021088047287571,
+      "tiltDegrees": 0.2927655410001226,
+      "cellError": 0.00015923121200495907,
+      "speed": 1.683681777446386e-14,
+      "tcpDistance": 0.5649385947436344,
+      "aperture": 0.09999999999870005,
+      "forbiddenPenetration": 0,
+      "gripPenetration": 0,
+      "neighborDisplacement": 0
+    },
+    {
+      "bilateral": false,
+      "fingerContacts": 0,
+      "traySupported": true,
+      "lift": 0.007278050027171218,
+      "tiltDegrees": 0.6931123895495005,
+      "cellError": 0.00037676094326540016,
+      "speed": 1.4636791696947204e-14,
+      "tcpDistance": 0.5641035860577508,
+      "aperture": 0.09999999999869999,
+      "forbiddenPenetration": 0,
+      "gripPenetration": 0,
+      "neighborDisplacement": 0
+    },
+    {
+      "bilateral": false,
+      "fingerContacts": 0,
+      "traySupported": true,
+      "lift": 0.006819539706404171,
+      "tiltDegrees": 0.6010082601162227,
+      "cellError": 0.00021417637975181436,
+      "speed": 1.821853351771777e-14,
+      "tcpDistance": 0.5659598486283676,
+      "aperture": 0.0999999999987001,
+      "forbiddenPenetration": 0,
+      "gripPenetration": 0,
+      "neighborDisplacement": 0
+    },
+    {
+      "bilateral": false,
+      "fingerContacts": 0,
+      "traySupported": true,
+      "lift": 0.006761352710573265,
+      "tiltDegrees": 2.6566411725818067,
+      "cellError": 0.0009526875550561374,
+      "speed": 1.6453863183924637e-14,
+      "tcpDistance": 0.5665797742436653,
+      "aperture": 0.09999999999763118,
+      "forbiddenPenetration": 0,
+      "gripPenetration": 0,
+      "neighborDisplacement": 0
+    },
+    {
+      "bilateral": false,
+      "fingerContacts": 0,
+      "traySupported": true,
+      "lift": 0.004686455581089571,
+      "tiltDegrees": 1.5349499614803876,
+      "cellError": 0.0005074676080563562,
+      "speed": 1.8402029407519857e-14,
+      "tcpDistance": 0.5017127709356812,
+      "aperture": 0.09999999999870005,
+      "forbiddenPenetration": 0,
+      "gripPenetration": 0,
+      "neighborDisplacement": 0
+    },
+    {
+      "bilateral": false,
+      "fingerContacts": 0,
+      "traySupported": true,
+      "lift": 0.006861724889185239,
+      "tiltDegrees": 4.480897521186169,
+      "cellError": 0.001079177604268985,
+      "speed": 1.7027129151397958e-14,
+      "tcpDistance": 0.500294156999908,
+      "aperture": 0.09999999999869999,
+      "forbiddenPenetration": 0,
+      "gripPenetration": 0,
+      "neighborDisplacement": 0
+    },
+    {
+      "bilateral": false,
+      "fingerContacts": 0,
+      "traySupported": true,
+      "lift": 0.0050601098318086846,
+      "tiltDegrees": 2.150136811099997,
+      "cellError": 0.0013024956868878258,
+      "speed": 1.9362687608216947e-14,
+      "tcpDistance": 0.5033252418253447,
+      "aperture": 0.0999999999987001,
+      "forbiddenPenetration": 0,
+      "gripPenetration": 0,
+      "neighborDisplacement": 0
+    },
+    {
+      "bilateral": false,
+      "fingerContacts": 0,
+      "traySupported": true,
+      "lift": 0.004632029935322413,
+      "tiltDegrees": 2.052202398483826,
+      "cellError": 0.00026918814352649577,
+      "speed": 1.449701287339471e-14,
+      "tcpDistance": 0.5036255716829312,
+      "aperture": 0.09999999999763118,
+      "forbiddenPenetration": 0,
+      "gripPenetration": 0,
+      "neighborDisplacement": 0
+    },
+    {
+      "bilateral": false,
+      "fingerContacts": 0,
+      "traySupported": true,
+      "lift": 0.007143037791627144,
+      "tiltDegrees": 0.6862025241972348,
+      "cellError": 0.0006204870417203735,
+      "speed": 1.896260737193861e-14,
+      "tcpDistance": 0.575203406317391,
+      "aperture": 0.09999999999870005,
+      "forbiddenPenetration": 0,
+      "gripPenetration": 0,
+      "neighborDisplacement": 0
+    },
+    {
+      "bilateral": false,
+      "fingerContacts": 0,
+      "traySupported": true,
+      "lift": 0.004709836386343397,
+      "tiltDegrees": 1.495389071570007,
+      "cellError": 0.0007676989682226143,
+      "speed": 1.929710694789975e-14,
+      "tcpDistance": 0.5747130127231592,
+      "aperture": 0.09999999999869999,
+      "forbiddenPenetration": 0,
+      "gripPenetration": 0,
+      "neighborDisplacement": 0
+    },
+    {
+      "bilateral": false,
+      "fingerContacts": 0,
+      "traySupported": true,
+      "lift": 0.005501036447526614,
+      "tiltDegrees": 5.275219621095309,
+      "cellError": 0.0010706207565089857,
+      "speed": 1.81924195846826e-14,
+      "tcpDistance": 0.57580454412169,
+      "aperture": 0.0999999999987001,
+      "forbiddenPenetration": 0,
+      "gripPenetration": 0,
+      "neighborDisplacement": 0
+    },
+    {
+      "bilateral": false,
+      "fingerContacts": 0,
+      "traySupported": true,
+      "lift": 0.006213317553490666,
+      "tiltDegrees": 2.6815462658801645,
+      "cellError": 0.000701494438733085,
+      "speed": 1.9925986992121482e-14,
+      "tcpDistance": 0.5780109093620188,
+      "aperture": 0.09999999999763118,
+      "forbiddenPenetration": 0,
+      "gripPenetration": 0,
+      "neighborDisplacement": 0
+    },
+    {
+      "bilateral": false,
+      "fingerContacts": 0,
+      "traySupported": true,
+      "lift": 0.005275681554785694,
+      "tiltDegrees": 14.759855066675202,
+      "cellError": 0.0036771393008864883,
+      "speed": 1.8704997492136756e-14,
+      "tcpDistance": 0.5166087492914962,
+      "aperture": 0.09999999999870005,
+      "forbiddenPenetration": 0,
+      "gripPenetration": 0,
+      "neighborDisplacement": 0
+    },
+    {
+      "bilateral": false,
+      "fingerContacts": 0,
+      "traySupported": true,
+      "lift": 0.006041314045021867,
+      "tiltDegrees": 11.01509250424912,
+      "cellError": 0.0032096580825572182,
+      "speed": 4.4577581810738883e-7,
+      "tcpDistance": 0.5119594734300178,
+      "aperture": 0.09999999999869999,
+      "forbiddenPenetration": 0,
+      "gripPenetration": 0,
+      "neighborDisplacement": 0
+    },
+    {
+      "bilateral": false,
+      "fingerContacts": 0,
+      "traySupported": true,
+      "lift": 0.006885387707528889,
+      "tiltDegrees": 1.053910071116173,
+      "cellError": 0.00036030159747520846,
+      "speed": 2.2830703771029246e-14,
+      "tcpDistance": 0.5143703613732324,
+      "aperture": 0.0999999999987001,
+      "forbiddenPenetration": 0,
+      "gripPenetration": 0,
+      "neighborDisplacement": 0
+    },
+    {
+      "bilateral": false,
+      "fingerContacts": 0,
+      "traySupported": true,
+      "lift": 0.00538865844068967,
+      "tiltDegrees": 8.498135860994385,
+      "cellError": 0.0014332127933048917,
+      "speed": 0.000021287582094013593,
+      "tcpDistance": 0.5167088226171318,
+      "aperture": 0.09999999999763118,
+      "forbiddenPenetration": 0,
+      "gripPenetration": 0,
+      "neighborDisplacement": 0
+    }
+  ],
+  "diagnostics": {
+    "contacts": 46,
+    "constraints": 188,
+    "arenaBytes": 22020096,
+    "peakArenaBytes": 244120,
+    "warnings": [
+      {
+        "index": 0,
+        "count": 0,
+        "lastInfo": 0
+      },
+      {
+        "index": 1,
+        "count": 0,
+        "lastInfo": 0
+      },
+      {
+        "index": 2,
+        "count": 0,
+        "lastInfo": 0
+      },
+      {
+        "index": 3,
+        "count": 0,
+        "lastInfo": 0
+      },
+      {
+        "index": 4,
+        "count": 0,
+        "lastInfo": 0
+      },
+      {
+        "index": 5,
+        "count": 0,
+        "lastInfo": 0
+      },
+      {
+        "index": 6,
+        "count": 0,
+        "lastInfo": 0
+      },
+      {
+        "index": 7,
+        "count": 0,
+        "lastInfo": 0
+      }
+    ]
+  },
+  "reset": true,
+  "errors": []
+}

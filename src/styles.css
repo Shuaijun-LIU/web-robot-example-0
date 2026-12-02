@@ -28,6 +28,11 @@
 .egg-sorting-panel__arm { min-width: 0; padding: 7px; border: 1px solid #d5d8c7; border-radius: 6px; background: #f0f0e5; }
 .egg-sorting-panel__arm > div:first-child { display: flex; justify-content: space-between; gap: 3px; }
 .egg-sorting-panel__arm small { color: #656a5b; }
+.egg-sorting-panel__view {display:inline-flex;align-items:center;gap:5px;padding:2px 0;background:transparent;color:#465340;border:0;text-align:left;text-decoration:underline;text-underline-offset:2px;}
+.egg-sorting-panel__view i {width:10px;height:10px;border-radius:50%;border:1px solid #0002;}
+.egg-sorting-panel__views {display:flex;gap:6px;margin-top:8px;}
+.egg-sorting-panel__views button {flex:1;padding:4px;border:1px solid #b7b9a7;border-radius:4px;background:#edece1;color:inherit;}
+.egg-sorting-panel output {display:block;padding:7px 8px;margin-top:7px;background:#e4e8d9;border-left:2px solid #7b876d;}
 .egg-sorting-panel__phase { margin-top: 4px; min-height: 2.9em; overflow-wrap: anywhere; }
 .egg-sorting-panel__hint { margin: 8px 0 0; font-size: 11px; color: #656a5b; }
 .egg-sorting-panel__notice { margin-top: 7px; color: #6e593a; }

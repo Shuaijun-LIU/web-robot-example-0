@@ -2,15 +2,16 @@ import * as THREE from 'three';
 
 // Scoped adapter: upstream GeomBuilder renders RGB but drops texture maps and
 // UV seams. Keep its exact mesh coordinates/body transforms; add only shading.
-export function installCooperativeTextures(scene,m,fixtureFinishes=false,pantryMaterials=false) {
+export function installCooperativeTextures(scene,m,fixtureFinishes=false,pantryMaterials=false,packing) {
   const restores=[],textures=new Map();let count=0;
   scene.traverse(mesh=>{
     const g=mesh.userData.geomID;
     if(!mesh.isMesh||!Number.isInteger(g))return;
     const mat=m.geom_matid[g],id=m.geom_dataid[g];
+    if(packing&&(!packing.finishes.has(mat)||m.geom_group[g]===3))return;
     // Relay fixture primitives carry their finish in MJCF. The default
     // geometry builder imports the base colour only.
-    const fixture=fixtureFinishes && mat>=0 && m.geom_group[g]===1 && (id<0||pantryMaterials);
+    const fixture=!!packing||(fixtureFinishes && mat>=0 && m.geom_group[g]===1 && (id<0||pantryMaterials));
     if(fixture){
       const surface=mesh.material;
       const {roughness,metalness}=surface;
@@ -18,7 +19,8 @@ export function installCooperativeTextures(scene,m,fixtureFinishes=false,pantryM
       surface.metalness=m.mat_metallic[mat];
       restores.push(()=>{surface.roughness=roughness;surface.metalness=metalness;});
     }
-    const board=pantryMaterials&&fixture&&id<0&&mesh.geometry.type==='BoxGeometry';
+    const fibre=packing?.pulp.has(mat);
+    const board=fibre||(pantryMaterials&&fixture&&id<0&&mesh.geometry.type==='BoxGeometry');
     if(mat<0||(!board&&id<0)||!m.mat_texid)return;
     const stride=m.mat_texid.length/m.nmat,tex=m.mat_texid[mat*stride+1];
     if(!(tex>=0)||(!board&&m.mesh_texcoordadr[id]<0))return;
@@ -42,7 +44,8 @@ export function installCooperativeTextures(scene,m,fixtureFinishes=false,pantryM
       for(let i=0;i<pos.count;i++){
         const x=pos.getX(i),y=pos.getY(i),z=pos.getZ(i);
         const top=Math.abs(n.getZ(i))>.5,side=Math.abs(n.getX(i))>.5;
-        uv.push(.5+(top?y:z)/.34,.5+(side?y:x)/.34);
+        const period=fibre ? .035 : .34;
+        uv.push(.5+(top?y:z)/period,.5+(side?y:x)/period);
       }
       geometry.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
       textures.get(tex).wrapS=textures.get(tex).wrapT=THREE.RepeatWrapping;

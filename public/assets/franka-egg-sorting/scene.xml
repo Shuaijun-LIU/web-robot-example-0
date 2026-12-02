@@ -11,13 +11,13 @@
     <mesh name="insert" file="output-insert.obj" />
     <mesh name="source_insert_mesh" file="egg-insert.obj" scale="1 1 .6" />
     <mesh name="egg_class_0" file="egg.obj" scale="1.0 1.0 1.0" />
-    <material name="shell_0" rgba="0.91 0.86 0.73 1" specular=".12" shininess=".08" />
+    <material name="shell_0" rgba="0.91 0.86 0.73 1" specular=".12" shininess=".08" texture="pack_shell" roughness=".78" metallic="0" />
     <mesh name="egg_class_1" file="egg.obj" scale="1.03 1.03 1.03" />
-    <material name="shell_1" rgba=".53 .29 .13 1" specular=".12" shininess=".08" />
+    <material name="shell_1" rgba=".53 .29 .13 1" specular=".12" shininess=".08" texture="pack_shell" roughness=".78" metallic="0" />
     <mesh name="egg_class_2" file="egg.obj" scale="0.96 0.96 0.96" />
-    <material name="shell_2" rgba=".60 .73 .59 1" specular=".12" shininess=".08" />
+    <material name="shell_2" rgba=".60 .73 .59 1" specular=".12" shininess=".08" texture="pack_shell" roughness=".78" metallic="0" />
     <mesh name="egg_class_3" file="egg.obj" scale="0.91 0.91 0.91" />
-    <material name="shell_3" rgba=".76 .62 .39 1" specular=".12" shininess=".08" />
+    <material name="shell_3" rgba=".76 .62 .39 1" specular=".12" shininess=".08" texture="pack_shell" roughness=".78" metallic="0" />
     <mesh name="source_insert_c_0" file="insert-collision-0.obj" scale="1 1 .6" />
     <mesh name="source_insert_c_1" file="insert-collision-1.obj" scale="1 1 .6" />
     <mesh name="source_insert_c_2" file="insert-collision-2.obj" scale="1 1 .6" />
@@ -315,6 +315,64 @@
     <mesh name="insert_c_167" file="output-collision-167.obj" />
     <mesh name="insert_c_168" file="output-collision-168.obj" />
     <mesh name="insert_c_169" file="output-collision-169.obj" />
+    <material name="pack_crate" rgba=".29 .36 .32 1" roughness="0.56" metallic="0" />
+    <material name="pack_rim" rgba=".34 .41 .36 1" roughness="0.52" metallic="0" />
+    <material name="pack_pulp" rgba=".67 .58 .46 1" roughness="0.91" metallic="0" texture="pack_fibres" />
+    <material name="pack_socket" rgba=".52 .46 .36 1" roughness="0.88" metallic="0" />
+    <material name="pack_apron" rgba=".62 .53 .43 1" roughness="0.9" metallic="0" texture="pack_fibres" />
+    <material name="pack_edge" rgba=".17 .21 .19 1" roughness="0.72" metallic="0" />
+    <texture name="pack_fibres" type="2d" file="pulp-fibre.png" />
+    <texture name="pack_shell" type="2d" file="shell-grain.png" />
+    <mesh name="pack_shell_0" file="egg-shell.obj" scale="1.0 1.0 1.0" />
+    <material name="pack_key0" rgba="0.91 0.86 0.73 1" roughness=".68" metallic="0" />
+    <mesh name="pack_shell_1" file="egg-shell.obj" scale="1.03 1.03 1.03" />
+    <material name="pack_key1" rgba=".53 .29 .13 1" roughness=".68" metallic="0" />
+    <mesh name="pack_shell_2" file="egg-shell.obj" scale="0.96 0.96 0.96" />
+    <material name="pack_key2" rgba=".60 .73 .59 1" roughness=".68" metallic="0" />
+    <mesh name="pack_shell_3" file="egg-shell.obj" scale="0.91 0.91 0.91" />
+    <material name="pack_key3" rgba=".76 .62 .39 1" roughness=".68" metallic="0" />
+    <mesh name="pack_shoulder" file="carton-shoulder.obj" />
+    <mesh name="pack_caps" file="carton-endcaps.obj" />
+    <mesh name="pack_sector0" vertex="0.0155 0 0 0.01497185 0.0040116952 0 0.0155 0 0.01 0.01497185 0.0040116952 0.01 0.0175 0 0.012 0.016903702 0.0045293333 0.012 0.0217 0 0.01 0.02096059 0.0056163733 0.01 0.028 0 0.004 0.028 0.0075025774 0.004 0.028 0 0 0.028 0.0075025774 0" />
+    <mesh name="pack_sector1" vertex="0.01497185 0.0040116952 0 0.013423394 0.00775 0 0.01497185 0.0040116952 0.01 0.013423394 0.00775 0.01 0.016903702 0.0045293333 0.012 0.015155445 0.00875 0.012 0.02096059 0.0056163733 0.01 0.018792751 0.01085 0.01 0.028 0.0075025774 0.004 0.028 0.016165808 0.004 0.028 0.0075025774 0 0.028 0.016165808 0" />
+    <mesh name="pack_sector2" vertex="0.013423394 0.00775 0 0.010960155 0.010960155 0 0.013423394 0.00775 0.01 0.010960155 0.010960155 0.01 0.015155445 0.00875 0.012 0.012374369 0.012374369 0.012 0.018792751 0.01085 0.01 0.015344217 0.015344217 0.01 0.028 0.016165808 0.004 0.028 0.028 0.004 0.028 0.016165808 0 0.028 0.028 0" />
+    <mesh name="pack_sector3" vertex="0.010960155 0.010960155 0 0.00775 0.013423394 0 0.010960155 0.010960155 0.01 0.00775 0.013423394 0.01 0.012374369 0.012374369 0.012 0.00875 0.015155445 0.012 0.015344217 0.015344217 0.01 0.01085 0.018792751 0.01 0.028 0.028 0.004 0.016165808 0.028 0.004 0.028 0.028 0 0.016165808 0.028 0" />
+    <mesh name="pack_sector4" vertex="0.00775 0.013423394 0 0.0040116952 0.01497185 0 0.00775 0.013423394 0.01 0.0040116952 0.01497185 0.01 0.00875 0.015155445 0.012 0.0045293333 0.016903702 0.012 0.01085 0.018792751 0.01 0.0056163733 0.02096059 0.01 0.016165808 0.028 0.004 0.0075025774 0.028 0.004 0.016165808 0.028 0 0.0075025774 0.028 0" />
+    <mesh name="pack_sector5" vertex="0.0040116952 0.01497185 0 9.4910127e-19 0.0155 0 0.0040116952 0.01497185 0.01 9.4910127e-19 0.0155 0.01 0.0045293333 0.016903702 0.012 1.0715659e-18 0.0175 0.012 0.0056163733 0.02096059 0.01 1.3287418e-18 0.0217 0.01 0.0075025774 0.028 0.004 1.7145055e-18 0.028 0.004 0.0075025774 0.028 0 1.7145055e-18 0.028 0" />
+    <mesh name="pack_sector6" vertex="9.4910127e-19 0.0155 0 -0.0040116952 0.01497185 0 9.4910127e-19 0.0155 0.01 -0.0040116952 0.01497185 0.01 1.0715659e-18 0.0175 0.012 -0.0045293333 0.016903702 0.012 1.3287418e-18 0.0217 0.01 -0.0056163733 0.02096059 0.01 1.7145055e-18 0.028 0.004 -0.0075025774 0.028 0.004 1.7145055e-18 0.028 0 -0.0075025774 0.028 0" />
+    <mesh name="pack_sector7" vertex="-0.0040116952 0.01497185 0 -0.00775 0.013423394 0 -0.0040116952 0.01497185 0.01 -0.00775 0.013423394 0.01 -0.0045293333 0.016903702 0.012 -0.00875 0.015155445 0.012 -0.0056163733 0.02096059 0.01 -0.01085 0.018792751 0.01 -0.0075025774 0.028 0.004 -0.016165808 0.028 0.004 -0.0075025774 0.028 0 -0.016165808 0.028 0" />
+    <mesh name="pack_sector8" vertex="-0.00775 0.013423394 0 -0.010960155 0.010960155 0 -0.00775 0.013423394 0.01 -0.010960155 0.010960155 0.01 -0.00875 0.015155445 0.012 -0.012374369 0.012374369 0.012 -0.01085 0.018792751 0.01 -0.015344217 0.015344217 0.01 -0.016165808 0.028 0.004 -0.028 0.028 0.004 -0.016165808 0.028 0 -0.028 0.028 0" />
+    <mesh name="pack_sector9" vertex="-0.010960155 0.010960155 0 -0.013423394 0.00775 0 -0.010960155 0.010960155 0.01 -0.013423394 0.00775 0.01 -0.012374369 0.012374369 0.012 -0.015155445 0.00875 0.012 -0.015344217 0.015344217 0.01 -0.018792751 0.01085 0.01 -0.028 0.028 0.004 -0.028 0.016165808 0.004 -0.028 0.028 0 -0.028 0.016165808 0" />
+    <mesh name="pack_sector10" vertex="-0.013423394 0.00775 0 -0.01497185 0.0040116952 0 -0.013423394 0.00775 0.01 -0.01497185 0.0040116952 0.01 -0.015155445 0.00875 0.012 -0.016903702 0.0045293333 0.012 -0.018792751 0.01085 0.01 -0.02096059 0.0056163733 0.01 -0.028 0.016165808 0.004 -0.028 0.0075025774 0.004 -0.028 0.016165808 0 -0.028 0.0075025774 0" />
+    <mesh name="pack_sector11" vertex="-0.01497185 0.0040116952 0 -0.0155 1.8982025e-18 0 -0.01497185 0.0040116952 0.01 -0.0155 1.8982025e-18 0.01 -0.016903702 0.0045293333 0.012 -0.0175 2.1431319e-18 0.012 -0.02096059 0.0056163733 0.01 -0.0217 2.6574836e-18 0.01 -0.028 0.0075025774 0.004 -0.028 3.429011e-18 0.004 -0.028 0.0075025774 0 -0.028 3.429011e-18 0" />
+    <mesh name="pack_sector12" vertex="-0.0155 1.8982025e-18 0 -0.01497185 -0.0040116952 0 -0.0155 1.8982025e-18 0.01 -0.01497185 -0.0040116952 0.01 -0.0175 2.1431319e-18 0.012 -0.016903702 -0.0045293333 0.012 -0.0217 2.6574836e-18 0.01 -0.02096059 -0.0056163733 0.01 -0.028 3.429011e-18 0.004 -0.028 -0.0075025774 0.004 -0.028 3.429011e-18 0 -0.028 -0.0075025774 0" />
+    <mesh name="pack_sector13" vertex="-0.01497185 -0.0040116952 0 -0.013423394 -0.00775 0 -0.01497185 -0.0040116952 0.01 -0.013423394 -0.00775 0.01 -0.016903702 -0.0045293333 0.012 -0.015155445 -0.00875 0.012 -0.02096059 -0.0056163733 0.01 -0.018792751 -0.01085 0.01 -0.028 -0.0075025774 0.004 -0.028 -0.016165808 0.004 -0.028 -0.0075025774 0 -0.028 -0.016165808 0" />
+    <mesh name="pack_sector14" vertex="-0.013423394 -0.00775 0 -0.010960155 -0.010960155 0 -0.013423394 -0.00775 0.01 -0.010960155 -0.010960155 0.01 -0.015155445 -0.00875 0.012 -0.012374369 -0.012374369 0.012 -0.018792751 -0.01085 0.01 -0.015344217 -0.015344217 0.01 -0.028 -0.016165808 0.004 -0.028 -0.028 0.004 -0.028 -0.016165808 0 -0.028 -0.028 0" />
+    <mesh name="pack_sector15" vertex="-0.010960155 -0.010960155 0 -0.00775 -0.013423394 0 -0.010960155 -0.010960155 0.01 -0.00775 -0.013423394 0.01 -0.012374369 -0.012374369 0.012 -0.00875 -0.015155445 0.012 -0.015344217 -0.015344217 0.01 -0.01085 -0.018792751 0.01 -0.028 -0.028 0.004 -0.016165808 -0.028 0.004 -0.028 -0.028 0 -0.016165808 -0.028 0" />
+    <mesh name="pack_sector16" vertex="-0.00775 -0.013423394 0 -0.0040116952 -0.01497185 0 -0.00775 -0.013423394 0.01 -0.0040116952 -0.01497185 0.01 -0.00875 -0.015155445 0.012 -0.0045293333 -0.016903702 0.012 -0.01085 -0.018792751 0.01 -0.0056163733 -0.02096059 0.01 -0.016165808 -0.028 0.004 -0.0075025774 -0.028 0.004 -0.016165808 -0.028 0 -0.0075025774 -0.028 0" />
+    <mesh name="pack_sector17" vertex="-0.0040116952 -0.01497185 0 -2.8473038e-18 -0.0155 0 -0.0040116952 -0.01497185 0.01 -2.8473038e-18 -0.0155 0.01 -0.0045293333 -0.016903702 0.012 -3.2146978e-18 -0.0175 0.012 -0.0056163733 -0.02096059 0.01 -3.9862253e-18 -0.0217 0.01 -0.0075025774 -0.028 0.004 -5.1435166e-18 -0.028 0.004 -0.0075025774 -0.028 0 -5.1435166e-18 -0.028 0" />
+    <mesh name="pack_sector18" vertex="-2.8473038e-18 -0.0155 0 0.0040116952 -0.01497185 0 -2.8473038e-18 -0.0155 0.01 0.0040116952 -0.01497185 0.01 -3.2146978e-18 -0.0175 0.012 0.0045293333 -0.016903702 0.012 -3.9862253e-18 -0.0217 0.01 0.0056163733 -0.02096059 0.01 -5.1435166e-18 -0.028 0.004 0.0075025774 -0.028 0.004 -5.1435166e-18 -0.028 0 0.0075025774 -0.028 0" />
+    <mesh name="pack_sector19" vertex="0.0040116952 -0.01497185 0 0.00775 -0.013423394 0 0.0040116952 -0.01497185 0.01 0.00775 -0.013423394 0.01 0.0045293333 -0.016903702 0.012 0.00875 -0.015155445 0.012 0.0056163733 -0.02096059 0.01 0.01085 -0.018792751 0.01 0.0075025774 -0.028 0.004 0.016165808 -0.028 0.004 0.0075025774 -0.028 0 0.016165808 -0.028 0" />
+    <mesh name="pack_sector20" vertex="0.00775 -0.013423394 0 0.010960155 -0.010960155 0 0.00775 -0.013423394 0.01 0.010960155 -0.010960155 0.01 0.00875 -0.015155445 0.012 0.012374369 -0.012374369 0.012 0.01085 -0.018792751 0.01 0.015344217 -0.015344217 0.01 0.016165808 -0.028 0.004 0.028 -0.028 0.004 0.016165808 -0.028 0 0.028 -0.028 0" />
+    <mesh name="pack_sector21" vertex="0.010960155 -0.010960155 0 0.013423394 -0.00775 0 0.010960155 -0.010960155 0.01 0.013423394 -0.00775 0.01 0.012374369 -0.012374369 0.012 0.015155445 -0.00875 0.012 0.015344217 -0.015344217 0.01 0.018792751 -0.01085 0.01 0.028 -0.028 0.004 0.028 -0.016165808 0.004 0.028 -0.028 0 0.028 -0.016165808 0" />
+    <mesh name="pack_sector22" vertex="0.013423394 -0.00775 0 0.01497185 -0.0040116952 0 0.013423394 -0.00775 0.01 0.01497185 -0.0040116952 0.01 0.015155445 -0.00875 0.012 0.016903702 -0.0045293333 0.012 0.018792751 -0.01085 0.01 0.02096059 -0.0056163733 0.01 0.028 -0.016165808 0.004 0.028 -0.0075025774 0.004 0.028 -0.016165808 0 0.028 -0.0075025774 0" />
+    <mesh name="pack_sector23" vertex="0.01497185 -0.0040116952 0 0.0155 0 0 0.01497185 -0.0040116952 0.01 0.0155 0 0.01 0.016903702 -0.0045293333 0.012 0.0175 0 0.012 0.02096059 -0.0056163733 0.01 0.0217 0 0.01 0.028 -0.0075025774 0.004 0.028 0 0.004 0.028 -0.0075025774 0 0.028 0 0" />
+    <mesh name="pack_deck_-1_-1_0" vertex="-0.07 -0.07 0 -0.014 -0.07 0 0 -0.084 0 -0.084 -0.084 0 -0.07 -0.07 0.004 -0.014 -0.07 0.004 0 -0.084 0.003 -0.084 -0.084 0.003" />
+    <mesh name="pack_deck_-1_-1_1" vertex="-0.014 -0.07 0 -0.014 -0.014 0 0 0 0 0 -0.084 0 -0.014 -0.07 0.004 -0.014 -0.014 0.004 0 0 0.003 0 -0.084 0.003" />
+    <mesh name="pack_deck_-1_-1_2" vertex="-0.014 -0.014 0 -0.07 -0.014 0 -0.084 0 0 0 0 0 -0.014 -0.014 0.004 -0.07 -0.014 0.004 -0.084 0 0.003 0 0 0.003" />
+    <mesh name="pack_deck_-1_-1_3" vertex="-0.07 -0.014 0 -0.07 -0.07 0 -0.084 -0.084 0 -0.084 0 0 -0.07 -0.014 0.004 -0.07 -0.07 0.004 -0.084 -0.084 0.003 -0.084 0 0.003" />
+    <mesh name="pack_deck_1_-1_0" vertex="0.014 -0.07 0 0.07 -0.07 0 0.084 -0.084 0 0 -0.084 0 0.014 -0.07 0.004 0.07 -0.07 0.004 0.084 -0.084 0.003 0 -0.084 0.003" />
+    <mesh name="pack_deck_1_-1_1" vertex="0.07 -0.07 0 0.07 -0.014 0 0.084 0 0 0.084 -0.084 0 0.07 -0.07 0.004 0.07 -0.014 0.004 0.084 0 0.003 0.084 -0.084 0.003" />
+    <mesh name="pack_deck_1_-1_2" vertex="0.07 -0.014 0 0.014 -0.014 0 0 0 0 0.084 0 0 0.07 -0.014 0.004 0.014 -0.014 0.004 0 0 0.003 0.084 0 0.003" />
+    <mesh name="pack_deck_1_-1_3" vertex="0.014 -0.014 0 0.014 -0.07 0 0 -0.084 0 0 0 0 0.014 -0.014 0.004 0.014 -0.07 0.004 0 -0.084 0.003 0 0 0.003" />
+    <mesh name="pack_deck_-1_1_0" vertex="-0.07 0.014 0 -0.014 0.014 0 0 0 0 -0.084 0 0 -0.07 0.014 0.004 -0.014 0.014 0.004 0 0 0.003 -0.084 0 0.003" />
+    <mesh name="pack_deck_-1_1_1" vertex="-0.014 0.014 0 -0.014 0.07 0 0 0.084 0 0 0 0 -0.014 0.014 0.004 -0.014 0.07 0.004 0 0.084 0.003 0 0 0.003" />
+    <mesh name="pack_deck_-1_1_2" vertex="-0.014 0.07 0 -0.07 0.07 0 -0.084 0.084 0 0 0.084 0 -0.014 0.07 0.004 -0.07 0.07 0.004 -0.084 0.084 0.003 0 0.084 0.003" />
+    <mesh name="pack_deck_-1_1_3" vertex="-0.07 0.07 0 -0.07 0.014 0 -0.084 0 0 -0.084 0.084 0 -0.07 0.07 0.004 -0.07 0.014 0.004 -0.084 0 0.003 -0.084 0.084 0.003" />
+    <mesh name="pack_deck_1_1_0" vertex="0.014 0.014 0 0.07 0.014 0 0.084 0 0 0 0 0 0.014 0.014 0.004 0.07 0.014 0.004 0.084 0 0.003 0 0 0.003" />
+    <mesh name="pack_deck_1_1_1" vertex="0.07 0.014 0 0.07 0.07 0 0.084 0.084 0 0.084 0 0 0.07 0.014 0.004 0.07 0.07 0.004 0.084 0.084 0.003 0.084 0 0.003" />
+    <mesh name="pack_deck_1_1_2" vertex="0.07 0.07 0 0.014 0.07 0 0 0.084 0 0.084 0.084 0 0.07 0.07 0.004 0.014 0.07 0.004 0 0.084 0.003 0.084 0.084 0.003" />
+    <mesh name="pack_deck_1_1_3" vertex="0.014 0.07 0 0.014 0.014 0 0 0 0 0 0.084 0 0.014 0.07 0.004 0.014 0.014 0.004 0 0 0.003 0 0.084 0.003" />
   </asset>
   <worldbody>
     <geom name="floor" type="plane" pos="0 0 -.01" size="0 0 .01" rgba=".77 .75 .66 1" />
@@ -332,14 +390,42 @@
       <attach model="panda_model" body="link0" prefix="r3_" />
     </frame>
     <body name="source_box">
-      <geom name="box_floor" type="box" pos="0 0 .106" size=".188 .188 .006" rgba=".36 .38 .33 1" />
-      <geom name="box_north" type="box" pos="0 .19 .128" size=".198 .006 .028" rgba=".43 .45 .38 1" />
-      <geom name="box_south" type="box" pos="0 -.19 .128" size=".198 .006 .028" rgba=".43 .45 .38 1" />
-      <geom name="box_east" type="box" pos=".192 0 .128" size=".006 .184 .028" rgba=".43 .45 .38 1" />
-      <geom name="box_west" type="box" pos="-.192 0 .128" size=".006 .184 .028" rgba=".43 .45 .38 1" />
+      <geom name="box_floor" type="box" pos="0 0 .106" size=".188 .188 .006" material="pack_crate" />
+      <geom name="box_north" type="box" pos="0 0.19 0.1135" size="0.198 0.006 0.0135" material="pack_crate" />
+      <geom name="box_south" type="box" pos="0 -0.19 0.1135" size="0.198 0.006 0.0135" material="pack_crate" />
+      <geom name="box_east" type="box" pos="0.192 0 0.1135" size="0.006 0.184 0.0135" material="pack_crate" />
+      <geom name="box_west" type="box" pos="-0.192 0 0.1135" size="0.006 0.184 0.0135" material="pack_crate" />
+      <geom name="pack_north_wall-1" type="box" pos="-0.1205 0.19 0.139" size="0.0775 0.006 0.012" material="pack_crate" />
+      <geom name="pack_north_wall1" type="box" pos="0.1205 0.19 0.139" size="0.0775 0.006 0.012" material="pack_crate" />
+      <geom name="pack_north_lip" type="box" pos="0 0.191 0.1535" size="0.198 0.007 0.0025" material="pack_rim" />
+      <geom name="pack_north_rib-0.15" type="box" pos="-0.15 0.197 0.132" size="0.002 0.001 0.018" material="pack_rim" />
+      <geom name="pack_north_rib-0.105" type="box" pos="-0.105 0.197 0.132" size="0.002 0.001 0.018" material="pack_rim" />
+      <geom name="pack_north_rib0.105" type="box" pos="0.105 0.197 0.132" size="0.002 0.001 0.018" material="pack_rim" />
+      <geom name="pack_north_rib0.15" type="box" pos="0.15 0.197 0.132" size="0.002 0.001 0.018" material="pack_rim" />
+      <geom name="pack_south_wall-1" type="box" pos="-0.1205 -0.19 0.139" size="0.0775 0.006 0.012" material="pack_crate" />
+      <geom name="pack_south_wall1" type="box" pos="0.1205 -0.19 0.139" size="0.0775 0.006 0.012" material="pack_crate" />
+      <geom name="pack_south_lip" type="box" pos="0 -0.191 0.1535" size="0.198 0.007 0.0025" material="pack_rim" />
+      <geom name="pack_south_rib-0.15" type="box" pos="-0.15 -0.197 0.132" size="0.002 0.001 0.018" material="pack_rim" />
+      <geom name="pack_south_rib-0.105" type="box" pos="-0.105 -0.197 0.132" size="0.002 0.001 0.018" material="pack_rim" />
+      <geom name="pack_south_rib0.105" type="box" pos="0.105 -0.197 0.132" size="0.002 0.001 0.018" material="pack_rim" />
+      <geom name="pack_south_rib0.15" type="box" pos="0.15 -0.197 0.132" size="0.002 0.001 0.018" material="pack_rim" />
+      <geom name="pack_west_wall-1" type="box" pos="-0.192 -0.1135 0.139" size="0.006 0.0705 0.012" material="pack_crate" />
+      <geom name="pack_west_wall1" type="box" pos="-0.192 0.1135 0.139" size="0.006 0.0705 0.012" material="pack_crate" />
+      <geom name="pack_west_lip" type="box" pos="-0.193 0 0.1535" size="0.007 0.184 0.0025" material="pack_rim" />
+      <geom name="pack_west_rib-0.15" type="box" pos="-0.199 -0.15 0.132" size="0.001 0.002 0.018" material="pack_rim" />
+      <geom name="pack_west_rib-0.105" type="box" pos="-0.199 -0.105 0.132" size="0.001 0.002 0.018" material="pack_rim" />
+      <geom name="pack_west_rib0.105" type="box" pos="-0.199 0.105 0.132" size="0.001 0.002 0.018" material="pack_rim" />
+      <geom name="pack_west_rib0.15" type="box" pos="-0.199 0.15 0.132" size="0.001 0.002 0.018" material="pack_rim" />
+      <geom name="pack_east_wall-1" type="box" pos="0.192 -0.1135 0.139" size="0.006 0.0705 0.012" material="pack_crate" />
+      <geom name="pack_east_wall1" type="box" pos="0.192 0.1135 0.139" size="0.006 0.0705 0.012" material="pack_crate" />
+      <geom name="pack_east_lip" type="box" pos="0.193 0 0.1535" size="0.007 0.184 0.0025" material="pack_rim" />
+      <geom name="pack_east_rib-0.15" type="box" pos="0.199 -0.15 0.132" size="0.001 0.002 0.018" material="pack_rim" />
+      <geom name="pack_east_rib-0.105" type="box" pos="0.199 -0.105 0.132" size="0.001 0.002 0.018" material="pack_rim" />
+      <geom name="pack_east_rib0.105" type="box" pos="0.199 0.105 0.132" size="0.001 0.002 0.018" material="pack_rim" />
+      <geom name="pack_east_rib0.15" type="box" pos="0.199 0.15 0.132" size="0.001 0.002 0.018" material="pack_rim" />
     </body>
     <body name="source_insert_0" pos="-0.091 -0.091 0.112">
-      <geom type="mesh" mesh="source_insert_mesh" rgba=".60 .55 .44 1" contype="0" conaffinity="0" mass="0" group="2" />
+      <geom type="mesh" mesh="source_insert_mesh" contype="0" conaffinity="0" mass="0" group="2" material="pack_pulp" />
       <geom name="source_insert_0_contact_0" type="mesh" mesh="source_insert_c_0" group="3" friction=".6 .01 .001" solref=".005 1" solimp=".99 .999 .0001" />
       <geom name="source_insert_0_contact_1" type="mesh" mesh="source_insert_c_1" group="3" friction=".6 .01 .001" solref=".005 1" solimp=".99 .999 .0001" />
       <geom name="source_insert_0_contact_2" type="mesh" mesh="source_insert_c_2" group="3" friction=".6 .01 .001" solref=".005 1" solimp=".99 .999 .0001" />
@@ -470,22 +556,26 @@
     </body>
     <body name="egg_0" pos="-0.1223654483 -0.1163818496 0.1393968841" quat="0.9336761865 -0.2930351342 0.1345529534 0.1558033748">
       <freejoint name="egg_0_free" />
-      <geom name="egg_0_shell" type="mesh" mesh="egg_class_0" material="shell_0" mass="0.055" friction=".6 .01 .001" solref=".005 1" solimp=".99 .999 .0001" condim="4" />
+      <geom name="egg_0_shell" type="mesh" mesh="egg_class_0" material="shell_0" mass="0.055" friction=".6 .01 .001" solref=".005 1" solimp=".99 .999 .0001" condim="4" group="3" />
+      <geom name="pack_egg0" type="mesh" mesh="pack_shell_0" material="shell_0" group="2" mass="0" contype="0" conaffinity="0" />
     </body>
     <body name="egg_1" pos="-0.0553869428 -0.1161710536 0.1404780699" quat="0.9488513937 -0.2926667363 -0.1007493380 -0.0622638339">
       <freejoint name="egg_1_free" />
-      <geom name="egg_1_shell" type="mesh" mesh="egg_class_1" material="shell_1" mass="0.06" friction=".6 .01 .001" solref=".005 1" solimp=".99 .999 .0001" condim="4" />
+      <geom name="egg_1_shell" type="mesh" mesh="egg_class_1" material="shell_1" mass="0.06" friction=".6 .01 .001" solref=".005 1" solimp=".99 .999 .0001" condim="4" group="3" />
+      <geom name="pack_egg1" type="mesh" mesh="pack_shell_1" material="shell_1" group="2" mass="0" contype="0" conaffinity="0" />
     </body>
     <body name="egg_2" pos="-0.0552282261 -0.0373591187 0.1396089158" quat="0.9647646280 -0.2251653551 -0.0908418569 -0.1013781655">
       <freejoint name="egg_2_free" />
-      <geom name="egg_2_shell" type="mesh" mesh="egg_class_2" material="shell_2" mass="0.05" friction=".6 .01 .001" solref=".005 1" solimp=".99 .999 .0001" condim="4" />
+      <geom name="egg_2_shell" type="mesh" mesh="egg_class_2" material="shell_2" mass="0.05" friction=".6 .01 .001" solref=".005 1" solimp=".99 .999 .0001" condim="4" group="3" />
+      <geom name="pack_egg2" type="mesh" mesh="pack_shell_2" material="shell_2" group="2" mass="0" contype="0" conaffinity="0" />
     </body>
     <body name="egg_3" pos="-0.1333107166 -0.0376960452 0.1385968723" quat="0.9748171196 -0.2229592361 -0.0041621819 -0.0018543558">
       <freejoint name="egg_3_free" />
-      <geom name="egg_3_shell" type="mesh" mesh="egg_class_3" material="shell_3" mass="0.045" friction=".6 .01 .001" solref=".005 1" solimp=".99 .999 .0001" condim="4" />
+      <geom name="egg_3_shell" type="mesh" mesh="egg_class_3" material="shell_3" mass="0.045" friction=".6 .01 .001" solref=".005 1" solimp=".99 .999 .0001" condim="4" group="3" />
+      <geom name="pack_egg3" type="mesh" mesh="pack_shell_3" material="shell_3" group="2" mass="0" contype="0" conaffinity="0" />
     </body>
     <body name="source_insert_1" pos="0.091 -0.091 0.112">
-      <geom type="mesh" mesh="source_insert_mesh" rgba=".60 .55 .44 1" contype="0" conaffinity="0" mass="0" group="2" />
+      <geom type="mesh" mesh="source_insert_mesh" contype="0" conaffinity="0" mass="0" group="2" material="pack_pulp" />
       <geom name="source_insert_1_contact_0" type="mesh" mesh="source_insert_c_0" group="3" friction=".6 .01 .001" solref=".005 1" solimp=".99 .999 .0001" />
       <geom name="source_insert_1_contact_1" type="mesh" mesh="source_insert_c_1" group="3" friction=".6 .01 .001" solref=".005 1" solimp=".99 .999 .0001" />
       <geom name="source_insert_1_contact_2" type="mesh" mesh="source_insert_c_2" group="3" friction=".6 .01 .001" solref=".005 1" solimp=".99 .999 .0001" />
@@ -616,22 +706,26 @@
     </body>
     <body name="egg_4" pos="0.0595388346 -0.1164680432 0.1402911381" quat="0.9386382946 -0.2815002023 0.1414433243 0.1403907901">
       <freejoint name="egg_4_free" />
-      <geom name="egg_4_shell" type="mesh" mesh="egg_class_1" material="shell_1" mass="0.06" friction=".6 .01 .001" solref=".005 1" solimp=".99 .999 .0001" condim="4" />
+      <geom name="egg_4_shell" type="mesh" mesh="egg_class_1" material="shell_1" mass="0.06" friction=".6 .01 .001" solref=".005 1" solimp=".99 .999 .0001" condim="4" group="3" />
+      <geom name="pack_egg4" type="mesh" mesh="pack_shell_1" material="shell_1" group="2" mass="0" contype="0" conaffinity="0" />
     </body>
     <body name="egg_5" pos="0.1267400359 -0.1161272481 0.1380731193" quat="0.9355241101 -0.3257919069 -0.1103887604 -0.0804275721">
       <freejoint name="egg_5_free" />
-      <geom name="egg_5_shell" type="mesh" mesh="egg_class_2" material="shell_2" mass="0.05" friction=".6 .01 .001" solref=".005 1" solimp=".99 .999 .0001" condim="4" />
+      <geom name="egg_5_shell" type="mesh" mesh="egg_class_2" material="shell_2" mass="0.05" friction=".6 .01 .001" solref=".005 1" solimp=".99 .999 .0001" condim="4" group="3" />
+      <geom name="pack_egg5" type="mesh" mesh="pack_shell_2" material="shell_2" group="2" mass="0" contype="0" conaffinity="0" />
     </body>
     <body name="egg_6" pos="0.1280800766 -0.0368702944 0.1380164497" quat="0.9606928221 -0.2525672369 -0.0794132149 -0.0835022983">
       <freejoint name="egg_6_free" />
-      <geom name="egg_6_shell" type="mesh" mesh="egg_class_3" material="shell_3" mass="0.045" friction=".6 .01 .001" solref=".005 1" solimp=".99 .999 .0001" condim="4" />
+      <geom name="egg_6_shell" type="mesh" mesh="egg_class_3" material="shell_3" mass="0.045" friction=".6 .01 .001" solref=".005 1" solimp=".99 .999 .0001" condim="4" group="3" />
+      <geom name="pack_egg6" type="mesh" mesh="pack_shell_3" material="shell_3" group="2" mass="0" contype="0" conaffinity="0" />
     </body>
     <body name="egg_7" pos="0.0488554372 -0.0382333033 0.1418536090" quat="0.9886046231 -0.1505257952 0.0002557922 -0.0016789341">
       <freejoint name="egg_7_free" />
-      <geom name="egg_7_shell" type="mesh" mesh="egg_class_0" material="shell_0" mass="0.055" friction=".6 .01 .001" solref=".005 1" solimp=".99 .999 .0001" condim="4" />
+      <geom name="egg_7_shell" type="mesh" mesh="egg_class_0" material="shell_0" mass="0.055" friction=".6 .01 .001" solref=".005 1" solimp=".99 .999 .0001" condim="4" group="3" />
+      <geom name="pack_egg7" type="mesh" mesh="pack_shell_0" material="shell_0" group="2" mass="0" contype="0" conaffinity="0" />
     </body>
     <body name="source_insert_2" pos="0.091 0.091 0.112">
-      <geom type="mesh" mesh="source_insert_mesh" rgba=".60 .55 .44 1" contype="0" conaffinity="0" mass="0" group="2" />
+      <geom type="mesh" mesh="source_insert_mesh" contype="0" conaffinity="0" mass="0" group="2" material="pack_pulp" />
       <geom name="source_insert_2_contact_0" type="mesh" mesh="source_insert_c_0" group="3" friction=".6 .01 .001" solref=".005 1" solimp=".99 .999 .0001" />
       <geom name="source_insert_2_contact_1" type="mesh" mesh="source_insert_c_1" group="3" friction=".6 .01 .001" solref=".005 1" solimp=".99 .999 .0001" />
       <geom name="source_insert_2_contact_2" type="mesh" mesh="source_insert_c_2" group="3" friction=".6 .01 .001" solref=".005 1" solimp=".99 .999 .0001" />
@@ -762,22 +856,26 @@
     </body>
     <body name="egg_8" pos="0.0574790153 0.0661293380 0.1381543252" quat="0.9321160907 -0.3216385348 0.1082819597 0.1264249327">
       <freejoint name="egg_8_free" />
-      <geom name="egg_8_shell" type="mesh" mesh="egg_class_2" material="shell_2" mass="0.05" friction=".6 .01 .001" solref=".005 1" solimp=".99 .999 .0001" condim="4" />
+      <geom name="egg_8_shell" type="mesh" mesh="egg_class_2" material="shell_2" mass="0.05" friction=".6 .01 .001" solref=".005 1" solimp=".99 .999 .0001" condim="4" group="3" />
+      <geom name="pack_egg8" type="mesh" mesh="pack_shell_2" material="shell_2" group="2" mass="0" contype="0" conaffinity="0" />
     </body>
     <body name="egg_9" pos="0.1270638054 0.0662729902 0.1369031045" quat="0.9308409750 -0.3367488228 -0.0506094407 -0.1325669419">
       <freejoint name="egg_9_free" />
-      <geom name="egg_9_shell" type="mesh" mesh="egg_class_3" material="shell_3" mass="0.045" friction=".6 .01 .001" solref=".005 1" solimp=".99 .999 .0001" condim="4" />
+      <geom name="egg_9_shell" type="mesh" mesh="egg_class_3" material="shell_3" mass="0.045" friction=".6 .01 .001" solref=".005 1" solimp=".99 .999 .0001" condim="4" group="3" />
+      <geom name="pack_egg9" type="mesh" mesh="pack_shell_3" material="shell_3" group="2" mass="0" contype="0" conaffinity="0" />
     </body>
     <body name="egg_10" pos="0.1234980702 0.1436988036 0.1407135665" quat="0.9610354123 -0.1991084253 -0.1274244222 -0.1432821970">
       <freejoint name="egg_10_free" />
-      <geom name="egg_10_shell" type="mesh" mesh="egg_class_0" material="shell_0" mass="0.055" friction=".6 .01 .001" solref=".005 1" solimp=".99 .999 .0001" condim="4" />
+      <geom name="egg_10_shell" type="mesh" mesh="egg_class_0" material="shell_0" mass="0.055" friction=".6 .01 .001" solref=".005 1" solimp=".99 .999 .0001" condim="4" group="3" />
+      <geom name="pack_egg10" type="mesh" mesh="pack_shell_0" material="shell_0" group="2" mass="0" contype="0" conaffinity="0" />
     </body>
     <body name="egg_11" pos="0.0489130351 0.1435213102 0.1427116368" quat="0.9889163937 -0.1484678405 -0.0001917564 0.0012766254">
       <freejoint name="egg_11_free" />
-      <geom name="egg_11_shell" type="mesh" mesh="egg_class_1" material="shell_1" mass="0.06" friction=".6 .01 .001" solref=".005 1" solimp=".99 .999 .0001" condim="4" />
+      <geom name="egg_11_shell" type="mesh" mesh="egg_class_1" material="shell_1" mass="0.06" friction=".6 .01 .001" solref=".005 1" solimp=".99 .999 .0001" condim="4" group="3" />
+      <geom name="pack_egg11" type="mesh" mesh="pack_shell_1" material="shell_1" group="2" mass="0" contype="0" conaffinity="0" />
     </body>
     <body name="source_insert_3" pos="-0.091 0.091 0.112">
-      <geom type="mesh" mesh="source_insert_mesh" rgba=".60 .55 .44 1" contype="0" conaffinity="0" mass="0" group="2" />
+      <geom type="mesh" mesh="source_insert_mesh" contype="0" conaffinity="0" mass="0" group="2" material="pack_pulp" />
       <geom name="source_insert_3_contact_0" type="mesh" mesh="source_insert_c_0" group="3" friction=".6 .01 .001" solref=".005 1" solimp=".99 .999 .0001" />
       <geom name="source_insert_3_contact_1" type="mesh" mesh="source_insert_c_1" group="3" friction=".6 .01 .001" solref=".005 1" solimp=".99 .999 .0001" />
       <geom name="source_insert_3_contact_2" type="mesh" mesh="source_insert_c_2" group="3" friction=".6 .01 .001" solref=".005 1" solimp=".99 .999 .0001" />
@@ -908,22 +1006,26 @@
     </body>
     <body name="egg_12" pos="-0.1266392701 0.0666569185 0.1365976816" quat="0.9284319582 -0.3489600856 0.0888892750 0.0913217089">
       <freejoint name="egg_12_free" />
-      <geom name="egg_12_shell" type="mesh" mesh="egg_class_3" material="shell_3" mass="0.045" friction=".6 .01 .001" solref=".005 1" solimp=".99 .999 .0001" condim="4" />
+      <geom name="egg_12_shell" type="mesh" mesh="egg_class_3" material="shell_3" mass="0.045" friction=".6 .01 .001" solref=".005 1" solimp=".99 .999 .0001" condim="4" group="3" />
+      <geom name="pack_egg12" type="mesh" mesh="pack_shell_3" material="shell_3" group="2" mass="0" contype="0" conaffinity="0" />
     </body>
     <body name="egg_13" pos="-0.0553544718 0.0658183955 0.1394046541" quat="0.9420326768 -0.3089159258 -0.1021617139 -0.0819046449">
       <freejoint name="egg_13_free" />
-      <geom name="egg_13_shell" type="mesh" mesh="egg_class_0" material="shell_0" mass="0.055" friction=".6 .01 .001" solref=".005 1" solimp=".99 .999 .0001" condim="4" />
+      <geom name="egg_13_shell" type="mesh" mesh="egg_class_0" material="shell_0" mass="0.055" friction=".6 .01 .001" solref=".005 1" solimp=".99 .999 .0001" condim="4" group="3" />
+      <geom name="pack_egg13" type="mesh" mesh="pack_shell_0" material="shell_0" group="2" mass="0" contype="0" conaffinity="0" />
     </body>
     <body name="egg_14" pos="-0.0600126432 0.1421998866 0.1415839252" quat="0.9665381256 -0.1598755565 -0.1655667951 -0.1132761872">
       <freejoint name="egg_14_free" />
-      <geom name="egg_14_shell" type="mesh" mesh="egg_class_1" material="shell_1" mass="0.06" friction=".6 .01 .001" solref=".005 1" solimp=".99 .999 .0001" condim="4" />
+      <geom name="egg_14_shell" type="mesh" mesh="egg_class_1" material="shell_1" mass="0.06" friction=".6 .01 .001" solref=".005 1" solimp=".99 .999 .0001" condim="4" group="3" />
+      <geom name="pack_egg14" type="mesh" mesh="pack_shell_1" material="shell_1" group="2" mass="0" contype="0" conaffinity="0" />
     </body>
     <body name="egg_15" pos="-0.1332885355 0.1439458087 0.1401025974" quat="0.9775640240 -0.2105852227 -0.0037591248 -0.0028830579">
       <freejoint name="egg_15_free" />
-      <geom name="egg_15_shell" type="mesh" mesh="egg_class_2" material="shell_2" mass="0.05" friction=".6 .01 .001" solref=".005 1" solimp=".99 .999 .0001" condim="4" />
+      <geom name="egg_15_shell" type="mesh" mesh="egg_class_2" material="shell_2" mass="0.05" friction=".6 .01 .001" solref=".005 1" solimp=".99 .999 .0001" condim="4" group="3" />
+      <geom name="pack_egg15" type="mesh" mesh="pack_shell_2" material="shell_2" group="2" mass="0" contype="0" conaffinity="0" />
     </body>
     <body name="output_tray_0" pos="-0.4 -0.4 0.106">
-      <geom type="mesh" mesh="insert" rgba=".64 .66 .59 1" contype="0" conaffinity="0" mass="0" group="2" />
+      <geom type="mesh" mesh="insert" contype="0" conaffinity="0" mass="0" group="2" material="pack_socket" />
       <geom name="output_tray_0_contact_0" type="mesh" mesh="insert_c_0" group="3" friction=".6 .01 .001" solref=".005 1" solimp=".99 .999 .0001" />
       <geom name="output_tray_0_contact_1" type="mesh" mesh="insert_c_1" group="3" friction=".6 .01 .001" solref=".005 1" solimp=".99 .999 .0001" />
       <geom name="output_tray_0_contact_2" type="mesh" mesh="insert_c_2" group="3" friction=".6 .01 .001" solref=".005 1" solimp=".99 .999 .0001" />
@@ -1094,10 +1196,132 @@
       <geom name="output_tray_0_contact_167" type="mesh" mesh="insert_c_167" group="3" friction=".6 .01 .001" solref=".005 1" solimp=".99 .999 .0001" />
       <geom name="output_tray_0_contact_168" type="mesh" mesh="insert_c_168" group="3" friction=".6 .01 .001" solref=".005 1" solimp=".99 .999 .0001" />
       <geom name="output_tray_0_contact_169" type="mesh" mesh="insert_c_169" group="3" friction=".6 .01 .001" solref=".005 1" solimp=".99 .999 .0001" />
+      <geom name="pack_carton0_pack_deck_-1_-1_0" type="mesh" mesh="pack_deck_-1_-1_0" material="pack_pulp" />
+      <geom name="pack_carton0_pack_deck_-1_-1_1" type="mesh" mesh="pack_deck_-1_-1_1" material="pack_pulp" />
+      <geom name="pack_carton0_pack_deck_-1_-1_2" type="mesh" mesh="pack_deck_-1_-1_2" material="pack_pulp" />
+      <geom name="pack_carton0_pack_deck_-1_-1_3" type="mesh" mesh="pack_deck_-1_-1_3" material="pack_pulp" />
+      <geom name="pack_carton0_pack_deck_1_-1_0" type="mesh" mesh="pack_deck_1_-1_0" material="pack_pulp" />
+      <geom name="pack_carton0_pack_deck_1_-1_1" type="mesh" mesh="pack_deck_1_-1_1" material="pack_pulp" />
+      <geom name="pack_carton0_pack_deck_1_-1_2" type="mesh" mesh="pack_deck_1_-1_2" material="pack_pulp" />
+      <geom name="pack_carton0_pack_deck_1_-1_3" type="mesh" mesh="pack_deck_1_-1_3" material="pack_pulp" />
+      <geom name="pack_carton0_pack_deck_-1_1_0" type="mesh" mesh="pack_deck_-1_1_0" material="pack_pulp" />
+      <geom name="pack_carton0_pack_deck_-1_1_1" type="mesh" mesh="pack_deck_-1_1_1" material="pack_pulp" />
+      <geom name="pack_carton0_pack_deck_-1_1_2" type="mesh" mesh="pack_deck_-1_1_2" material="pack_pulp" />
+      <geom name="pack_carton0_pack_deck_-1_1_3" type="mesh" mesh="pack_deck_-1_1_3" material="pack_pulp" />
+      <geom name="pack_carton0_pack_deck_1_1_0" type="mesh" mesh="pack_deck_1_1_0" material="pack_pulp" />
+      <geom name="pack_carton0_pack_deck_1_1_1" type="mesh" mesh="pack_deck_1_1_1" material="pack_pulp" />
+      <geom name="pack_carton0_pack_deck_1_1_2" type="mesh" mesh="pack_deck_1_1_2" material="pack_pulp" />
+      <geom name="pack_carton0_pack_deck_1_1_3" type="mesh" mesh="pack_deck_1_1_3" material="pack_pulp" />
+      <geom name="pack_caps0" type="mesh" mesh="pack_caps" material="pack_socket" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom name="pack_shoulder0_-1_-1" type="mesh" mesh="pack_shoulder" pos="-0.042 -0.042 0" material="pack_pulp" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom name="pack_support0_-1_-1_0" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector0" group="3" />
+      <geom name="pack_support0_-1_-1_1" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector1" group="3" />
+      <geom name="pack_support0_-1_-1_2" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector2" group="3" />
+      <geom name="pack_support0_-1_-1_3" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector3" group="3" />
+      <geom name="pack_support0_-1_-1_4" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector4" group="3" />
+      <geom name="pack_support0_-1_-1_5" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector5" group="3" />
+      <geom name="pack_support0_-1_-1_6" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector6" group="3" />
+      <geom name="pack_support0_-1_-1_7" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector7" group="3" />
+      <geom name="pack_support0_-1_-1_8" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector8" group="3" />
+      <geom name="pack_support0_-1_-1_9" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector9" group="3" />
+      <geom name="pack_support0_-1_-1_10" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector10" group="3" />
+      <geom name="pack_support0_-1_-1_11" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector11" group="3" />
+      <geom name="pack_support0_-1_-1_12" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector12" group="3" />
+      <geom name="pack_support0_-1_-1_13" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector13" group="3" />
+      <geom name="pack_support0_-1_-1_14" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector14" group="3" />
+      <geom name="pack_support0_-1_-1_15" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector15" group="3" />
+      <geom name="pack_support0_-1_-1_16" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector16" group="3" />
+      <geom name="pack_support0_-1_-1_17" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector17" group="3" />
+      <geom name="pack_support0_-1_-1_18" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector18" group="3" />
+      <geom name="pack_support0_-1_-1_19" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector19" group="3" />
+      <geom name="pack_support0_-1_-1_20" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector20" group="3" />
+      <geom name="pack_support0_-1_-1_21" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector21" group="3" />
+      <geom name="pack_support0_-1_-1_22" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector22" group="3" />
+      <geom name="pack_support0_-1_-1_23" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector23" group="3" />
+      <geom name="pack_shoulder0_1_-1" type="mesh" mesh="pack_shoulder" pos="0.042 -0.042 0" material="pack_pulp" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom name="pack_support0_1_-1_0" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector0" group="3" />
+      <geom name="pack_support0_1_-1_1" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector1" group="3" />
+      <geom name="pack_support0_1_-1_2" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector2" group="3" />
+      <geom name="pack_support0_1_-1_3" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector3" group="3" />
+      <geom name="pack_support0_1_-1_4" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector4" group="3" />
+      <geom name="pack_support0_1_-1_5" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector5" group="3" />
+      <geom name="pack_support0_1_-1_6" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector6" group="3" />
+      <geom name="pack_support0_1_-1_7" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector7" group="3" />
+      <geom name="pack_support0_1_-1_8" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector8" group="3" />
+      <geom name="pack_support0_1_-1_9" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector9" group="3" />
+      <geom name="pack_support0_1_-1_10" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector10" group="3" />
+      <geom name="pack_support0_1_-1_11" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector11" group="3" />
+      <geom name="pack_support0_1_-1_12" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector12" group="3" />
+      <geom name="pack_support0_1_-1_13" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector13" group="3" />
+      <geom name="pack_support0_1_-1_14" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector14" group="3" />
+      <geom name="pack_support0_1_-1_15" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector15" group="3" />
+      <geom name="pack_support0_1_-1_16" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector16" group="3" />
+      <geom name="pack_support0_1_-1_17" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector17" group="3" />
+      <geom name="pack_support0_1_-1_18" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector18" group="3" />
+      <geom name="pack_support0_1_-1_19" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector19" group="3" />
+      <geom name="pack_support0_1_-1_20" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector20" group="3" />
+      <geom name="pack_support0_1_-1_21" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector21" group="3" />
+      <geom name="pack_support0_1_-1_22" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector22" group="3" />
+      <geom name="pack_support0_1_-1_23" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector23" group="3" />
+      <geom name="pack_shoulder0_-1_1" type="mesh" mesh="pack_shoulder" pos="-0.042 0.042 0" material="pack_pulp" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom name="pack_support0_-1_1_0" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector0" group="3" />
+      <geom name="pack_support0_-1_1_1" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector1" group="3" />
+      <geom name="pack_support0_-1_1_2" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector2" group="3" />
+      <geom name="pack_support0_-1_1_3" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector3" group="3" />
+      <geom name="pack_support0_-1_1_4" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector4" group="3" />
+      <geom name="pack_support0_-1_1_5" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector5" group="3" />
+      <geom name="pack_support0_-1_1_6" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector6" group="3" />
+      <geom name="pack_support0_-1_1_7" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector7" group="3" />
+      <geom name="pack_support0_-1_1_8" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector8" group="3" />
+      <geom name="pack_support0_-1_1_9" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector9" group="3" />
+      <geom name="pack_support0_-1_1_10" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector10" group="3" />
+      <geom name="pack_support0_-1_1_11" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector11" group="3" />
+      <geom name="pack_support0_-1_1_12" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector12" group="3" />
+      <geom name="pack_support0_-1_1_13" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector13" group="3" />
+      <geom name="pack_support0_-1_1_14" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector14" group="3" />
+      <geom name="pack_support0_-1_1_15" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector15" group="3" />
+      <geom name="pack_support0_-1_1_16" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector16" group="3" />
+      <geom name="pack_support0_-1_1_17" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector17" group="3" />
+      <geom name="pack_support0_-1_1_18" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector18" group="3" />
+      <geom name="pack_support0_-1_1_19" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector19" group="3" />
+      <geom name="pack_support0_-1_1_20" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector20" group="3" />
+      <geom name="pack_support0_-1_1_21" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector21" group="3" />
+      <geom name="pack_support0_-1_1_22" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector22" group="3" />
+      <geom name="pack_support0_-1_1_23" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector23" group="3" />
+      <geom name="pack_shoulder0_1_1" type="mesh" mesh="pack_shoulder" pos="0.042 0.042 0" material="pack_pulp" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom name="pack_support0_1_1_0" type="mesh" pos="0.042 0.042 0" mesh="pack_sector0" group="3" />
+      <geom name="pack_support0_1_1_1" type="mesh" pos="0.042 0.042 0" mesh="pack_sector1" group="3" />
+      <geom name="pack_support0_1_1_2" type="mesh" pos="0.042 0.042 0" mesh="pack_sector2" group="3" />
+      <geom name="pack_support0_1_1_3" type="mesh" pos="0.042 0.042 0" mesh="pack_sector3" group="3" />
+      <geom name="pack_support0_1_1_4" type="mesh" pos="0.042 0.042 0" mesh="pack_sector4" group="3" />
+      <geom name="pack_support0_1_1_5" type="mesh" pos="0.042 0.042 0" mesh="pack_sector5" group="3" />
+      <geom name="pack_support0_1_1_6" type="mesh" pos="0.042 0.042 0" mesh="pack_sector6" group="3" />
+      <geom name="pack_support0_1_1_7" type="mesh" pos="0.042 0.042 0" mesh="pack_sector7" group="3" />
+      <geom name="pack_support0_1_1_8" type="mesh" pos="0.042 0.042 0" mesh="pack_sector8" group="3" />
+      <geom name="pack_support0_1_1_9" type="mesh" pos="0.042 0.042 0" mesh="pack_sector9" group="3" />
+      <geom name="pack_support0_1_1_10" type="mesh" pos="0.042 0.042 0" mesh="pack_sector10" group="3" />
+      <geom name="pack_support0_1_1_11" type="mesh" pos="0.042 0.042 0" mesh="pack_sector11" group="3" />
+      <geom name="pack_support0_1_1_12" type="mesh" pos="0.042 0.042 0" mesh="pack_sector12" group="3" />
+      <geom name="pack_support0_1_1_13" type="mesh" pos="0.042 0.042 0" mesh="pack_sector13" group="3" />
+      <geom name="pack_support0_1_1_14" type="mesh" pos="0.042 0.042 0" mesh="pack_sector14" group="3" />
+      <geom name="pack_support0_1_1_15" type="mesh" pos="0.042 0.042 0" mesh="pack_sector15" group="3" />
+      <geom name="pack_support0_1_1_16" type="mesh" pos="0.042 0.042 0" mesh="pack_sector16" group="3" />
+      <geom name="pack_support0_1_1_17" type="mesh" pos="0.042 0.042 0" mesh="pack_sector17" group="3" />
+      <geom name="pack_support0_1_1_18" type="mesh" pos="0.042 0.042 0" mesh="pack_sector18" group="3" />
+      <geom name="pack_support0_1_1_19" type="mesh" pos="0.042 0.042 0" mesh="pack_sector19" group="3" />
+      <geom name="pack_support0_1_1_20" type="mesh" pos="0.042 0.042 0" mesh="pack_sector20" group="3" />
+      <geom name="pack_support0_1_1_21" type="mesh" pos="0.042 0.042 0" mesh="pack_sector21" group="3" />
+      <geom name="pack_support0_1_1_22" type="mesh" pos="0.042 0.042 0" mesh="pack_sector22" group="3" />
+      <geom name="pack_support0_1_1_23" type="mesh" pos="0.042 0.042 0" mesh="pack_sector23" group="3" />
+      <geom name="pack_carton0_side-1" type="box" pos="-0.087 0 0.003" size="0.003 0.09 0.003" material="pack_apron" />
+      <geom name="pack_carton0_end-1" type="box" pos="0 -0.087 0.003" size="0.084 0.003 0.003" material="pack_apron" />
+      <geom name="pack_carton0_side1" type="box" pos="0.087 0 0.003" size="0.003 0.09 0.003" material="pack_apron" />
+      <geom name="pack_carton0_end1" type="box" pos="0 0.087 0.003" size="0.084 0.003 0.003" material="pack_apron" />
+      <geom name="pack_carton0_tab" type="box" pos="0 -0.088 0.0067" size="0.024 0.0038 0.0007" material="pack_key0" />
     </body>
-    <geom name="tray_mat_0" type="box" pos="-0.4 -0.4 .103" size=".092 .092 .003" rgba="0.91 0.86 0.73 1" />
+    <geom name="tray_mat_0" type="box" pos="-0.4 -0.4 .103" size=".092 .092 .003" material="pack_apron" />
     <body name="output_tray_1" pos="0.4 -0.4 0.106">
-      <geom type="mesh" mesh="insert" rgba=".64 .66 .59 1" contype="0" conaffinity="0" mass="0" group="2" />
+      <geom type="mesh" mesh="insert" contype="0" conaffinity="0" mass="0" group="2" material="pack_socket" />
       <geom name="output_tray_1_contact_0" type="mesh" mesh="insert_c_0" group="3" friction=".6 .01 .001" solref=".005 1" solimp=".99 .999 .0001" />
       <geom name="output_tray_1_contact_1" type="mesh" mesh="insert_c_1" group="3" friction=".6 .01 .001" solref=".005 1" solimp=".99 .999 .0001" />
       <geom name="output_tray_1_contact_2" type="mesh" mesh="insert_c_2" group="3" friction=".6 .01 .001" solref=".005 1" solimp=".99 .999 .0001" />
@@ -1268,10 +1492,132 @@
       <geom name="output_tray_1_contact_167" type="mesh" mesh="insert_c_167" group="3" friction=".6 .01 .001" solref=".005 1" solimp=".99 .999 .0001" />
       <geom name="output_tray_1_contact_168" type="mesh" mesh="insert_c_168" group="3" friction=".6 .01 .001" solref=".005 1" solimp=".99 .999 .0001" />
       <geom name="output_tray_1_contact_169" type="mesh" mesh="insert_c_169" group="3" friction=".6 .01 .001" solref=".005 1" solimp=".99 .999 .0001" />
+      <geom name="pack_carton1_pack_deck_-1_-1_0" type="mesh" mesh="pack_deck_-1_-1_0" material="pack_pulp" />
+      <geom name="pack_carton1_pack_deck_-1_-1_1" type="mesh" mesh="pack_deck_-1_-1_1" material="pack_pulp" />
+      <geom name="pack_carton1_pack_deck_-1_-1_2" type="mesh" mesh="pack_deck_-1_-1_2" material="pack_pulp" />
+      <geom name="pack_carton1_pack_deck_-1_-1_3" type="mesh" mesh="pack_deck_-1_-1_3" material="pack_pulp" />
+      <geom name="pack_carton1_pack_deck_1_-1_0" type="mesh" mesh="pack_deck_1_-1_0" material="pack_pulp" />
+      <geom name="pack_carton1_pack_deck_1_-1_1" type="mesh" mesh="pack_deck_1_-1_1" material="pack_pulp" />
+      <geom name="pack_carton1_pack_deck_1_-1_2" type="mesh" mesh="pack_deck_1_-1_2" material="pack_pulp" />
+      <geom name="pack_carton1_pack_deck_1_-1_3" type="mesh" mesh="pack_deck_1_-1_3" material="pack_pulp" />
+      <geom name="pack_carton1_pack_deck_-1_1_0" type="mesh" mesh="pack_deck_-1_1_0" material="pack_pulp" />
+      <geom name="pack_carton1_pack_deck_-1_1_1" type="mesh" mesh="pack_deck_-1_1_1" material="pack_pulp" />
+      <geom name="pack_carton1_pack_deck_-1_1_2" type="mesh" mesh="pack_deck_-1_1_2" material="pack_pulp" />
+      <geom name="pack_carton1_pack_deck_-1_1_3" type="mesh" mesh="pack_deck_-1_1_3" material="pack_pulp" />
+      <geom name="pack_carton1_pack_deck_1_1_0" type="mesh" mesh="pack_deck_1_1_0" material="pack_pulp" />
+      <geom name="pack_carton1_pack_deck_1_1_1" type="mesh" mesh="pack_deck_1_1_1" material="pack_pulp" />
+      <geom name="pack_carton1_pack_deck_1_1_2" type="mesh" mesh="pack_deck_1_1_2" material="pack_pulp" />
+      <geom name="pack_carton1_pack_deck_1_1_3" type="mesh" mesh="pack_deck_1_1_3" material="pack_pulp" />
+      <geom name="pack_caps1" type="mesh" mesh="pack_caps" material="pack_socket" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom name="pack_shoulder1_-1_-1" type="mesh" mesh="pack_shoulder" pos="-0.042 -0.042 0" material="pack_pulp" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom name="pack_support1_-1_-1_0" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector0" group="3" />
+      <geom name="pack_support1_-1_-1_1" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector1" group="3" />
+      <geom name="pack_support1_-1_-1_2" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector2" group="3" />
+      <geom name="pack_support1_-1_-1_3" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector3" group="3" />
+      <geom name="pack_support1_-1_-1_4" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector4" group="3" />
+      <geom name="pack_support1_-1_-1_5" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector5" group="3" />
+      <geom name="pack_support1_-1_-1_6" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector6" group="3" />
+      <geom name="pack_support1_-1_-1_7" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector7" group="3" />
+      <geom name="pack_support1_-1_-1_8" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector8" group="3" />
+      <geom name="pack_support1_-1_-1_9" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector9" group="3" />
+      <geom name="pack_support1_-1_-1_10" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector10" group="3" />
+      <geom name="pack_support1_-1_-1_11" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector11" group="3" />
+      <geom name="pack_support1_-1_-1_12" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector12" group="3" />
+      <geom name="pack_support1_-1_-1_13" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector13" group="3" />
+      <geom name="pack_support1_-1_-1_14" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector14" group="3" />
+      <geom name="pack_support1_-1_-1_15" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector15" group="3" />
+      <geom name="pack_support1_-1_-1_16" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector16" group="3" />
+      <geom name="pack_support1_-1_-1_17" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector17" group="3" />
+      <geom name="pack_support1_-1_-1_18" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector18" group="3" />
+      <geom name="pack_support1_-1_-1_19" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector19" group="3" />
+      <geom name="pack_support1_-1_-1_20" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector20" group="3" />
+      <geom name="pack_support1_-1_-1_21" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector21" group="3" />
+      <geom name="pack_support1_-1_-1_22" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector22" group="3" />
+      <geom name="pack_support1_-1_-1_23" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector23" group="3" />
+      <geom name="pack_shoulder1_1_-1" type="mesh" mesh="pack_shoulder" pos="0.042 -0.042 0" material="pack_pulp" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom name="pack_support1_1_-1_0" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector0" group="3" />
+      <geom name="pack_support1_1_-1_1" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector1" group="3" />
+      <geom name="pack_support1_1_-1_2" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector2" group="3" />
+      <geom name="pack_support1_1_-1_3" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector3" group="3" />
+      <geom name="pack_support1_1_-1_4" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector4" group="3" />
+      <geom name="pack_support1_1_-1_5" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector5" group="3" />
+      <geom name="pack_support1_1_-1_6" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector6" group="3" />
+      <geom name="pack_support1_1_-1_7" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector7" group="3" />
+      <geom name="pack_support1_1_-1_8" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector8" group="3" />
+      <geom name="pack_support1_1_-1_9" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector9" group="3" />
+      <geom name="pack_support1_1_-1_10" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector10" group="3" />
+      <geom name="pack_support1_1_-1_11" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector11" group="3" />
+      <geom name="pack_support1_1_-1_12" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector12" group="3" />
+      <geom name="pack_support1_1_-1_13" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector13" group="3" />
+      <geom name="pack_support1_1_-1_14" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector14" group="3" />
+      <geom name="pack_support1_1_-1_15" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector15" group="3" />
+      <geom name="pack_support1_1_-1_16" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector16" group="3" />
+      <geom name="pack_support1_1_-1_17" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector17" group="3" />
+      <geom name="pack_support1_1_-1_18" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector18" group="3" />
+      <geom name="pack_support1_1_-1_19" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector19" group="3" />
+      <geom name="pack_support1_1_-1_20" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector20" group="3" />
+      <geom name="pack_support1_1_-1_21" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector21" group="3" />
+      <geom name="pack_support1_1_-1_22" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector22" group="3" />
+      <geom name="pack_support1_1_-1_23" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector23" group="3" />
+      <geom name="pack_shoulder1_-1_1" type="mesh" mesh="pack_shoulder" pos="-0.042 0.042 0" material="pack_pulp" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom name="pack_support1_-1_1_0" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector0" group="3" />
+      <geom name="pack_support1_-1_1_1" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector1" group="3" />
+      <geom name="pack_support1_-1_1_2" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector2" group="3" />
+      <geom name="pack_support1_-1_1_3" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector3" group="3" />
+      <geom name="pack_support1_-1_1_4" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector4" group="3" />
+      <geom name="pack_support1_-1_1_5" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector5" group="3" />
+      <geom name="pack_support1_-1_1_6" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector6" group="3" />
+      <geom name="pack_support1_-1_1_7" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector7" group="3" />
+      <geom name="pack_support1_-1_1_8" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector8" group="3" />
+      <geom name="pack_support1_-1_1_9" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector9" group="3" />
+      <geom name="pack_support1_-1_1_10" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector10" group="3" />
+      <geom name="pack_support1_-1_1_11" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector11" group="3" />
+      <geom name="pack_support1_-1_1_12" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector12" group="3" />
+      <geom name="pack_support1_-1_1_13" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector13" group="3" />
+      <geom name="pack_support1_-1_1_14" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector14" group="3" />
+      <geom name="pack_support1_-1_1_15" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector15" group="3" />
+      <geom name="pack_support1_-1_1_16" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector16" group="3" />
+      <geom name="pack_support1_-1_1_17" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector17" group="3" />
+      <geom name="pack_support1_-1_1_18" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector18" group="3" />
+      <geom name="pack_support1_-1_1_19" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector19" group="3" />
+      <geom name="pack_support1_-1_1_20" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector20" group="3" />
+      <geom name="pack_support1_-1_1_21" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector21" group="3" />
+      <geom name="pack_support1_-1_1_22" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector22" group="3" />
+      <geom name="pack_support1_-1_1_23" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector23" group="3" />
+      <geom name="pack_shoulder1_1_1" type="mesh" mesh="pack_shoulder" pos="0.042 0.042 0" material="pack_pulp" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom name="pack_support1_1_1_0" type="mesh" pos="0.042 0.042 0" mesh="pack_sector0" group="3" />
+      <geom name="pack_support1_1_1_1" type="mesh" pos="0.042 0.042 0" mesh="pack_sector1" group="3" />
+      <geom name="pack_support1_1_1_2" type="mesh" pos="0.042 0.042 0" mesh="pack_sector2" group="3" />
+      <geom name="pack_support1_1_1_3" type="mesh" pos="0.042 0.042 0" mesh="pack_sector3" group="3" />
+      <geom name="pack_support1_1_1_4" type="mesh" pos="0.042 0.042 0" mesh="pack_sector4" group="3" />
+      <geom name="pack_support1_1_1_5" type="mesh" pos="0.042 0.042 0" mesh="pack_sector5" group="3" />
+      <geom name="pack_support1_1_1_6" type="mesh" pos="0.042 0.042 0" mesh="pack_sector6" group="3" />
+      <geom name="pack_support1_1_1_7" type="mesh" pos="0.042 0.042 0" mesh="pack_sector7" group="3" />
+      <geom name="pack_support1_1_1_8" type="mesh" pos="0.042 0.042 0" mesh="pack_sector8" group="3" />
+      <geom name="pack_support1_1_1_9" type="mesh" pos="0.042 0.042 0" mesh="pack_sector9" group="3" />
+      <geom name="pack_support1_1_1_10" type="mesh" pos="0.042 0.042 0" mesh="pack_sector10" group="3" />
+      <geom name="pack_support1_1_1_11" type="mesh" pos="0.042 0.042 0" mesh="pack_sector11" group="3" />
+      <geom name="pack_support1_1_1_12" type="mesh" pos="0.042 0.042 0" mesh="pack_sector12" group="3" />
+      <geom name="pack_support1_1_1_13" type="mesh" pos="0.042 0.042 0" mesh="pack_sector13" group="3" />
+      <geom name="pack_support1_1_1_14" type="mesh" pos="0.042 0.042 0" mesh="pack_sector14" group="3" />
+      <geom name="pack_support1_1_1_15" type="mesh" pos="0.042 0.042 0" mesh="pack_sector15" group="3" />
+      <geom name="pack_support1_1_1_16" type="mesh" pos="0.042 0.042 0" mesh="pack_sector16" group="3" />
+      <geom name="pack_support1_1_1_17" type="mesh" pos="0.042 0.042 0" mesh="pack_sector17" group="3" />
+      <geom name="pack_support1_1_1_18" type="mesh" pos="0.042 0.042 0" mesh="pack_sector18" group="3" />
+      <geom name="pack_support1_1_1_19" type="mesh" pos="0.042 0.042 0" mesh="pack_sector19" group="3" />
+      <geom name="pack_support1_1_1_20" type="mesh" pos="0.042 0.042 0" mesh="pack_sector20" group="3" />
+      <geom name="pack_support1_1_1_21" type="mesh" pos="0.042 0.042 0" mesh="pack_sector21" group="3" />
+      <geom name="pack_support1_1_1_22" type="mesh" pos="0.042 0.042 0" mesh="pack_sector22" group="3" />
+      <geom name="pack_support1_1_1_23" type="mesh" pos="0.042 0.042 0" mesh="pack_sector23" group="3" />
+      <geom name="pack_carton1_side-1" type="box" pos="-0.087 0 0.003" size="0.003 0.09 0.003" material="pack_apron" />
+      <geom name="pack_carton1_end-1" type="box" pos="0 -0.087 0.003" size="0.084 0.003 0.003" material="pack_apron" />
+      <geom name="pack_carton1_side1" type="box" pos="0.087 0 0.003" size="0.003 0.09 0.003" material="pack_apron" />
+      <geom name="pack_carton1_end1" type="box" pos="0 0.087 0.003" size="0.084 0.003 0.003" material="pack_apron" />
+      <geom name="pack_carton1_tab" type="box" pos="0 -0.088 0.0067" size="0.024 0.0038 0.0007" material="pack_key1" />
     </body>
-    <geom name="tray_mat_1" type="box" pos="0.4 -0.4 .103" size=".092 .092 .003" rgba=".53 .29 .13 1" />
+    <geom name="tray_mat_1" type="box" pos="0.4 -0.4 .103" size=".092 .092 .003" material="pack_apron" />
     <body name="output_tray_2" pos="0.4 0.4 0.106">
-      <geom type="mesh" mesh="insert" rgba=".64 .66 .59 1" contype="0" conaffinity="0" mass="0" group="2" />
+      <geom type="mesh" mesh="insert" contype="0" conaffinity="0" mass="0" group="2" material="pack_socket" />
       <geom name="output_tray_2_contact_0" type="mesh" mesh="insert_c_0" group="3" friction=".6 .01 .001" solref=".005 1" solimp=".99 .999 .0001" />
       <geom name="output_tray_2_contact_1" type="mesh" mesh="insert_c_1" group="3" friction=".6 .01 .001" solref=".005 1" solimp=".99 .999 .0001" />
       <geom name="output_tray_2_contact_2" type="mesh" mesh="insert_c_2" group="3" friction=".6 .01 .001" solref=".005 1" solimp=".99 .999 .0001" />
@@ -1442,10 +1788,132 @@
       <geom name="output_tray_2_contact_167" type="mesh" mesh="insert_c_167" group="3" friction=".6 .01 .001" solref=".005 1" solimp=".99 .999 .0001" />
       <geom name="output_tray_2_contact_168" type="mesh" mesh="insert_c_168" group="3" friction=".6 .01 .001" solref=".005 1" solimp=".99 .999 .0001" />
       <geom name="output_tray_2_contact_169" type="mesh" mesh="insert_c_169" group="3" friction=".6 .01 .001" solref=".005 1" solimp=".99 .999 .0001" />
+      <geom name="pack_carton2_pack_deck_-1_-1_0" type="mesh" mesh="pack_deck_-1_-1_0" material="pack_pulp" />
+      <geom name="pack_carton2_pack_deck_-1_-1_1" type="mesh" mesh="pack_deck_-1_-1_1" material="pack_pulp" />
+      <geom name="pack_carton2_pack_deck_-1_-1_2" type="mesh" mesh="pack_deck_-1_-1_2" material="pack_pulp" />
+      <geom name="pack_carton2_pack_deck_-1_-1_3" type="mesh" mesh="pack_deck_-1_-1_3" material="pack_pulp" />
+      <geom name="pack_carton2_pack_deck_1_-1_0" type="mesh" mesh="pack_deck_1_-1_0" material="pack_pulp" />
+      <geom name="pack_carton2_pack_deck_1_-1_1" type="mesh" mesh="pack_deck_1_-1_1" material="pack_pulp" />
+      <geom name="pack_carton2_pack_deck_1_-1_2" type="mesh" mesh="pack_deck_1_-1_2" material="pack_pulp" />
+      <geom name="pack_carton2_pack_deck_1_-1_3" type="mesh" mesh="pack_deck_1_-1_3" material="pack_pulp" />
+      <geom name="pack_carton2_pack_deck_-1_1_0" type="mesh" mesh="pack_deck_-1_1_0" material="pack_pulp" />
+      <geom name="pack_carton2_pack_deck_-1_1_1" type="mesh" mesh="pack_deck_-1_1_1" material="pack_pulp" />
+      <geom name="pack_carton2_pack_deck_-1_1_2" type="mesh" mesh="pack_deck_-1_1_2" material="pack_pulp" />
+      <geom name="pack_carton2_pack_deck_-1_1_3" type="mesh" mesh="pack_deck_-1_1_3" material="pack_pulp" />
+      <geom name="pack_carton2_pack_deck_1_1_0" type="mesh" mesh="pack_deck_1_1_0" material="pack_pulp" />
+      <geom name="pack_carton2_pack_deck_1_1_1" type="mesh" mesh="pack_deck_1_1_1" material="pack_pulp" />
+      <geom name="pack_carton2_pack_deck_1_1_2" type="mesh" mesh="pack_deck_1_1_2" material="pack_pulp" />
+      <geom name="pack_carton2_pack_deck_1_1_3" type="mesh" mesh="pack_deck_1_1_3" material="pack_pulp" />
+      <geom name="pack_caps2" type="mesh" mesh="pack_caps" material="pack_socket" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom name="pack_shoulder2_-1_-1" type="mesh" mesh="pack_shoulder" pos="-0.042 -0.042 0" material="pack_pulp" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom name="pack_support2_-1_-1_0" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector0" group="3" />
+      <geom name="pack_support2_-1_-1_1" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector1" group="3" />
+      <geom name="pack_support2_-1_-1_2" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector2" group="3" />
+      <geom name="pack_support2_-1_-1_3" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector3" group="3" />
+      <geom name="pack_support2_-1_-1_4" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector4" group="3" />
+      <geom name="pack_support2_-1_-1_5" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector5" group="3" />
+      <geom name="pack_support2_-1_-1_6" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector6" group="3" />
+      <geom name="pack_support2_-1_-1_7" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector7" group="3" />
+      <geom name="pack_support2_-1_-1_8" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector8" group="3" />
+      <geom name="pack_support2_-1_-1_9" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector9" group="3" />
+      <geom name="pack_support2_-1_-1_10" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector10" group="3" />
+      <geom name="pack_support2_-1_-1_11" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector11" group="3" />
+      <geom name="pack_support2_-1_-1_12" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector12" group="3" />
+      <geom name="pack_support2_-1_-1_13" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector13" group="3" />
+      <geom name="pack_support2_-1_-1_14" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector14" group="3" />
+      <geom name="pack_support2_-1_-1_15" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector15" group="3" />
+      <geom name="pack_support2_-1_-1_16" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector16" group="3" />
+      <geom name="pack_support2_-1_-1_17" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector17" group="3" />
+      <geom name="pack_support2_-1_-1_18" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector18" group="3" />
+      <geom name="pack_support2_-1_-1_19" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector19" group="3" />
+      <geom name="pack_support2_-1_-1_20" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector20" group="3" />
+      <geom name="pack_support2_-1_-1_21" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector21" group="3" />
+      <geom name="pack_support2_-1_-1_22" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector22" group="3" />
+      <geom name="pack_support2_-1_-1_23" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector23" group="3" />
+      <geom name="pack_shoulder2_1_-1" type="mesh" mesh="pack_shoulder" pos="0.042 -0.042 0" material="pack_pulp" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom name="pack_support2_1_-1_0" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector0" group="3" />
+      <geom name="pack_support2_1_-1_1" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector1" group="3" />
+      <geom name="pack_support2_1_-1_2" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector2" group="3" />
+      <geom name="pack_support2_1_-1_3" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector3" group="3" />
+      <geom name="pack_support2_1_-1_4" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector4" group="3" />
+      <geom name="pack_support2_1_-1_5" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector5" group="3" />
+      <geom name="pack_support2_1_-1_6" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector6" group="3" />
+      <geom name="pack_support2_1_-1_7" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector7" group="3" />
+      <geom name="pack_support2_1_-1_8" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector8" group="3" />
+      <geom name="pack_support2_1_-1_9" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector9" group="3" />
+      <geom name="pack_support2_1_-1_10" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector10" group="3" />
+      <geom name="pack_support2_1_-1_11" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector11" group="3" />
+      <geom name="pack_support2_1_-1_12" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector12" group="3" />
+      <geom name="pack_support2_1_-1_13" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector13" group="3" />
+      <geom name="pack_support2_1_-1_14" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector14" group="3" />
+      <geom name="pack_support2_1_-1_15" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector15" group="3" />
+      <geom name="pack_support2_1_-1_16" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector16" group="3" />
+      <geom name="pack_support2_1_-1_17" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector17" group="3" />
+      <geom name="pack_support2_1_-1_18" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector18" group="3" />
+      <geom name="pack_support2_1_-1_19" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector19" group="3" />
+      <geom name="pack_support2_1_-1_20" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector20" group="3" />
+      <geom name="pack_support2_1_-1_21" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector21" group="3" />
+      <geom name="pack_support2_1_-1_22" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector22" group="3" />
+      <geom name="pack_support2_1_-1_23" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector23" group="3" />
+      <geom name="pack_shoulder2_-1_1" type="mesh" mesh="pack_shoulder" pos="-0.042 0.042 0" material="pack_pulp" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom name="pack_support2_-1_1_0" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector0" group="3" />
+      <geom name="pack_support2_-1_1_1" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector1" group="3" />
+      <geom name="pack_support2_-1_1_2" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector2" group="3" />
+      <geom name="pack_support2_-1_1_3" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector3" group="3" />
+      <geom name="pack_support2_-1_1_4" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector4" group="3" />
+      <geom name="pack_support2_-1_1_5" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector5" group="3" />
+      <geom name="pack_support2_-1_1_6" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector6" group="3" />
+      <geom name="pack_support2_-1_1_7" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector7" group="3" />
+      <geom name="pack_support2_-1_1_8" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector8" group="3" />
+      <geom name="pack_support2_-1_1_9" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector9" group="3" />
+      <geom name="pack_support2_-1_1_10" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector10" group="3" />
+      <geom name="pack_support2_-1_1_11" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector11" group="3" />
+      <geom name="pack_support2_-1_1_12" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector12" group="3" />
+      <geom name="pack_support2_-1_1_13" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector13" group="3" />
+      <geom name="pack_support2_-1_1_14" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector14" group="3" />
+      <geom name="pack_support2_-1_1_15" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector15" group="3" />
+      <geom name="pack_support2_-1_1_16" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector16" group="3" />
+      <geom name="pack_support2_-1_1_17" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector17" group="3" />
+      <geom name="pack_support2_-1_1_18" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector18" group="3" />
+      <geom name="pack_support2_-1_1_19" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector19" group="3" />
+      <geom name="pack_support2_-1_1_20" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector20" group="3" />
+      <geom name="pack_support2_-1_1_21" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector21" group="3" />
+      <geom name="pack_support2_-1_1_22" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector22" group="3" />
+      <geom name="pack_support2_-1_1_23" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector23" group="3" />
+      <geom name="pack_shoulder2_1_1" type="mesh" mesh="pack_shoulder" pos="0.042 0.042 0" material="pack_pulp" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom name="pack_support2_1_1_0" type="mesh" pos="0.042 0.042 0" mesh="pack_sector0" group="3" />
+      <geom name="pack_support2_1_1_1" type="mesh" pos="0.042 0.042 0" mesh="pack_sector1" group="3" />
+      <geom name="pack_support2_1_1_2" type="mesh" pos="0.042 0.042 0" mesh="pack_sector2" group="3" />
+      <geom name="pack_support2_1_1_3" type="mesh" pos="0.042 0.042 0" mesh="pack_sector3" group="3" />
+      <geom name="pack_support2_1_1_4" type="mesh" pos="0.042 0.042 0" mesh="pack_sector4" group="3" />
+      <geom name="pack_support2_1_1_5" type="mesh" pos="0.042 0.042 0" mesh="pack_sector5" group="3" />
+      <geom name="pack_support2_1_1_6" type="mesh" pos="0.042 0.042 0" mesh="pack_sector6" group="3" />
+      <geom name="pack_support2_1_1_7" type="mesh" pos="0.042 0.042 0" mesh="pack_sector7" group="3" />
+      <geom name="pack_support2_1_1_8" type="mesh" pos="0.042 0.042 0" mesh="pack_sector8" group="3" />
+      <geom name="pack_support2_1_1_9" type="mesh" pos="0.042 0.042 0" mesh="pack_sector9" group="3" />
+      <geom name="pack_support2_1_1_10" type="mesh" pos="0.042 0.042 0" mesh="pack_sector10" group="3" />
+      <geom name="pack_support2_1_1_11" type="mesh" pos="0.042 0.042 0" mesh="pack_sector11" group="3" />
+      <geom name="pack_support2_1_1_12" type="mesh" pos="0.042 0.042 0" mesh="pack_sector12" group="3" />
+      <geom name="pack_support2_1_1_13" type="mesh" pos="0.042 0.042 0" mesh="pack_sector13" group="3" />
+      <geom name="pack_support2_1_1_14" type="mesh" pos="0.042 0.042 0" mesh="pack_sector14" group="3" />
+      <geom name="pack_support2_1_1_15" type="mesh" pos="0.042 0.042 0" mesh="pack_sector15" group="3" />
+      <geom name="pack_support2_1_1_16" type="mesh" pos="0.042 0.042 0" mesh="pack_sector16" group="3" />
+      <geom name="pack_support2_1_1_17" type="mesh" pos="0.042 0.042 0" mesh="pack_sector17" group="3" />
+      <geom name="pack_support2_1_1_18" type="mesh" pos="0.042 0.042 0" mesh="pack_sector18" group="3" />
+      <geom name="pack_support2_1_1_19" type="mesh" pos="0.042 0.042 0" mesh="pack_sector19" group="3" />
+      <geom name="pack_support2_1_1_20" type="mesh" pos="0.042 0.042 0" mesh="pack_sector20" group="3" />
+      <geom name="pack_support2_1_1_21" type="mesh" pos="0.042 0.042 0" mesh="pack_sector21" group="3" />
+      <geom name="pack_support2_1_1_22" type="mesh" pos="0.042 0.042 0" mesh="pack_sector22" group="3" />
+      <geom name="pack_support2_1_1_23" type="mesh" pos="0.042 0.042 0" mesh="pack_sector23" group="3" />
+      <geom name="pack_carton2_side-1" type="box" pos="-0.087 0 0.003" size="0.003 0.09 0.003" material="pack_apron" />
+      <geom name="pack_carton2_end-1" type="box" pos="0 -0.087 0.003" size="0.084 0.003 0.003" material="pack_apron" />
+      <geom name="pack_carton2_side1" type="box" pos="0.087 0 0.003" size="0.003 0.09 0.003" material="pack_apron" />
+      <geom name="pack_carton2_end1" type="box" pos="0 0.087 0.003" size="0.084 0.003 0.003" material="pack_apron" />
+      <geom name="pack_carton2_tab" type="box" pos="0 0.088 0.0067" size="0.024 0.0038 0.0007" material="pack_key2" />
     </body>
-    <geom name="tray_mat_2" type="box" pos="0.4 0.4 .103" size=".092 .092 .003" rgba=".60 .73 .59 1" />
+    <geom name="tray_mat_2" type="box" pos="0.4 0.4 .103" size=".092 .092 .003" material="pack_apron" />
     <body name="output_tray_3" pos="-0.4 0.4 0.106">
-      <geom type="mesh" mesh="insert" rgba=".64 .66 .59 1" contype="0" conaffinity="0" mass="0" group="2" />
+      <geom type="mesh" mesh="insert" contype="0" conaffinity="0" mass="0" group="2" material="pack_socket" />
       <geom name="output_tray_3_contact_0" type="mesh" mesh="insert_c_0" group="3" friction=".6 .01 .001" solref=".005 1" solimp=".99 .999 .0001" />
       <geom name="output_tray_3_contact_1" type="mesh" mesh="insert_c_1" group="3" friction=".6 .01 .001" solref=".005 1" solimp=".99 .999 .0001" />
       <geom name="output_tray_3_contact_2" type="mesh" mesh="insert_c_2" group="3" friction=".6 .01 .001" solref=".005 1" solimp=".99 .999 .0001" />
@@ -1616,8 +2084,130 @@
       <geom name="output_tray_3_contact_167" type="mesh" mesh="insert_c_167" group="3" friction=".6 .01 .001" solref=".005 1" solimp=".99 .999 .0001" />
       <geom name="output_tray_3_contact_168" type="mesh" mesh="insert_c_168" group="3" friction=".6 .01 .001" solref=".005 1" solimp=".99 .999 .0001" />
       <geom name="output_tray_3_contact_169" type="mesh" mesh="insert_c_169" group="3" friction=".6 .01 .001" solref=".005 1" solimp=".99 .999 .0001" />
+      <geom name="pack_carton3_pack_deck_-1_-1_0" type="mesh" mesh="pack_deck_-1_-1_0" material="pack_pulp" />
+      <geom name="pack_carton3_pack_deck_-1_-1_1" type="mesh" mesh="pack_deck_-1_-1_1" material="pack_pulp" />
+      <geom name="pack_carton3_pack_deck_-1_-1_2" type="mesh" mesh="pack_deck_-1_-1_2" material="pack_pulp" />
+      <geom name="pack_carton3_pack_deck_-1_-1_3" type="mesh" mesh="pack_deck_-1_-1_3" material="pack_pulp" />
+      <geom name="pack_carton3_pack_deck_1_-1_0" type="mesh" mesh="pack_deck_1_-1_0" material="pack_pulp" />
+      <geom name="pack_carton3_pack_deck_1_-1_1" type="mesh" mesh="pack_deck_1_-1_1" material="pack_pulp" />
+      <geom name="pack_carton3_pack_deck_1_-1_2" type="mesh" mesh="pack_deck_1_-1_2" material="pack_pulp" />
+      <geom name="pack_carton3_pack_deck_1_-1_3" type="mesh" mesh="pack_deck_1_-1_3" material="pack_pulp" />
+      <geom name="pack_carton3_pack_deck_-1_1_0" type="mesh" mesh="pack_deck_-1_1_0" material="pack_pulp" />
+      <geom name="pack_carton3_pack_deck_-1_1_1" type="mesh" mesh="pack_deck_-1_1_1" material="pack_pulp" />
+      <geom name="pack_carton3_pack_deck_-1_1_2" type="mesh" mesh="pack_deck_-1_1_2" material="pack_pulp" />
+      <geom name="pack_carton3_pack_deck_-1_1_3" type="mesh" mesh="pack_deck_-1_1_3" material="pack_pulp" />
+      <geom name="pack_carton3_pack_deck_1_1_0" type="mesh" mesh="pack_deck_1_1_0" material="pack_pulp" />
+      <geom name="pack_carton3_pack_deck_1_1_1" type="mesh" mesh="pack_deck_1_1_1" material="pack_pulp" />
+      <geom name="pack_carton3_pack_deck_1_1_2" type="mesh" mesh="pack_deck_1_1_2" material="pack_pulp" />
+      <geom name="pack_carton3_pack_deck_1_1_3" type="mesh" mesh="pack_deck_1_1_3" material="pack_pulp" />
+      <geom name="pack_caps3" type="mesh" mesh="pack_caps" material="pack_socket" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom name="pack_shoulder3_-1_-1" type="mesh" mesh="pack_shoulder" pos="-0.042 -0.042 0" material="pack_pulp" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom name="pack_support3_-1_-1_0" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector0" group="3" />
+      <geom name="pack_support3_-1_-1_1" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector1" group="3" />
+      <geom name="pack_support3_-1_-1_2" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector2" group="3" />
+      <geom name="pack_support3_-1_-1_3" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector3" group="3" />
+      <geom name="pack_support3_-1_-1_4" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector4" group="3" />
+      <geom name="pack_support3_-1_-1_5" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector5" group="3" />
+      <geom name="pack_support3_-1_-1_6" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector6" group="3" />
+      <geom name="pack_support3_-1_-1_7" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector7" group="3" />
+      <geom name="pack_support3_-1_-1_8" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector8" group="3" />
+      <geom name="pack_support3_-1_-1_9" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector9" group="3" />
+      <geom name="pack_support3_-1_-1_10" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector10" group="3" />
+      <geom name="pack_support3_-1_-1_11" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector11" group="3" />
+      <geom name="pack_support3_-1_-1_12" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector12" group="3" />
+      <geom name="pack_support3_-1_-1_13" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector13" group="3" />
+      <geom name="pack_support3_-1_-1_14" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector14" group="3" />
+      <geom name="pack_support3_-1_-1_15" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector15" group="3" />
+      <geom name="pack_support3_-1_-1_16" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector16" group="3" />
+      <geom name="pack_support3_-1_-1_17" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector17" group="3" />
+      <geom name="pack_support3_-1_-1_18" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector18" group="3" />
+      <geom name="pack_support3_-1_-1_19" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector19" group="3" />
+      <geom name="pack_support3_-1_-1_20" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector20" group="3" />
+      <geom name="pack_support3_-1_-1_21" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector21" group="3" />
+      <geom name="pack_support3_-1_-1_22" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector22" group="3" />
+      <geom name="pack_support3_-1_-1_23" type="mesh" pos="-0.042 -0.042 0" mesh="pack_sector23" group="3" />
+      <geom name="pack_shoulder3_1_-1" type="mesh" mesh="pack_shoulder" pos="0.042 -0.042 0" material="pack_pulp" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom name="pack_support3_1_-1_0" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector0" group="3" />
+      <geom name="pack_support3_1_-1_1" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector1" group="3" />
+      <geom name="pack_support3_1_-1_2" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector2" group="3" />
+      <geom name="pack_support3_1_-1_3" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector3" group="3" />
+      <geom name="pack_support3_1_-1_4" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector4" group="3" />
+      <geom name="pack_support3_1_-1_5" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector5" group="3" />
+      <geom name="pack_support3_1_-1_6" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector6" group="3" />
+      <geom name="pack_support3_1_-1_7" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector7" group="3" />
+      <geom name="pack_support3_1_-1_8" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector8" group="3" />
+      <geom name="pack_support3_1_-1_9" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector9" group="3" />
+      <geom name="pack_support3_1_-1_10" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector10" group="3" />
+      <geom name="pack_support3_1_-1_11" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector11" group="3" />
+      <geom name="pack_support3_1_-1_12" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector12" group="3" />
+      <geom name="pack_support3_1_-1_13" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector13" group="3" />
+      <geom name="pack_support3_1_-1_14" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector14" group="3" />
+      <geom name="pack_support3_1_-1_15" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector15" group="3" />
+      <geom name="pack_support3_1_-1_16" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector16" group="3" />
+      <geom name="pack_support3_1_-1_17" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector17" group="3" />
+      <geom name="pack_support3_1_-1_18" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector18" group="3" />
+      <geom name="pack_support3_1_-1_19" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector19" group="3" />
+      <geom name="pack_support3_1_-1_20" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector20" group="3" />
+      <geom name="pack_support3_1_-1_21" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector21" group="3" />
+      <geom name="pack_support3_1_-1_22" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector22" group="3" />
+      <geom name="pack_support3_1_-1_23" type="mesh" pos="0.042 -0.042 0" mesh="pack_sector23" group="3" />
+      <geom name="pack_shoulder3_-1_1" type="mesh" mesh="pack_shoulder" pos="-0.042 0.042 0" material="pack_pulp" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom name="pack_support3_-1_1_0" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector0" group="3" />
+      <geom name="pack_support3_-1_1_1" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector1" group="3" />
+      <geom name="pack_support3_-1_1_2" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector2" group="3" />
+      <geom name="pack_support3_-1_1_3" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector3" group="3" />
+      <geom name="pack_support3_-1_1_4" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector4" group="3" />
+      <geom name="pack_support3_-1_1_5" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector5" group="3" />
+      <geom name="pack_support3_-1_1_6" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector6" group="3" />
+      <geom name="pack_support3_-1_1_7" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector7" group="3" />
+      <geom name="pack_support3_-1_1_8" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector8" group="3" />
+      <geom name="pack_support3_-1_1_9" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector9" group="3" />
+      <geom name="pack_support3_-1_1_10" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector10" group="3" />
+      <geom name="pack_support3_-1_1_11" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector11" group="3" />
+      <geom name="pack_support3_-1_1_12" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector12" group="3" />
+      <geom name="pack_support3_-1_1_13" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector13" group="3" />
+      <geom name="pack_support3_-1_1_14" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector14" group="3" />
+      <geom name="pack_support3_-1_1_15" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector15" group="3" />
+      <geom name="pack_support3_-1_1_16" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector16" group="3" />
+      <geom name="pack_support3_-1_1_17" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector17" group="3" />
+      <geom name="pack_support3_-1_1_18" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector18" group="3" />
+      <geom name="pack_support3_-1_1_19" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector19" group="3" />
+      <geom name="pack_support3_-1_1_20" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector20" group="3" />
+      <geom name="pack_support3_-1_1_21" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector21" group="3" />
+      <geom name="pack_support3_-1_1_22" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector22" group="3" />
+      <geom name="pack_support3_-1_1_23" type="mesh" pos="-0.042 0.042 0" mesh="pack_sector23" group="3" />
+      <geom name="pack_shoulder3_1_1" type="mesh" mesh="pack_shoulder" pos="0.042 0.042 0" material="pack_pulp" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom name="pack_support3_1_1_0" type="mesh" pos="0.042 0.042 0" mesh="pack_sector0" group="3" />
+      <geom name="pack_support3_1_1_1" type="mesh" pos="0.042 0.042 0" mesh="pack_sector1" group="3" />
+      <geom name="pack_support3_1_1_2" type="mesh" pos="0.042 0.042 0" mesh="pack_sector2" group="3" />
+      <geom name="pack_support3_1_1_3" type="mesh" pos="0.042 0.042 0" mesh="pack_sector3" group="3" />
+      <geom name="pack_support3_1_1_4" type="mesh" pos="0.042 0.042 0" mesh="pack_sector4" group="3" />
+      <geom name="pack_support3_1_1_5" type="mesh" pos="0.042 0.042 0" mesh="pack_sector5" group="3" />
+      <geom name="pack_support3_1_1_6" type="mesh" pos="0.042 0.042 0" mesh="pack_sector6" group="3" />
+      <geom name="pack_support3_1_1_7" type="mesh" pos="0.042 0.042 0" mesh="pack_sector7" group="3" />
+      <geom name="pack_support3_1_1_8" type="mesh" pos="0.042 0.042 0" mesh="pack_sector8" group="3" />
+      <geom name="pack_support3_1_1_9" type="mesh" pos="0.042 0.042 0" mesh="pack_sector9" group="3" />
+      <geom name="pack_support3_1_1_10" type="mesh" pos="0.042 0.042 0" mesh="pack_sector10" group="3" />
+      <geom name="pack_support3_1_1_11" type="mesh" pos="0.042 0.042 0" mesh="pack_sector11" group="3" />
+      <geom name="pack_support3_1_1_12" type="mesh" pos="0.042 0.042 0" mesh="pack_sector12" group="3" />
+      <geom name="pack_support3_1_1_13" type="mesh" pos="0.042 0.042 0" mesh="pack_sector13" group="3" />
+      <geom name="pack_support3_1_1_14" type="mesh" pos="0.042 0.042 0" mesh="pack_sector14" group="3" />
+      <geom name="pack_support3_1_1_15" type="mesh" pos="0.042 0.042 0" mesh="pack_sector15" group="3" />
+      <geom name="pack_support3_1_1_16" type="mesh" pos="0.042 0.042 0" mesh="pack_sector16" group="3" />
+      <geom name="pack_support3_1_1_17" type="mesh" pos="0.042 0.042 0" mesh="pack_sector17" group="3" />
+      <geom name="pack_support3_1_1_18" type="mesh" pos="0.042 0.042 0" mesh="pack_sector18" group="3" />
+      <geom name="pack_support3_1_1_19" type="mesh" pos="0.042 0.042 0" mesh="pack_sector19" group="3" />
+      <geom name="pack_support3_1_1_20" type="mesh" pos="0.042 0.042 0" mesh="pack_sector20" group="3" />
+      <geom name="pack_support3_1_1_21" type="mesh" pos="0.042 0.042 0" mesh="pack_sector21" group="3" />
+      <geom name="pack_support3_1_1_22" type="mesh" pos="0.042 0.042 0" mesh="pack_sector22" group="3" />
+      <geom name="pack_support3_1_1_23" type="mesh" pos="0.042 0.042 0" mesh="pack_sector23" group="3" />
+      <geom name="pack_carton3_side-1" type="box" pos="-0.087 0 0.003" size="0.003 0.09 0.003" material="pack_apron" />
+      <geom name="pack_carton3_end-1" type="box" pos="0 -0.087 0.003" size="0.084 0.003 0.003" material="pack_apron" />
+      <geom name="pack_carton3_side1" type="box" pos="0.087 0 0.003" size="0.003 0.09 0.003" material="pack_apron" />
+      <geom name="pack_carton3_end1" type="box" pos="0 0.087 0.003" size="0.084 0.003 0.003" material="pack_apron" />
+      <geom name="pack_carton3_tab" type="box" pos="0 0.088 0.0067" size="0.024 0.0038 0.0007" material="pack_key3" />
     </body>
-    <geom name="tray_mat_3" type="box" pos="-0.4 0.4 .103" size=".092 .092 .003" rgba=".76 .62 .39 1" />
+    <geom name="tray_mat_3" type="box" pos="-0.4 0.4 .103" size=".092 .092 .003" material="pack_apron" />
   </worldbody>
   <keyframe>
     <key name="home" qpos="1.570796 -0.785398 0 -2.356194 0 1.570796 0.785398 0.05 0.05 1.570796 -0.785398 0 -2.356194 0 1.570796 0.785398 0.05 0.05 1.570796 -0.785398 0 -2.356194 0 1.570796 0.785398 0.05 0.05 1.570796 -0.785398 0 -2.356194 0 1.570796 0.785398 0.05 0.05 -0.1223654483071351 -0.11638184959848026 0.13939688413781065 0.9336761865302788 -0.2930351341500405 0.13455295335291378 0.15580337481567166 -0.05538694277041618 -0.11617105359697344 0.14047806988963715 0.9488513937174236 -0.2926667362897171 -0.10074933798012649 -0.062263833857178756 -0.05522822614273698 -0.03735911870610376 0.13960891582118093 0.9647646280124837 -0.2251653550897845 -0.09084185688576488 -0.10137816550309287 -0.1333107165804574 -0.03769604518352975 0.13859687232234796 0.9748171195996429 -0.2229592360540711 -0.004162181899299044 -0.0018543558116322337 0.0595388346333625 -0.11646804321118956 0.1402911380574598 0.9386382946269031 -0.2815002023428529 0.1414433243374473 0.14039079008683145 0.126740035924968 -0.1161272481148037 0.13807311933783015 0.9355241101402282 -0.3257919068547287 -0.1103887603630758 -0.08042757213666557 0.1280800765513505 -0.03687029443605992 0.13801644967968946 0.9606928220562421 -0.25256723685857374 -0.07941321488483558 -0.0835022982731201 0.048855437195601585 -0.038233303270293124 0.1418536090227809 0.9886046230603601 -0.15052579517883646 0.00025579223501477865 -0.0016789341248894085 0.05747901528037179 0.06612933804238268 0.1381543251945029 0.9321160906834544 -0.32163853483266597 0.10828195971116486 0.12642493267074312 0.1270638054094918 0.06627299021785778 0.13690310449147197 0.9308409750318166 -0.33674882275118395 -0.05060944073338787 -0.13256694190544765 0.12349807020156969 0.14369880355592418 0.14071356653830414 0.9610354122521139 -0.1991084253331356 -0.1274244222292922 -0.1432821970040304 0.0489130351432305 0.14352131020215814 0.14271163684802682 0.9889163937325341 -0.14846784050491135 -0.00019175639966875494 0.001276625369020218 -0.12663927006934547 0.0666569185129591 0.1365976816289016 0.9284319581632788 -0.3489600856020692 0.08888927496301345 0.09132170888811539 -0.05535447182645416 0.0658183954932769 0.13940465414148068 0.9420326767822355 -0.30891592580530564 -0.10216171393771335 -0.08190464494555132 -0.06001264319296117 0.1421998865955602 0.14158392522634258 0.9665381255815689 -0.15987555653917512 -0.1655667950720433 -0.11327618720688333 -0.1332885355256772 0.14394580865680057 0.1401025973961647 0.9775640239612514 -0.2105852226882967 -0.0037591248098267933 -0.0028830578680361426" ctrl="1.570796 -0.785398 0 -2.356194 0 1.570796 0.785398 255 1.570796 -0.785398 0 -2.356194 0 1.570796 0.785398 255 1.570796 -0.785398 0 -2.356194 0 1.570796 0.785398 255 1.570796 -0.785398 0 -2.356194 0 1.570796 0.785398 255" />

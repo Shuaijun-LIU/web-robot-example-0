@@ -1,18 +1,21 @@
 import {useEffect,useRef} from 'react';
-import {findBodyByName,findJointByName,findSiteByName,useBeforePhysicsStep} from 'mujoco-react';
+import {findBodyByName,findJointByName,findSiteByName,useBeforePhysicsStep,useMujoco} from 'mujoco-react';
+import {requestCooperativeInspectionSteps} from './cooperativeMotion.js';
 import {EggSortingRuntime} from './EggSortingRuntime.js';
 import {isValidSortingPlan} from './eggSorting.js';
 import type {SortingPlan,SortingState} from './eggSorting.js';
 
-declare global {interface Window {eggSorting?:{state:SortingState;time:number;history:unknown[];metrics:EggSortingRuntime['metrics'];observations:EggSortingRuntime['observations']}}}
+declare global {interface Window {eggSorting?:{state:SortingState;time:number;history:unknown[];metrics:EggSortingRuntime['metrics'];observations:EggSortingRuntime['observations'];stepInspection?:(ticks:number)=>boolean}}}
 
 export function EggSortingController({requestId,resetGeneration,onStateChange}:{requestId:number;resetGeneration:number;onStateChange:(s:SortingState)=>void}) {
+  const simulation=useMujoco();
   const plan=useRef<SortingPlan|null>(null),runtime=useRef<EggSortingRuntime|null>(null),lastRequest=useRef(requestId);
   const callback=useRef(onStateChange);callback.current=onStateChange;
   const lastState=useRef<SortingState|null>(null);
   function publish() {
     const r=runtime.current;if(!r)return;
-    window.eggSorting={state:r.state,time:r.time,history:r.history,metrics:r.metrics,observations:r.observations};
+    window.eggSorting={state:r.state,time:r.time,history:r.history,metrics:r.metrics,observations:r.observations,
+      ...(import.meta.env.DEV?{stepInspection:(n:number)=>requestCooperativeInspectionSteps(simulation.api,n)}:{})};
     if(r.state!==lastState.current){lastState.current=r.state;callback.current(r.state);}
   }
   useEffect(()=>{

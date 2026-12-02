@@ -125,7 +125,11 @@ export class EggSortingRuntime {
     if(this.state.phase==='error')return;
     if(this.cursor===this.events.length){
       for(const o of this.observations){const reason=checkSortingGate('seated',o);if(reason){this.fail(`Final: ${reason}`);return;}}
-      this.state={...this.state,counts,phase:'complete',label:`Sorted ${this.plan.tasks.length} / ${this.plan.tasks.length} · all arms returned`,arms:Array(4).fill('Complete')};return;
+      const homeError=Math.max(...this.refs.qa.flatMap(q=>q.map((adr,j)=>Math.abs(d.qpos[adr]-this.plan.initialJoints[j]))));
+      if(!(homeError<.025)){this.fail('Final: arms-not-home');return;}
+      const inspection={worstTiltDeg:Math.max(...this.observations.map(o=>o.tiltDegrees)),
+        worstOffsetMm:1000*Math.max(...this.observations.map(o=>o.cellError)),homeError};
+      this.state={...this.state,counts,inspection,phase:'complete',label:`Sorted ${this.plan.tasks.length} / ${this.plan.tasks.length} · all arms returned`,arms:Array(4).fill('Complete')};return;
     }
     this.time=Math.min(this.time+dt,this.events[this.cursor].time);
     let moving=0;const labels=[];
