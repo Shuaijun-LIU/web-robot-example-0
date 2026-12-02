@@ -215,6 +215,14 @@ class Package:
         carrot.set('quat','.7019187 .0504383 -.7063373 -.0765095')
         self.manifest['scenes']['pot']['objects'][-1]['quaternion']=[.7019187,.0504383,-.7063373,-.0765095]
         self.object(w,'pot','tomato','tomato',[-.36,.02,.125],.07)
+        from stockpot_bench import install
+        # These two small, already-packaged source assets are also required
+        # when regenerating the cooperative package in an empty output dir.
+        packaged=Path(__file__).resolve().parents[1]/'public/assets/franka-cooperative'
+        if self.out.resolve()!=packaged:
+            for f in ['assets/hob-control.obj','assets/pantry-wood.png','pot-fixture-source.json']:
+                shutil.copy2(packaged/f,self.out/f)
+        install(root,self.out/'assets')
         save(root,self.out/'pot.xml')
 
     def finish(self):

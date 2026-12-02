@@ -46,9 +46,9 @@ try {
       const name=result.history.at(-1)?.phase??'';
       const shot=scene==='scan'
         ? (/Inspect tea_box/.test(name)?'inspect':/Arm 4 push/.test(name)?'dispatch':null)
-        : (name==='Lift pot for loading'?'lift':name==='Settle tomato inside pot'?'load':null);
+        : (name==='Lift the loaded stockpot'?'lift':name==='Settle tomato inside pot'?'load':null);
       if(shot&&!captured.has(shot)){
-        await page.screenshot({path:`artifacts/screenshots/${scene}-${shot}-2026-10-07.png`});captured.add(shot);
+        await page.screenshot({path:`artifacts/screenshots/${scene}-${shot}-${scene==='pot'?'2026-12-02':'2026-10-07'}.png`});captured.add(shot);
       }
       if(result.state.phase==='complete')break;
     }
@@ -56,7 +56,7 @@ try {
     assert.ok(result.metrics.maxForbiddenPenetration<1e-6,'the rendered route must clear other robots and fixtures');
     const diagnostics=await page.evaluate(()=>window.robotDemo.getPhysicsDiagnostics());
     assert.ok(diagnostics.warnings.every(w=>w.count===0),JSON.stringify(diagnostics));
-    await page.screenshot({path:`artifacts/screenshots/${scene}-complete-2026-10-07.png`});
+    await page.screenshot({path:`artifacts/screenshots/${scene}-complete-${scene==='pot'?'2026-12-02':'2026-10-07'}.png`});
     records.push({...result,diagnostics});
     await writeFile(`artifacts/reports/cooperative-${scene}-browser.json`,JSON.stringify({success:true,...result,diagnostics,errors},null,2)+'\n');
     await page.getByRole('button',{name:'reset',exact:true}).click();

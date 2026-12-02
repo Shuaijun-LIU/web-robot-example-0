@@ -157,7 +157,9 @@ export class CooperativeMotionRuntime {
       const next=this.state.stage+1;
       if(next===this.plan.phases.length){
         const measurement=p.gates.findIndex(g=>g.type==='datum');
+        const hob=this.plan.scene==='pot'?p.gates.findIndex(g=>g.type==='inside'&&g.container==='cold_hob'):-1;
         this.state={phase:'complete',label:this.scale?'Order verified · all arms home':'Task complete · all arms returned',stage:this.state.stage,active:true,...this.weighed,
+          ...(hob>=0?{burnerOffsetMm:1000*Math.hypot(...observations[hob].relative.slice(0,2))}:{}),
           ...(measurement>=0?{datumHeightMm:1000*(p.gates[measurement].target[2]+observations[measurement].errorXYZ[2])}:{})};
         this.apply(m,d);return;
       }

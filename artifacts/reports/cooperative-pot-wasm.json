@@ -5,361 +5,441 @@
   "state": {
     "phase": "complete",
     "label": "Task complete · all arms returned",
-    "stage": 31,
-    "active": true
+    "stage": 34,
+    "active": true,
+    "burnerOffsetMm": 1.7261241345402214
   },
-  "time": 71.10000000001337,
+  "time": 80.9999999999903,
   "metrics": {
     "maxForbiddenPenetration": 0,
-    "maxGripPenetration": 0.0003597169179099144
+    "maxGripPenetration": 0.00024206479091686104
+  },
+  "evidence": {
+    "carrySamples": 2500,
+    "maxCarryTiltDeg": 3.1369543933153685,
+    "minTravelHeight": 0.15061512615690986,
+    "maxIngredientRadius": 0.0417859338227758,
+    "visibleGripDistance": {
+      "carrot": 0.00009821835501457354,
+      "tomato": 0.00013697357181377686,
+      "cooking_pot": 0.0005123057583855015
+    },
+    "visibleSamples": {
+      "carrot": 659,
+      "tomato": 1262,
+      "cooking_pot": 1510
+    },
+    "visibleBottomGapMm": -0.0026552295040588314,
+    "rejectedOffsetMm": 22.991270863236714
   },
   "history": [
     {
-      "phase": "Approach pot handles from above",
-      "time": 2.9999999999997806,
-      "observations": []
-    },
-    {
-      "phase": "Insert fingers around pot handles",
-      "time": 5.499999999999505,
-      "observations": []
-    },
-    {
-      "phase": "Recenter fingers around handle bars",
-      "time": 6.99999999999934,
-      "observations": []
-    },
-    {
-      "phase": "Close both pot handles",
-      "time": 9.000000000000009,
-      "observations": [
-        {
-          "bilateral": true,
-          "fingerContacts": 2,
-          "aperture": 0.01805956754768514
-        },
-        {
-          "bilateral": true,
-          "fingerContacts": 2,
-          "aperture": 0.018522071124262227
-        }
-      ]
-    },
-    {
-      "phase": "Lift pot for loading",
-      "time": 12.00000000000101,
-      "observations": [
-        {
-          "bilateral": true,
-          "fingerContacts": 2,
-          "aperture": 0.018048989800443477
-        },
-        {
-          "bilateral": true,
-          "fingerContacts": 2,
-          "aperture": 0.01851563422596499
-        },
-        {
-          "height": 0.15219022164194076
-        }
-      ]
-    },
-    {
       "phase": "Arm 2 approach carrot",
-      "time": 14.500000000001846,
+      "time": 2.4999999999998357,
       "observations": []
     },
     {
       "phase": "Arm 2 descend carrot",
-      "time": 16.50000000000118,
+      "time": 4.499999999999615,
       "observations": []
     },
     {
       "phase": "Arm 2 grip carrot",
-      "time": 17.80000000000046,
+      "time": 5.799999999999472,
       "observations": [
         {
           "bilateral": true,
           "fingerContacts": 2,
-          "aperture": 0.026328409713645726
+          "aperture": 0.018345755716871644
         }
       ]
     },
     {
       "phase": "Arm 2 lift carrot",
-      "time": 19.79999999999935,
+      "time": 7.799999999999607,
       "observations": [
         {
           "bilateral": true,
           "fingerContacts": 2,
-          "aperture": 0.02420899662131598
+          "aperture": 0.0177156055674369
         }
       ]
     },
     {
       "phase": "Arm 2 raise carrot to transfer clearance",
-      "time": 21.799999999998242,
+      "time": 9.800000000000276,
       "observations": []
     },
     {
       "phase": "Arm 2 transport carrot to high pot edge",
-      "time": 26.79999999999547,
+      "time": 14.800000000001946,
+      "observations": []
+    },
+    {
+      "phase": "Arm 2 lower carrot over the opening",
+      "time": 16.800000000001013,
       "observations": []
     },
     {
       "phase": "Arm 2 drop carrot into pot",
-      "time": 30.799999999993254,
+      "time": 20.799999999998796,
       "observations": []
     },
     {
       "phase": "Settle carrot inside pot",
-      "time": 31.599999999993877,
+      "time": 21.599999999998353,
       "observations": [
         {
           "relative": [
-            0.01634701578763256,
-            -0.03385151536144288,
-            0.043025358727471444
+            0.005765364371501045,
+            -0.015777565292688044,
+            0.02375844778641056
           ],
-          "speed": 0.0031963973557998467,
+          "speed": 0.00006775602186974833,
           "supported": true
         }
       ]
     },
     {
-      "phase": "Arm 2 clear east of the holding wrist",
-      "time": 33.09999999999571,
+      "phase": "Arm 2 clear the pot rim",
+      "time": 23.09999999999752,
       "observations": []
     },
     {
       "phase": "Arm 2 clear after dropping carrot",
-      "time": 35.599999999998765,
+      "time": 25.599999999996136,
       "observations": []
     },
     {
       "phase": "Arm 4 approach tomato",
-      "time": 38.10000000000182,
+      "time": 28.09999999999475,
       "observations": []
     },
     {
       "phase": "Arm 4 descend tomato",
-      "time": 40.100000000004265,
+      "time": 30.099999999993642,
       "observations": []
     },
     {
       "phase": "Arm 4 grip tomato",
-      "time": 41.40000000000585,
+      "time": 31.399999999993632,
       "observations": [
         {
           "bilateral": true,
           "fingerContacts": 2,
-          "aperture": 0.05258783773722003
+          "aperture": 0.051435327324245196
         }
       ]
     },
     {
       "phase": "Arm 4 lift tomato",
-      "time": 43.4000000000083,
+      "time": 33.399999999996076,
       "observations": [
         {
           "bilateral": true,
           "fingerContacts": 2,
-          "aperture": 0.05259210105478211
+          "aperture": 0.05146048987054456
         }
       ]
     },
     {
       "phase": "Arm 4 raise tomato to transfer clearance",
-      "time": 45.40000000001074,
+      "time": 35.39999999999852,
       "observations": []
     },
     {
       "phase": "Arm 4 transport tomato to high pot edge",
-      "time": 50.40000000001685,
+      "time": 40.40000000000463,
+      "observations": []
+    },
+    {
+      "phase": "Arm 4 lower tomato over the opening",
+      "time": 42.400000000007076,
       "observations": []
     },
     {
       "phase": "Arm 4 drop tomato into pot",
-      "time": 54.40000000002174,
+      "time": 46.400000000011964,
       "observations": []
     },
     {
       "phase": "Settle tomato inside pot",
-      "time": 55.20000000002272,
+      "time": 47.20000000001294,
       "observations": [
         {
           "relative": [
-            -0.017315536206263964,
-            0.007263951643955917,
-            0.03456540892084528
+            0.010665066681046763,
+            0.04012413575554937,
+            0.03319890627585459
           ],
-          "speed": 0.0166323309403812,
+          "speed": 0.0004326666416554672,
           "supported": true
         }
       ]
     },
     {
-      "phase": "Arm 4 clear after dropping tomato",
-      "time": 57.700000000025774,
+      "phase": "Arm 4 clear the pot rim",
+      "time": 48.700000000014775,
       "observations": []
     },
     {
-      "phase": "Lower loaded pot onto pad",
-      "time": 60.70000000002944,
+      "phase": "Arm 4 clear after dropping tomato",
+      "time": 51.20000000001783,
+      "observations": []
+    },
+    {
+      "phase": "Approach pot handles from above",
+      "time": 54.2000000000215,
+      "observations": []
+    },
+    {
+      "phase": "Insert fingers around pot handles",
+      "time": 56.70000000002455,
+      "observations": []
+    },
+    {
+      "phase": "Recenter fingers around handle bars",
+      "time": 58.200000000026385,
+      "observations": []
+    },
+    {
+      "phase": "Close both pot handles",
+      "time": 60.20000000002883,
       "observations": [
         {
-          "relative": [
-            0.01695153407874504,
-            -0.03827211855627733,
-            0.042979985384251164
-          ],
-          "speed": 0.00045847688995593575,
-          "supported": true
+          "bilateral": true,
+          "fingerContacts": 2,
+          "aperture": 0.01706089269177092
         },
         {
-          "relative": [
-            -0.017348034421492093,
-            0.007319771672287944,
-            0.03455800497008216
-          ],
-          "speed": 0.005989371801502367,
-          "supported": true
+          "bilateral": true,
+          "fingerContacts": 2,
+          "aperture": 0.01740684056396213
         }
       ]
     },
     {
-      "phase": "Seek pot pad support 1",
-      "time": 61.300000000030174,
+      "phase": "Lift the loaded stockpot",
+      "time": 63.20000000003178,
+      "observations": [
+        {
+          "bilateral": true,
+          "fingerContacts": 2,
+          "aperture": 0.01706605745537454
+        },
+        {
+          "bilateral": true,
+          "fingerContacts": 2,
+          "aperture": 0.017404379873921724
+        },
+        {
+          "height": 0.15061512615690986
+        }
+      ]
+    },
+    {
+      "phase": "Carry loaded pot from trivet to hob",
+      "time": 68.20000000002013,
       "observations": [
         {
           "relative": [
-            0.01696257729310875,
-            -0.03833658368088114,
-            0.04298337527797498
+            0.0012449216554673485,
+            -0.016733877735241383,
+            0.016718506213225976
           ],
-          "speed": 0.0006386835731477148,
+          "speed": 0.0005376314071255181,
           "supported": true
         },
         {
           "relative": [
-            -0.01735197856655032,
-            0.007334418603980287,
-            0.03456492249418585
+            0.010536818078992203,
+            0.0404348418282804,
+            0.03320166466304971
           ],
-          "speed": 0.0076063198810918725,
+          "speed": 0.0006110363285058524,
+          "supported": true
+        },
+        {
+          "bilateral": true,
+          "fingerContacts": 2,
+          "aperture": 0.017061890810846712
+        },
+        {
+          "bilateral": true,
+          "fingerContacts": 2,
+          "aperture": 0.017406909963172453
+        }
+      ]
+    },
+    {
+      "phase": "Lower loaded pot onto burner",
+      "time": 71.20000000001313,
+      "observations": [
+        {
+          "relative": [
+            0.0011627239516424884,
+            -0.01682056288694366,
+            0.016678011706888478
+          ],
+          "speed": 0.003779276967700969,
+          "supported": true
+        },
+        {
+          "relative": [
+            0.01053300168272987,
+            0.04051811157608486,
+            0.033207961007848855
+          ],
+          "speed": 0.0027851055909264024,
           "supported": true
         }
       ]
     },
     {
       "phase": "Confirm loaded pot support",
-      "time": 61.60000000003054,
+      "time": 71.50000000001243,
       "observations": [
         {
           "relative": [
-            0.016967146629729972,
-            -0.03836315995777273,
-            0.04298357592398104
+            0.0011118229087170278,
+            -0.01682874481209481,
+            0.01665782889708398
           ],
-          "speed": 0.0010164521145382736,
+          "speed": 0.00029981307372290285,
           "supported": true
         },
         {
           "relative": [
-            -0.017354485533910828,
-            0.007340218311778841,
-            0.03456027594778308
+            0.010534525568097239,
+            0.040612341226597556,
+            0.03318530436446683
           ],
-          "speed": 0.0015205291863751192,
+          "speed": 0.0029021544967481553,
           "supported": true
         },
         {
           "supported": true,
-          "speed": 0.00004242138392496515
+          "speed": 0.00023312808888963446
+        },
+        {
+          "relative": [
+            -0.0014283864487127929,
+            0.0001541071097856811,
+            0.0679995633046602
+          ],
+          "speed": 0.00023312808888963446,
+          "supported": true
         }
       ]
     },
     {
       "phase": "Loosen both pot handles",
-      "time": 63.10000000003201,
+      "time": 73.00000000000894,
       "observations": [
         {
           "relative": [
-            0.01698124267793458,
-            -0.038491425101532854,
-            0.043000815623950264
+            0.0010771704037318551,
+            -0.016802016470420473,
+            0.016683593013476185
           ],
-          "speed": 0.0012737400756667547,
+          "speed": 0.001652332876072577,
           "supported": true
         },
         {
           "relative": [
-            -0.017365814368631723,
-            0.007348318595892471,
-            0.03456118817590924
+            0.01046043056674809,
+            0.04052271220974524,
+            0.03319966202432777
           ],
-          "speed": 0.003358086345061252,
+          "speed": 0.01690437199081631,
           "supported": true
         },
         {
           "supported": true,
-          "speed": 0.00003406556843020555
+          "speed": 0.00000325190354816653
+        },
+        {
+          "relative": [
+            0.0006540834491038927,
+            0.0013995902896686702,
+            0.06546734210068375
+          ],
+          "speed": 0.00000325190354816653,
+          "supported": true
         }
       ]
     },
     {
       "phase": "Withdraw fingers radially from handles",
-      "time": 64.60000000002852,
+      "time": 74.50000000000544,
       "observations": [
         {
           "relative": [
-            0.017006744350752136,
-            -0.03857366559315782,
-            0.0429830439660498
+            0.0010836009373825079,
+            -0.01673715898940025,
+            0.016687989083560305
           ],
-          "speed": 0.0008019756638510785,
+          "speed": 0.005668360767999957,
           "supported": true
         },
         {
           "relative": [
-            -0.017360075682663435,
-            0.0073580919105300496,
-            0.0345651498007136
+            0.010461883332430548,
+            0.040529179994718056,
+            0.033198366106872955
           ],
-          "speed": 0.000589676002182695,
+          "speed": 0.00007680797289011851,
           "supported": true
         },
         {
           "supported": true,
-          "speed": 0.00004830809271873475
+          "speed": 0.00026889131476748963
+        },
+        {
+          "relative": [
+            0.0008139289900916946,
+            0.001464446786459253,
+            0.06550307161229857
+          ],
+          "speed": 0.00026889131476748963,
+          "supported": true
         }
       ]
     },
     {
       "phase": "Lift fingers clear of handle loops",
-      "time": 67.10000000002269,
+      "time": 76.99999999999962,
       "observations": [
         {
           "relative": [
-            0.01700743519253899,
-            -0.03862483298185331,
-            0.04301346152440736
+            0.0010836910292845927,
+            -0.016720430959090097,
+            0.016686961900718375
           ],
-          "speed": 0.000011056923958017467,
+          "speed": 0.000385753895437775,
           "supported": true
         },
         {
           "relative": [
-            -0.017362919974817086,
-            0.00735825175049882,
-            0.03456523450551914
+            0.01046534964324513,
+            0.04052496695019667,
+            0.03319885876710491
           ],
-          "speed": 0.000007829144537154622,
+          "speed": 0.00022300356726314576,
           "supported": true
         },
         {
           "supported": true,
-          "speed": 0.000007960556005886868
+          "speed": 5.689368458612763e-9
+        },
+        {
+          "relative": [
+            0.0009457122314596444,
+            0.0014439980237454797,
+            0.06549835507684049
+          ],
+          "speed": 5.689368458612763e-9,
+          "supported": true
         },
         {
           "fingerContacts": 0
@@ -368,29 +448,38 @@
     },
     {
       "phase": "Open clear grippers fully",
-      "time": 68.10000000002036,
+      "time": 77.99999999999729,
       "observations": [
         {
           "relative": [
-            0.01700814788509484,
-            -0.038625051116122015,
-            0.043014700261067594
+            0.0010838716520634724,
+            -0.016719900243974798,
+            0.016686653054220107
           ],
-          "speed": 0.000014388652990801983,
+          "speed": 0.00031303440457527385,
           "supported": true
         },
         {
           "relative": [
-            -0.01736324811113471,
-            0.007358383929098126,
-            0.03456522893346621
+            0.010465644938262393,
+            0.04052427052776186,
+            0.03319880446938403
           ],
-          "speed": 0.000006738912699618255,
+          "speed": 0.00003971040550012195,
           "supported": true
         },
         {
           "supported": true,
-          "speed": 0.000007387817107185169
+          "speed": 4.20268520971496e-9
+        },
+        {
+          "relative": [
+            0.0009457117944313975,
+            0.0014439979326189706,
+            0.06549835509577859
+          ],
+          "speed": 4.20268520971496e-9,
+          "supported": true
         },
         {
           "fingerContacts": 0
@@ -399,35 +488,44 @@
     },
     {
       "phase": "Pot task complete - all arms home",
-      "time": 71.10000000001337,
+      "time": 80.9999999999903,
       "observations": [
         {
           "relative": [
-            0.01701011436203208,
-            -0.03862470627789469,
-            0.04301604258011111
+            0.0010838426766908481,
+            -0.016720551049953257,
+            0.016686629299542767
           ],
-          "speed": 0.000009965587424951243,
+          "speed": 0.00051097419593037,
           "supported": true
         },
         {
           "relative": [
-            -0.017364186935752115,
-            0.007358765013810575,
-            0.0345652325633925
+            0.010465113251722747,
+            0.04052545355102444,
+            0.03319886577815417
           ],
-          "speed": 0.000007712320044232833,
+          "speed": 0.000225205630460744,
           "supported": true
         },
         {
           "supported": true,
-          "speed": 0.0000078131663984981
+          "speed": 1.0133498097306277e-8
+        },
+        {
+          "relative": [
+            0.0009457129129094299,
+            0.0014439984813699042,
+            0.06549835505675336
+          ],
+          "speed": 1.0133498097306277e-8,
+          "supported": true
         },
         {
           "fingerContacts": 0
         },
         {
-          "error": 0.0028887829420021216
+          "error": 0.0033816056068590727
         }
       ]
     }

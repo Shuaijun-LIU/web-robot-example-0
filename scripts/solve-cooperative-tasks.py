@@ -120,8 +120,10 @@ class Workcell:
         self.phases.append(p);self.loss={}
         pairs={frozenset(self.m.body(n).id for n in pair) for pair in allowed}
         ticks=round(duration/.002)
-        for tick in range(ticks):
-            t=(tick+1)/ticks;s=t*t*t*(10+t*(-15+6*t))
+        # Match WASM: while settling, hold the endpoint and continue checking
+        # all contacts/custody every physics tick, up to the declared deadline.
+        for tick in range(ticks+round(settle_timeout/.002)):
+            t=min(1.,(tick+1)/ticks);s=t*t*t*(10+t*(-15+6*t))
             for a,path in enumerate(paths):
                 u=s*(len(path)-1);i=min(len(path)-2,int(u));q=path[i]+(path[i+1]-path[i])*(u-i)
                 self.d.ctrl[a*8:a*8+7]=q+self.d.qfrc_bias[self.da[a]]/self.m.actuator_gainprm[a*8:a*8+7,0]
@@ -139,6 +141,7 @@ class Workcell:
                 else:
                     self.loss.setdefault(a,self.d.time)
                     if self.d.time-self.loss[a]>.12:raise RuntimeError(f'{name}: lost grasp arm{a+1}/{object} {self.grasp(object,a)} tcp={self.tcp(a).tolist()} object={self.pose(object)[0].tolist()}')
+            if settle_timeout and tick+1>=ticks and all(self.gate(g)[0] for g in p['gates']):break
         self.q=np.array([path[-1] for path in paths]);self.grip=end
         observations=[]
         for gate in p['gates']:

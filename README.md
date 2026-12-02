@@ -26,9 +26,15 @@ Select **Franka Demo5 → Play task** to prepare a one-room tea and coffee order
 
 [Open pantry](artifacts/screenshots/pantry-stock-2026-12-02.png) · [Finished order on the scale](artifacts/screenshots/pantry-scale-2026-12-02.png) · [Before/after, design and contact measurements](docs/progress/2026-12-02-guest-pantry.md).
 
-### Franka Demo3 / Demo4 — cooperative workcells
+### Franka Demo4 — vegetable stock prep
 
-Select either scene, then **Play task**. **Franka Demo3** presents and geometrically inspects two products with a physically held scanner, transfers and packs them, then pushes the supported order tray to dispatch (130.5 simulated seconds). **Franka Demo4** has Arms 1/3 hold the pot while Arms 2/4 load sourced carrot/tomato objects, then safely sets it down and returns all arms (71.1 seconds). Both use RoboTwin/RoboCasa assets, independent four-arm manual controls, real contacts and actuator-only motion. No barcode recognition or liquid cooking is claimed. Demo1 remains the default. See [design, verification and progress](docs/progress/2026-10-07-cooperative-workcells.md).
+Select **Franka Demo4 → Play task**. Arms 2 and 4 load a carrot and a tomato while the pot rests on a wooden trivet. Arms 1 and 3 then grasp opposite handles, carry the loaded pot to a separate cold burner, set it down and return home. The final reading measures how far the pot is from the burner center; both ingredients must still be inside. The task ends before heating. Use **Pot** to see the loading clearance and **Burner** to inspect the finish.
+
+[Loading close-up](artifacts/screenshots/stockpot-load-2026-12-02.png) · [Final placement](artifacts/screenshots/stockpot-seated-2026-12-02.png) · [Design, sources and contact verification](docs/progress/2026-12-02-stockpot.md).
+
+### Franka Demo3 — product inspection & packing
+
+Select **Franka Demo3 → Play task**. The arms present and geometrically inspect two products with a physically held scanner, then pack them and push the order tray to dispatch (130.5 simulated seconds). No barcode decoding is claimed. See [design and verification](docs/progress/2026-10-07-cooperative-workcells.md).
 
 ### Franka Demo2 — four-arm physical egg sorting
 

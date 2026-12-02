@@ -1,0 +1,14 @@
+{
+  "project": "RoboCasa",
+  "upstream": "https://github.com/robocasa/robocasa",
+  "source": "robocasa/models/assets/fixtures/stovetops/Stovetop006/visuals/knob_center.obj",
+  "license": "CC-BY-4.0",
+  "sha256": "76575d4bbdf1305b8a62a2e8042117c874aaa053cf5ef566124919fba7e60d87",
+  "subtractedOrigin": [
+    -0.0005299999999999992,
+    -0.231921,
+    -0.007285
+  ],
+  "changes": "Rebased the original dial at full scale; neutral polymer finish. The single burner, markings and trivet are task fixtures.",
+  "wood": "Same RoboCasa wood_grain_1 image documented in drawer-manifest.json; used on the trivet slats."
+}

@@ -22,6 +22,7 @@ def initialize(model):
 
 
 report={'success':False,'engine':mujoco.mj_versionString(),'scenes':{},'alignment':{}}
+report['alignmentScope']='Packaged source decomposition bounds. Demo4 has dedicated contact fits; measure actual finger/visible geometry with test/cooperative-wasm.test.mjs.'
 for asset,meta in MANIFEST['assets'].items():
     parts=[trimesh.load(p,force='mesh',process=False) for p in sorted((ROOT/'assets').glob(f'{asset}-collision-*.obj'))]
     bounds=np.array([np.vstack([p.vertices for p in parts]).min(0),np.vstack([p.vertices for p in parts]).max(0)])

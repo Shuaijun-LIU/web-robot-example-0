@@ -4,7 +4,7 @@ import type {CooperativeState} from './cooperativeMotion.js';
 
 export function CooperativeWorkcellPanel({scene,state,ready,paused,onRun}:{scene:CooperativeScene;state:CooperativeState;ready:boolean;paused:boolean;onRun:()=>void}) {
   const cell=COOPERATIVE_WORKCELLS[scene];
-  return <aside className={`cooperative-panel${scene==='relay'||scene==='drawer'?' cooperative-panel--compact':''}`} aria-label={cell.title}>
+  return <aside className={`cooperative-panel${['relay','drawer','pot'].includes(scene)?' cooperative-panel--compact':''}`} aria-label={cell.title}>
     <h2>{cell.title}</h2>
     <p>{cell.description}</p>
     <ol>{cell.roles.map((role,i)=><li key={role}><strong>Arm {i+1}</strong><span>{role}</span></li>)}</ol>
@@ -16,6 +16,12 @@ export function CooperativeWorkcellPanel({scene,state,ready,paused,onRun}:{scene
     <p role="status">{state.label}{paused?' · Paused':''}</p>
     {state.reason&&<p className="cooperative-panel__error">{state.reason}. {state.active?'Reset to restore manual control.':'Manual scene inspection remains available.'}</p>}
     <small>{cell.note}</small>
+    {scene==='pot'&&state.burnerOffsetMm!==undefined&&<output aria-label="Burner placement">Both ingredients aboard · {state.burnerOffsetMm.toFixed(1)} mm off center</output>}
+    {scene==='pot'&&<div className="hanger-views" role="group" aria-label="Inspection views">
+      <button disabled={!ready} onClick={()=>window.robotDemo?.setInspectionCamera(cell.camera.position,cell.orbitTarget)}>Overview</button>
+      <button disabled={!ready} onClick={()=>window.robotDemo?.setInspectionCamera([.29,-.34,.84],[0,0,.20])}>Pot</button>
+      <button disabled={!ready} onClick={()=>window.robotDemo?.setInspectionCamera([.23,-.27,.86],[-.158,.104,.17])}>Burner</button>
+    </div>}
     {scene==='insertion'&&state.phase==='complete'&&state.datumHeightMm!==undefined&&
       <output aria-label="Height gauge reading">Gauge passed · {state.datumHeightMm.toFixed(2)} mm</output>}
     {scene==='drawer'&&<div className="hanger-views" role="group" aria-label="Inspection views">
